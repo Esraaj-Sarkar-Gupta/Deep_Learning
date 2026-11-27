@@ -71,3 +71,7 @@ pythontex-files-*/
 __pycache__/
 *.py[cod]
 
+# Local in-house solver data; share through approved private storage.
+/300_1pt0.zip
+/300_1pt0/
+
