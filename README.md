@@ -18,8 +18,12 @@ The supplied airfoil case has `Re=300`; the fixed-cylinder comparison case has `
 For a Newtonian incompressible fluid, the nondimensional Navier–Stokes equations in the fluid are
 
 $$
-u_t+u u_x+v u_y &= -p_x+Re^{-1}(u_{xx}+u_{yy}),\\
-v_t+u v_x+v v_y &= -p_y+Re^{-1}(v_{xx}+v_{yy}),\\
+u_t+u u_x+v u_y &= -p_x+Re^{-1}(u_{xx}+u_{yy}),
+$$
+$$
+v_t+u v_x+v v_y &= -p_y+Re^{-1}(v_{xx}+v_{yy}),
+$$
+$$
 u_x+v_y &= 0.
 $$
 
