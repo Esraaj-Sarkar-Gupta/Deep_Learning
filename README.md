@@ -6,10 +6,10 @@ This note explains the physics used for the plunging-airfoil model, how its loss
 
 The airfoil data describe a two-dimensional, incompressible flow around a thin elliptic body. The model uses a fixed laboratory (Eulerian) frame: the coordinates `(x,y)` stay fixed while the airfoil moves through them. In the supplied case the ellipse has semi-axes `a=0.5`, `b=0.0625`, and translates vertically without rotating. Its center follows
 
-\[
+$$
 y_c(t)=y_0+A\sin(\omega t+\phi),\qquad
 \dot y_c(t)=A\omega\cos(\omega t+\phi).
-\]
+$$
 
 The supplied motion is `A=0.25`, `ω=4`, and `φ≈0`. The paper writes the same harmonic motion with a cosine; that is an equivalent choice of phase.
 
@@ -17,29 +17,27 @@ The supplied airfoil case has `Re=300`; the fixed-cylinder comparison case has `
 
 For a Newtonian incompressible fluid, the nondimensional Navier–Stokes equations in the fluid are
 
-\[
-\begin{aligned}
+$$
 u_t+u u_x+v u_y &= -p_x+Re^{-1}(u_{xx}+u_{yy}),\\
 v_t+u v_x+v v_y &= -p_y+Re^{-1}(v_{xx}+v_{yy}),\\
 u_x+v_y &= 0.
-\end{aligned}
-\]
+$$
 
 Here `u` and `v` are the two velocity components, `p` is pressure, and `Re` is Reynolds number. Pressure is absent from the airfoil velocity files, and the requested network output is only `(u,v)`. Therefore the current trainer does **not** output pressure or apply the two momentum residuals with a learned pressure field. Instead, it takes the curl of the momentum equations to eliminate pressure.
 
 Define the two-dimensional vorticity as
 
-\[
+$$
 \omega_z=v_x-u_y.
-\]
+$$
 
 The pressure-free fluid residuals used in the trainer are
 
-\[
+$$
 r_c=u_x+v_y,\qquad
 r_\omega=(\omega_z)_t+u(\omega_z)_x+v(\omega_z)_y
 -Re^{-1}\big((\omega_z)_{xx}+(\omega_z)_{yy}\big).
-\]
+$$
 
 The vorticity equation is the curl of incompressible Navier–Stokes, so it carries momentum information without a pressure output. It requires third derivatives of the velocity network with respect to space and time, which makes this physics term more expensive to evaluate. It also does not recover pressure.
 
@@ -47,11 +45,11 @@ The vorticity equation is the curl of incompressible Navier–Stokes, so it carr
 
 The total loss currently used by `generalized_PINN/train.py` is
 
-\[
+$$
 \mathcal L=\mathcal L_{data}
 +\lambda_{wall}\mathcal L_{wall}
 +\lambda_{physics}(\mathcal L_c+\mathcal L_\omega).
-\]
+$$
 
 The default config sets `λ_wall=1` and `λ_physics=1`; both can be tuned in the JSON config.
 
@@ -61,9 +59,9 @@ The default config sets `λ_wall=1` and `λ_physics=1`; both can be tuned in the
 
 The moving-wall condition is
 
-\[
+$$
 \mathbf u(x\in\Gamma_b,t)=\mathbf V_b(t)=(0,\dot y_c(t)).
-\]
+$$
 
 Because the body only translates, every point on its surface has the same wall velocity at a given time. For the stationary cylinder the target is `(0,0)`; for the plunging airfoil it is `(0, ẏ_c(t))`.
 
