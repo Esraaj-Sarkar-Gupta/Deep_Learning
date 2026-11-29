@@ -18,15 +18,15 @@ The supplied airfoil case has `Re=300`; the fixed-cylinder comparison case has `
 For a Newtonian incompressible fluid, the nondimensional Navier–Stokes equations in the fluid are
 
 $$
-u_t+u u_x+v u_y &= -p_x+Re^{-1}(u_{xx}+u_{yy}),
+u_t+u u_x+v u_y = -p_x+Re^{-1}(u_{xx}+u_{yy})
 $$
 and
 $$
-v_t+u v_x+v v_y &= -p_y+Re^{-1}(v_{xx}+v_{yy}),
+v_t+u v_x+v v_y = -p_y+Re^{-1}(v_{xx}+v_{yy}),
 $$
 and
 $$
-u_x+v_y &= 0.
+u_x+v_y = 0.
 $$
 
 Here `u` and `v` are the two velocity components, `p` is pressure, and `Re` is Reynolds number. Pressure is absent from the airfoil velocity files, and the requested network output is only `(u,v)`. Therefore the current trainer does **not** output pressure or apply the two momentum residuals with a learned pressure field. Instead, it takes the curl of the momentum equations to eliminate pressure.
