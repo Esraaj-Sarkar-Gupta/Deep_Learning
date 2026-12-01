@@ -1,0 +1,225 @@
+ARCHITECTURE IDEAS FOR THE CYLINDER AND AIRFOIL PINNs
+
+Scope: proposals based on the current repository, not measured improvements.
+Implementation reviewed: generalized_PINN/train.py, its default config and
+README, and the airfoil entry point. No models were changed or trained here.
+
+CURRENT BASELINE
+
+The shared model maps 11 coordinate/geometry/motion features to u,v. The plain
+network has three tanh hidden layers (default width 64). The attention variant
+embeds three coordinate tokens at neighboring times; these tokens do not contain
+observed velocities. Consequently, this attention is not directly averaging
+noisy sensor measurements. The segmented variant uses the plain network with
+weight transfer between time intervals and saves a network for each interval.
+
+Losses are velocity-data MSE, moving/stationary no-slip wall MSE, continuity,
+and pressure-free vorticity transport. The latter requires third spatial
+velocity derivatives. The airfoil wrapper reuses this same implementation.
+The older PINN/train.py predicts pressure too and is a different baseline.
+
+A. IDEAS PARTICULARLY RELEVANT TO NOISY MEASUREMENTS
+
+1. Sensor-observation encoder plus a smooth coordinate decoder
+   Type: substantial architecture change; strongest direct denoising idea.
+
+   Architecture:
+   noisy sensor tokens (x,y,t,u_observed,v_observed,case metadata)
+       -> shared token MLP -> attention or permutation-invariant pooling
+       -> latent vector z
+   (query x,y,t,case metadata,z) -> smooth tanh decoder -> u,v
+
+   Why try it: nearby observations contain redundant information. An encoder
+   can learn to combine them instead of fitting each noisy value independently.
+   It also lets one trained model accept different sensor observations at
+   inference; our present coordinate-only network must be fitted to the data.
+
+   Start with a small fixed set of sensors and short observation windows.
+   Train by masking some sensor observations and reconstructing their values
+   from the remaining observations, together with fluid and wall losses.
+   Independent zero-mean target noise can support this training, but correlated
+   errors or systematic bias weaken that assumption. Do not feed a target's own
+   noisy velocity into its context when scoring masked reconstruction.
+
+   Physics detail: hold an encoded observation window fixed while differentiating
+   decoder predictions with respect to query coordinates. Changing context via
+   hard nearest-neighbor selection as the query moves can introduce discontinuities.
+   Evaluate only with permitted sensor data; held-out dense CFD labels must not
+   enter the encoder. This is a larger data-pipeline change than adding attention
+   layers to the existing model. Additional trajectories would make training an
+   observation-conditioned surrogate much more convincing.
+
+2. Mean and noise-variance heads
+   Type: architecture AND likelihood-loss change; small implementation effort.
+
+   Architecture: shared tanh trunk -> mean head (mu_u,mu_v) and positive variance
+   head (sigma_u^2,sigma_v^2). The physical prediction remains the two means;
+   the extra outputs describe observation uncertainty and do not represent pressure.
+
+   Replace data MSE with Gaussian negative log likelihood:
+       mean[0.5 * ((observed - mu)^2 / variance + log(variance))].
+   Apply continuity, vorticity transport and wall losses to the means only.
+   Use a positive variance floor and monitor whether the variance head inflates
+   uncertainty to hide inaccurate mean predictions.
+
+   Why try it: real sensors can have unequal reliability. A variance model can
+   reduce the influence of unreliable measurements and provide uncertainty
+   estimates. It is most useful for spatially varying or sensor-dependent noise.
+   For identical known Gaussian variance everywhere, MSE is already the correct
+   Gaussian mean-fitting objective: a variance head is not an automatic accuracy
+   improvement. Start with fixed known variance as a control. Learned uncertainty
+   can also absorb model error; it is not automatically a sensor-noise estimate.
+
+   Background: Lakshminarayanan et al. describe Gaussian mean/variance regression
+   and ensembles [1]; their results do not establish a benefit on our fluid data.
+
+3. Small ensemble of smooth PINNs
+   Type: ensemble architecture; easiest noise-focused experiment.
+
+   Train 3-5 independently initialized models on the SAME corrupted dataset and
+   average their u,v predictions. Keep the existing losses for each member.
+   Compare with one wider network under a similar total training-time budget.
+
+   Why try it: averaging can reduce variation caused by fitting noisy data and
+   unstable optimization. Member disagreement gives a useful sensitivity measure.
+   It cannot remove bias common to every member or guarantee calibrated intervals.
+   The nonlinear fluid residual of the ensemble mean must be evaluated separately:
+   averaging individually physical predictions does not ensure physical validity.
+   Training and inference costs grow with ensemble size. See [1].
+
+B. ARCHITECTURES TO TRY EVEN WITH CLEAN DATA
+
+4. Auxiliary vorticity head (mixed velocity-vorticity formulation)
+   Type: output architecture AND physics-loss change; high priority.
+
+   Architecture: current trunk -> (u,v,w), with w an auxiliary vorticity field.
+   Keep only u,v as the reported velocity prediction and use these residuals:
+       r_c = u_x + v_y
+       r_definition = w - (v_x - u_y)
+       r_transport = w_t + u*w_x + v*w_y - (w_xx+w_yy)/Re.
+
+   Why try it: the current formulation differentiates u,v three times. Predicting
+   w independently reduces the highest derivative order to two and may improve
+   optimization and memory use. It does not require pressure or vorticity labels.
+   The definition loss is essential: otherwise w could be unrelated to velocity.
+   Tune its weight and evaluate both predicted w and v_x-u_y. This remains a
+   pressure-free formulation and introduces an extra constraint to balance.
+
+5. Moderate multiscale Fourier features plus a smooth residual MLP
+   Type: input encoding and backbone changes; test separately before combining.
+
+   Encoding experiment: concatenate normalized coordinates with a small bank of
+   sin(Bq),cos(Bq) features, retaining geometry and Reynolds-number conditioning.
+   Try low and moderate frequency bands. For the airfoil also try sin(omega*t+phi)
+   and cos(omega*t+phi) as explicit motion-phase inputs while retaining ordinary
+   time, since the wake need not repeat exactly each forcing cycle.
+
+   Backbone experiment: replace the shallow head with a few tanh residual blocks,
+   h_next = h + alpha*F(h), initially using small residual scales. Compare at
+   approximately matched parameter counts. PirateNets provides a more developed
+   PINN-specific adaptive residual architecture to investigate [2].
+
+   Why try it: wake structure has several spatial/temporal scales; explicit
+   frequencies can make oscillatory structure easier to represent, while residual
+   paths can help train deeper networks. Neither guarantees improved performance.
+   Large frequencies can fit noise and amplify high-order derivatives. Begin on
+   clean data, then repeat the best candidate under noise. Keep smooth activations;
+   ordinary ReLU is poorly suited to these pointwise higher-derivative residuals.
+
+6. Streamfunction architecture enforcing continuity by construction
+   Type: physical output parameterization; medium effort.
+
+   Architecture: coordinate/metadata MLP -> psi; return u=psi_y, v=-psi_x.
+   Smooth mixed derivatives then give u_x+v_y=0, removing the need to trade a
+   continuity penalty against fitting velocity data. Wall velocity still needs
+   its own constraint; incompressibility alone does not enforce no-slip.
+
+   Why try it: physically restricts the learned velocity family and may suppress
+   nonphysical fluctuations. Cost: applying the current vorticity equation directly
+   to psi requires fourth spatial derivatives. A companion vorticity head with
+   w=-(psi_xx+psi_yy) can avoid fourth derivatives, at the price of a compatibility
+   loss. Compare with idea 4 before adopting this more involved parameterization.
+
+7. Geometry-conditioned modulation of hidden layers
+   Type: conditioning architecture; useful for joint cylinder/airfoil learning.
+
+   Architecture: a small metadata network takes Re, ellipse axes and motion
+   parameters and generates layerwise scales/biases:
+       h_next = tanh(gamma(metadata) * Linear(h) + beta(metadata)).
+   Keep coordinates and current body position as query inputs.
+
+   Why try it: our current network concatenates everything at its input. Modulating
+   several hidden layers lets geometry and Reynolds number adjust the field
+   representation throughout the network. Use smooth modulation so derivatives
+   remain defined. Include motion amplitude/frequency explicitly when extending
+   to new trajectories; current position/speed alone need not identify a motion law.
+
+   It is a hypothesis for improving shared representation, not proof of unseen-case
+   generalization. We have only a cylinder at Re=100 and an airfoil at Re=300.
+   More cases varying shape and Re independently are required for that claim.
+
+C. USEFUL COMPANION EXPERIMENTS THAT ARE NOT ARCHITECTURES
+
+- Weak/variational physics loss: integrate residuals against smooth test functions
+  and use integration by parts to lower derivative requirements. This may help
+  the expensive vorticity formulation, but requires careful integration regions,
+  quadrature and moving-boundary handling. See VPINNs [3]. Our AD currently
+  differentiates the network, not raw noisy observations; noise affects physics
+  through the fitted field. Integration alone does not denoise the data loss.
+
+- Robust data loss: compare MSE with Huber for occasional outliers. Under pure
+  independent Gaussian noise MSE is a strong baseline; Huber's benefit is more
+  plausible for contaminated/heavy-tailed measurements. Tune data/physics/wall
+  weights so noise does not dominate training.
+
+- Temporal interface loss for segmented models: compare adjacent predictions at
+  shared segment boundaries. Current weight transfer does not enforce continuity
+  between the saved networks. Match velocities first; inspect seam errors.
+
+D. A FAIR INITIAL EXPERIMENT PLAN
+
+Start with the existing plain model, idea 4, and a modest Fourier-feature model.
+For noisy data add the ensemble; add variance heads when testing unequal sensor
+noise. The observation encoder is a larger second-stage experiment.
+
+For each case and velocity component, define noise standard deviation as
+alpha times a documented clean TRAINING-set velocity scale (e.g. component RMS).
+Try alpha = 0, 0.01, 0.05, 0.10. Record the actual sigma values; component scales
+can differ greatly. Corrupt only supervised fluid u,v labels initially, preserving
+clean evaluation truth, coordinates, Re, and analytic wall motion. Noisy geometry
+or uncertain wall motion should be separate experiments.
+
+Freeze each corrupted training dataset for a realistic fixed-measurement test.
+Resampling fresh noise every epoch is a different augmentation experiment: repeated
+views can average out noise and should be reported separately. Use identical
+sensor layouts, corruption realizations and evaluation points across architectures,
+with at least three paired training seeds and preferably multiple noise realizations.
+Do not select hyperparameters on the final clean test set.
+
+Report clean held-out u/v RMSE and relative L2 per case, near-wall and wake errors,
+physics residuals and wall error, parameter count, training time and peak memory.
+For variance heads report calibration/coverage as well as mean-field accuracy.
+Retain spatial holdouts; add withheld time snapshots to measure temporal interpolation.
+Use a separate validation set for tuning. Distinguish new points within these same
+flows from genuinely unseen simulation cases.
+
+Control total optimizer steps AND report wall time. Current default segmented
+training uses 4 x 5000 steps while plain/attention use 5000, so their default scores
+are not an equal-compute comparison. Do not assume any proposal wins until these
+comparisons show it.
+
+PRIMARY REFERENCES
+
+[1] Lakshminarayanan, Pritzel, Blundell (2017), Simple and Scalable Predictive
+    Uncertainty Estimation using Deep Ensembles.
+    https://proceedings.neurips.cc/paper_files/paper/2017/file/9ef2ed4b7fd2c810847ffa5fa85bce38-Paper.pdf
+[2] Wang, Li, Chen, Perdikaris (2024), PirateNets: Physics-informed Deep Learning
+    with Residual Adaptive Networks.
+    https://www.jmlr.org/papers/volume25/24-0313/24-0313.pdf
+[3] Kharazmi, Zhang, Karniadakis (2019), Variational Physics-Informed Neural
+    Networks for Solving Partial Differential Equations.
+    https://arxiv.org/abs/1912.00873
+
+The concrete architecture adaptations and experiment priorities above are proposals
+for this repository; the references supply background methods, not validation on
+our cylinder/airfoil datasets.
