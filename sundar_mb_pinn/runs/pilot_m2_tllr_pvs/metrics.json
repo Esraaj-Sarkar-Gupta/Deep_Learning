@@ -1,0 +1,64 @@
+{
+  "experiment_name": "sundar2025_M2_TD_TLLR_PVS_pilot",
+  "variant": "M2_TD+TLLR",
+  "elapsed_seconds": 1145.69,
+  "median_ms_per_iter": 21.441,
+  "estimated_paper_full_2.5M_hours": 14.89,
+  "mean_unseen_u_rrmse_pct": 3.8049453539024203,
+  "mean_unseen_v_rrmse_pct": 7.998205416249355,
+  "mean_unseen_v_rmse": 0.03932892434230381,
+  "mean_unseen_v_mae": 0.023698634679423923,
+  "mean_unseen_v_r2": 0.9935683010467159,
+  "segments": [
+    {
+      "segment": 1,
+      "t_start": 36.211200000000005,
+      "t_end": 39.36,
+      "steps": 30000,
+      "elapsed_seconds": 689.17,
+      "n_bulk": 142970,
+      "n_phy": 516000,
+      "eval": {
+        "eval_frames_count": 56,
+        "eval_points": 4473836,
+        "u": {
+          "rmse": 0.03795307331245623,
+          "mae": 0.025701878095398797,
+          "r2": 0.9914176162299139,
+          "rrmse_pct": 3.3538020823714874
+        },
+        "v": {
+          "rmse": 0.03643768892933272,
+          "mae": 0.02337759211086061,
+          "r2": 0.9945088261215059,
+          "rrmse_pct": 7.410245514546987
+        }
+      }
+    },
+    {
+      "segment": 2,
+      "t_start": 39.36,
+      "t_end": 42.5088,
+      "steps": 20000,
+      "elapsed_seconds": 455.55,
+      "n_bulk": 142766,
+      "n_phy": 516000,
+      "eval": {
+        "eval_frames_count": 56,
+        "eval_points": 4473983,
+        "u": {
+          "rmse": 0.048163124259620695,
+          "mae": 0.028413318833814854,
+          "r2": 0.9861810338349074,
+          "rrmse_pct": 4.256088625433353
+        },
+        "v": {
+          "rmse": 0.042220159755274905,
+          "mae": 0.02401967724798723,
+          "r2": 0.9926277759719259,
+          "rrmse_pct": 8.586165317951723
+        }
+      }
+    }
+  ]
+}
