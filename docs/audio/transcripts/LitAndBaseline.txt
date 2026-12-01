@@ -1,0 +1,15 @@
+(Transcribed by TurboScribe. Go Unlimited to remove this message.)
+
+Our primary literature baseline is the Moving Boundary Pin Framework developed by Sundar et al. at IIT Madras. The fundamental idea is to incorporate the Navier-Stokes equations directly into the neural network training. 
+
+These equations describe conservation of momentum and mass throughout the fluid. A conventional neural network minimizes the difference between predicted and observed velocities. A pin additionally uses automatic differentiation to calculate the derivatives of its predictions and penalizes violations of these governing equations.
+
+Importantly, this physics loss can be evaluated even where no observations are available. A moving body introduces an additional complication, the fluid domain itself changes with time. A point that lies in the fluid at one instant may lie inside the airfoil at another. 
+
+Furthermore, while fluid velocity at a stationary cylinder's surface must be zero, it must match the instantaneous body velocity at the moving airfoil's surface. Our baseline uses a fully connected network with smooth tanh activations. Our generalized velocity-only formulation uses three loss components, a data loss matching observed velocities, a physics loss enforcing continuity and vorticity transport, and a boundary loss enforcing the no-slip condition. 
+
+Vorticity transport allows us to enforce momentum-related physics without explicitly predicting the pressure. The reference paper also identifies difficulties in training a single network over long temporal domains. Its proposed solution is temporal decomposition, dividing time into small intervals, training separate networks and then transferring learned weights between consecutive intervals. 
+
+We use this literature approach as our reference for our segmented pin. Having established these baselines, we now investigate architectural and training modifications to improve reconstruction across different geometries, sampling densities and measurement noise levels.
+
+(Transcribed by TurboScribe. Go Unlimited to remove this message.)

@@ -1,0 +1,7 @@
+(Transcribed by TurboScribe. Go Unlimited to remove this message.)
+
+Our objective is to reconstruct an entire fluid velocity field around a body using limited observations. In real experiments, we are restricted by the number of sensors we can deploy and their acquisition rates, resulting in both spatial and temporal sparsity. We want to learn a continuous function that takes spatial coordinates and time x, y, and t as inputs and predicts the horizontal and vertical velocity components u and v. Conventional interpolation can miss non-linear flow dynamics between observations.
+
+However, we have additional information, the physics equations governing the fluid motion. This motivates our use of using physics-informed neural networks or PINs.
+
+(Transcribed by TurboScribe. Go Unlimited to remove this message.)

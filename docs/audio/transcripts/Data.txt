@@ -1,0 +1,7 @@
+(Transcribed by TurboScribe. Go Unlimited to remove this message.)
+
+We work with two CFD generated data sets of increasing physical complexity. The first is flow past the stationary cylinder at a Reynolds number of 100 containing approximately 83,000 spatial nodes across 201 time snapshots amounting to 16 million records. This flow exhibits periodic vortex shedding. 
+
+The second is a flow past a vertically oscillating airfoil at Reynolds number of 300 exhibiting more complex quasi-periodic dynamics. We subsample these high-resolution data sets to emulate sparse experimental measurements and use withheld high-resolution data to evaluate reconstruction accuracy.
+
+(Transcribed by TurboScribe. Go Unlimited to remove this message.)
