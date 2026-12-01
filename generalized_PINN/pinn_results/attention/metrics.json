@@ -1,0 +1,102 @@
+{
+  "experiment": "attention",
+  "label": "joint cylinder and plunging-airfoil velocity PINN",
+  "training_cases": [
+    "cylinder",
+    "airfoil"
+  ],
+  "total_optimizer_steps": 5000,
+  "elapsed_training_seconds": 507.5429700529203,
+  "outputs": [
+    "u",
+    "v"
+  ],
+  "physics": [
+    "continuity",
+    "pressure-eliminated vorticity transport"
+  ],
+  "per_case": {
+    "cylinder": {
+      "reynolds": 100.0,
+      "body_axes": [
+        0.5,
+        0.5
+      ],
+      "body_center_at_t0": [
+        0.0,
+        0.0
+      ],
+      "body_motion": {
+        "vertical_amplitude": 0.0,
+        "angular_frequency": 0.0,
+        "phase": 0.0
+      },
+      "evaluation_times": [
+        400.0,
+        402.8,
+        405.7,
+        408.5,
+        411.4,
+        414.2,
+        417.1,
+        420.0
+      ],
+      "held_out_nodes_per_time_at_most": 2048,
+      "evaluation_point_count": 16256,
+      "components": [
+        "u",
+        "v"
+      ],
+      "rmse": [
+        0.26935017108917236,
+        0.2451227456331253
+      ],
+      "relative_l2_percent": [
+        34.87055969238281,
+        95.01815032958984
+      ],
+      "snapshot_time": 410.0
+    },
+    "airfoil": {
+      "reynolds": 300.0,
+      "body_axes": [
+        0.5,
+        0.0625
+      ],
+      "body_center_at_t0": [
+        0.0,
+        -2.7589680318561395e-10
+      ],
+      "body_motion": {
+        "vertical_amplitude": 0.2500000003452587,
+        "angular_frequency": 4.0,
+        "phase": -4.958530320950507e-10
+      },
+      "evaluation_times": [
+        36.211200000000005,
+        37.0968,
+        38.007000000000005,
+        38.8926,
+        39.802800000000005,
+        40.6884,
+        41.598600000000005,
+        42.5088
+      ],
+      "held_out_nodes_per_time_at_most": 2048,
+      "evaluation_point_count": 16092,
+      "components": [
+        "u",
+        "v"
+      ],
+      "rmse": [
+        0.5965354442596436,
+        0.5459924936294556
+      ],
+      "relative_l2_percent": [
+        52.650848388671875,
+        108.69895935058594
+      ],
+      "snapshot_time": 39.36
+    }
+  }
+}
