@@ -1,0 +1,60 @@
+{
+  "experiment": "attention",
+  "label": "plunging-airfoil velocity PINN",
+  "training_cases": [
+    "airfoil"
+  ],
+  "total_optimizer_steps": 5000,
+  "elapsed_training_seconds": 266.51202429877594,
+  "outputs": [
+    "u",
+    "v"
+  ],
+  "physics": [
+    "continuity",
+    "pressure-eliminated vorticity transport"
+  ],
+  "per_case": {
+    "airfoil": {
+      "reynolds": 300.0,
+      "body_axes": [
+        0.5,
+        0.0625
+      ],
+      "body_center_at_t0": [
+        0.0,
+        -2.7589680318561395e-10
+      ],
+      "body_motion": {
+        "vertical_amplitude": 0.2500000003452587,
+        "angular_frequency": 4.0,
+        "phase": -4.958530320950507e-10
+      },
+      "evaluation_times": [
+        36.211200000000005,
+        37.0968,
+        38.007000000000005,
+        38.8926,
+        39.802800000000005,
+        40.6884,
+        41.598600000000005,
+        42.5088
+      ],
+      "held_out_nodes_per_time_at_most": 4096,
+      "evaluation_point_count": 32214,
+      "components": [
+        "u",
+        "v"
+      ],
+      "rmse": [
+        0.5532851219177246,
+        0.5491060018539429
+      ],
+      "relative_l2_percent": [
+        48.77867889404297,
+        110.16838836669922
+      ],
+      "snapshot_time": 39.36
+    }
+  }
+}
