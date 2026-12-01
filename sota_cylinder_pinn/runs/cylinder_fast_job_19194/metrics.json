@@ -1,0 +1,98 @@
+{
+  "experiment_name": "cylinder_transolver_fast",
+  "model": "TemporalTransolver",
+  "trainable_params": 101295,
+  "num_nodes": 43855,
+  "num_channels": 3,
+  "dt": 0.19999999999998863,
+  "history_steps": 2,
+  "train_rollout_steps": 2,
+  "val_rollout_steps": 10,
+  "test_rollout_steps": 10,
+  "best_epoch": 30,
+  "elapsed_seconds": 71.72,
+  "val_metrics": {
+    "total": 0.05140802636742592,
+    "rel_l2": 0.05089706927537918,
+    "mse": 0.004712722264230251,
+    "wall_bc": 0.0001984261762117967,
+    "physical_rmse": {
+      "u": 0.01330772121251343,
+      "v": 0.02833443248815362,
+      "p": 0.00744395602058736
+    },
+    "physical_rel_l2_pct": {
+      "u": 1.7294142932648404,
+      "v": 10.992508920819859,
+      "p": 2.705612029985074
+    }
+  },
+  "test_metrics": {
+    "total": 0.04398144781589508,
+    "rel_l2": 0.043538838624954224,
+    "mse": 0.0035241979639977217,
+    "wall_bc": 0.000450954248663038,
+    "physical_rmse": {
+      "u": 0.011820406310985531,
+      "v": 0.024581947118448952,
+      "p": 0.006036206317560855
+    },
+    "physical_rel_l2_pct": {
+      "u": 1.5362173312195058,
+      "v": 9.504580437891335,
+      "p": 2.2012371130438786
+    }
+  },
+  "config": {
+    "experiment_name": "cylinder_transolver_fast",
+    "seed": 42,
+    "device": "cuda",
+    "data": {
+      "data_dir": "Data/prepared/cylinder_crop.npz",
+      "xy_file": "xy.npy",
+      "times_file": "times.npy",
+      "fields_file": "fields.npy",
+      "train_ratio": 0.8,
+      "val_ratio": 0.1,
+      "test_ratio": 0.1,
+      "history_steps": 2,
+      "rollout_steps": 2,
+      "stride": 2,
+      "cylinder_center": [
+        0.0,
+        0.0
+      ],
+      "cylinder_radius": 0.5,
+      "normalize": true
+    },
+    "model": {
+      "name": "TemporalTransolver",
+      "hidden_dim": 64,
+      "num_layers": 3,
+      "num_heads": 4,
+      "slice_num": 32,
+      "mlp_ratio": 2,
+      "dropout": 0.0,
+      "use_sdf_features": true,
+      "predict_delta": true
+    },
+    "training": {
+      "epochs": 30,
+      "batch_size": 4,
+      "lr": 0.0015,
+      "weight_decay": 0.0001,
+      "grad_clip": 1.0,
+      "scheduler": "cosine",
+      "warmup_epochs": 3,
+      "pushforward_prob": 0.5,
+      "loss_weights": {
+        "rel_l2": 1.0,
+        "mse": 0.1,
+        "wall_bc": 0.2
+      },
+      "eval_rollout_horizon": 15,
+      "save_dir": "sota_cylinder_pinn/runs/cylinder_fast_job_19194",
+      "log_interval": 5
+    }
+  }
+}

@@ -1,7 +1,7 @@
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from einops import rearrange
+from torch.utils.checkpoint import checkpoint
 
 
 class PhysicsAttentionIrregularMesh(nn.Module):
@@ -40,8 +40,8 @@ class PhysicsAttentionIrregularMesh(nn.Module):
         # x: (B, N, D)
         B, N, _ = x.shape
 
-        fx_mid = rearrange(self.in_project_fx(x), "b n (h d) -> b h n d", h=self.heads)
-        x_mid = rearrange(self.in_project_x(x), "b n (h d) -> b h n d", h=self.heads)
+        fx_mid = self.in_project_fx(x).reshape(B, N, self.heads, self.dim_head).transpose(1, 2)
+        x_mid = self.in_project_x(x).reshape(B, N, self.heads, self.dim_head).transpose(1, 2)
 
         # 1. Softly assign N mesh nodes into M physical state slices
         temp = torch.clamp(self.temperature, min=0.1, max=2.0)
@@ -63,7 +63,7 @@ class PhysicsAttentionIrregularMesh(nn.Module):
 
         # 3. Deslice physical tokens back onto unstructured mesh nodes
         out_x = torch.einsum("bhmc,bhnm->bhnc", out_slice_tokens, slice_weights)
-        out_x = rearrange(out_x, "b h n d -> b n (h d)")
+        out_x = out_x.transpose(1, 2).reshape(B, N, -1)
         return self.to_out(out_x)
 
 
@@ -162,12 +162,16 @@ class TemporalTransolver(nn.Module):
         returns: (B, N, C)
         """
         B, H, N, C = history.shape
-        hist_flat = rearrange(history, "b h n c -> b n (h c)")
+        hist_flat = history.permute(0, 2, 1, 3).reshape(B, N, H * C)
         x = torch.cat([geom, hist_flat], dim=-1)  # (B, N, G + H*C)
 
         h = self.encoder(x)
+        use_ckpt = self.training and N > 8000 and h.requires_grad
         for blk in self.blocks:
-            h = blk(h)
+            if use_ckpt:
+                h = checkpoint(blk, h, use_reentrant=False)
+            else:
+                h = blk(h)
 
         delta = self.decoder(self.norm_out(h))
         if self.predict_delta:
