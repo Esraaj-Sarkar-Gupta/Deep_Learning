@@ -1,4 +1,0 @@
-Spatial reconstruction DONE
-Temporal reconstruction
-
-Used Attention + PINNs

@@ -1,0 +1,206 @@
+MODEL AND TRAINING HYPERPARAMETERS
+==================================
+
+This inventory covers the learned models and non-learned interpolation
+reference implemented in the repository. Values below are code defaults or
+checked-in config presets, not necessarily the values used for every saved
+run. A command-line option or a different --config file overrides the stated
+default. The archived copies under PINN/outputs_try1/ and outputs/ use the
+same PINN/train.py and the same three config presets; they are not additional
+architectures.
+
+
+1. ORIGINAL CYLINDER PINN (PINN/train.py)
+----------------------------------------
+
+Task and outputs
+  Dataset: fixed-cylinder field dataset, loaded from --data-path.
+  Network inputs: physical x, y, t, normalized with the dataset bounds.
+  Network outputs: u, v, p.
+  Supervised data loss: MSE on u and v at selected sensor points. Pressure is
+  learned through the Navier-Stokes residual, not directly from sensor loss.
+  Physics loss: mean squared continuity and two momentum residuals, with
+  pressure and viscous terms. The complete physics loss is multiplied by
+  physics_weight. This trainer has no separate wall-boundary loss.
+
+Shared backbone
+  Coordinate embedding: Linear(3, width), then tanh.
+  MLP body: Linear(width, width) + tanh, repeated twice, then Linear(width, 3).
+  Optimizer: Adam; no learning-rate schedule is defined.
+  Sensor coordinates: 64 deterministic farthest-point samples from the spatial
+  grid (one center seed followed by greedy farthest-point selection).
+  Each optimizer step draws batch sensor/time pairs and collocation coordinates;
+  collocation times are uniform within the active time segment.
+  Evaluation: all non-sensor nodes at the middle snapshot. Pressure is aligned
+  to the truth by a single mean offset for evaluation only. Checkpoint cadence
+  is set by checkpoint_every in the chosen config.
+
+Variants
+  plain
+    Uses one embedded (x,y,t) coordinate and the shared MLP.
+    Uses one temporal segment regardless of the config's segments value.
+
+  attention
+    Builds three coordinate tokens at the same x,y and times t-0.1, t, t+0.1
+    in the dataset's time units. A single learned scaled dot-product attention
+    operation uses the center token as query and all three tokens as keys and
+    values. The result enters the shared MLP. There are no positional embeddings
+    or extra Transformer layers in this variant.
+
+  segmented
+    Uses the plain backbone, trained successively over equally sized time
+    intervals. The weights carry forward between intervals; Adam is recreated
+    at the start of each interval. Evaluation routes a query to the saved model
+    for its interval. Total optimizer steps = steps * segments.
+
+Config presets in PINN/configs/ (also copied into archived output folders)
+  Preset          seed width   Adam lr  batch collocation physics_weight steps segments checkpoint_every
+  smoke             42    24   0.001       32          24            1.0     3        2                 1
+  local_pilot       42    32   0.001      128          96            1.0   150        2                25
+  overnight         42    64   0.001      512         512            1.0 10000        4               250
+
+These are steps per temporal segment for segmented training. For plain and
+attention, segments is ignored and there is one segment. The CLI requires an
+explicit --config path for this older trainer. Other CLI controls include
+--experiment {all,plain,segmented,attention}, --device {auto,cpu,cuda},
+--resume, and --stop-after-segment.
+
+
+2. SHARED VELOCITY-ONLY PINN (generalized_PINN/train.py)
+------------------------------------------------------
+
+This trainer powers both the joint cylinder/airfoil runs and the airfoil-only
+entry point airfoil_PINN/train.py. The wrapper selects the airfoil dataset and
+its own default config, but uses this same model and loss implementation.
+
+Task and inputs
+  Outputs: u, v only; pressure is not a network output.
+  The common 11-feature query representation contains normalized x, y, t,
+  Reynolds number, body axes, body center/location, body-motion velocity, and
+  normalized signed distance from the moving or fixed ellipse.
+  Data loss: velocity MSE at fixed farthest-point sensor locations.
+  Physics loss: continuity plus pressure-eliminated vorticity transport;
+  multiplied by physics_weight.
+  Boundary loss: velocity MSE at sampled body-wall points; multiplied by
+  boundary_weight. The fixed cylinder target is zero velocity; the moving
+  airfoil target is the prescribed vertical body velocity.
+  Collocation samples are drawn in the data bounds outside the body.
+
+Shared backbone
+  Embedding: Linear(11, width), then tanh.
+  MLP body: Linear(width, width) + tanh, repeated twice, then Linear(width, 2).
+  Optimizer: Adam, reset between time segments; gradient norm is clipped when
+  gradient_clip is positive. No learning-rate schedule is defined.
+  Sensor layout: sensor_count deterministic farthest-point grid nodes, shared
+  across time. Training draws valid sensor/time records within the active
+  segment. For multiple datasets, batch, collocation, and boundary totals are
+  allocated across cases.
+
+Variants
+  plain
+    One query feature vector enters the MLP. Trains one model over the complete
+    time interval, regardless of segments.
+
+  attention
+    Forms three query feature vectors at the same x,y and at the center time
+    plus/minus 10% of the full dataset time span (clamped to the data bounds).
+    A single scaled dot-product attention layer uses the center feature as the
+    query and all three features as keys and values. Its result enters the MLP.
+
+  segmented
+    Uses the plain backbone. One model is trained through equally sized time
+    segments, carrying weights forward and resetting Adam for each segment.
+    Evaluation uses the saved segment model for each query time. Total optimizer
+    steps = steps * segments.
+
+Checked-in configs
+  Config file                              seed width Adam lr batch collocation boundary boundary_weight physics_weight gradient_clip steps segments checkpoint_every log_every sensor_count eval_nodes eval_snapshots
+  generalized_PINN/configs/default.json    42    64  0.001   256          64      64            1.0            1.0           1.0  5000        4              250       100           64       2048              8
+  airfoil_PINN/configs/default.json        42    64  0.001   256         128     128            1.0            1.0           1.0  5000        4              250       100           64       4096              8
+
+Steps are per segment for segmented training. For plain and attention, the
+trainer uses one segment. The generalized CLI defaults to generalized_PINN/
+configs/default.json, both datasets, and generalized_PINN/runs/both. The
+airfoil_PINN wrapper defaults to the airfoil dataset and
+airfoil_PINN/configs/default.json. Data and geometry defaults:
+  cylinder: Data/prepared/cylinder_crop.npz, radius 0.5, center (0,0); Reynolds
+    number is read from the dataset.
+  airfoil: proprietary_data/300_1pt0 (prefers Spatial_files_with_body), Re 300,
+    dt 0.0002, motion frequency omega 4, amplitude fallback 0.25, phase 0,
+    center x 0, ellipse semi-axes (0.5, 0.0625), crop
+    x=[-1.5,6.0], y=[-1.5,1.5]. Body columns in converted files are used to fit
+    the actual motion when present.
+
+Relevant CLI overrides include --dataset, --config, --experiment, --device,
+--cylinder-data, --airfoil-data, --run-dir, --resume, and the cylinder/airfoil
+geometry options shown by python generalized_PINN/train.py train --help.
+
+
+3. SENSOR-OBSERVATION ENCODER PINN (sensor_observation_PINN/)
+------------------------------------------------------------
+
+Separate entry points train_cylinder.py and train_airfoil.py call one shared
+trainer. This is an implemented experiment architecture; its scripts save a
+checkpoint and sampled evaluation metrics when run.
+
+Encoder
+  One sensor token has five values: normalized x, normalized y, time offset
+  from the center frame, u / component-RMS(u), and v / component-RMS(v).
+  Token MLP: Linear(5,width) + tanh, then Linear(width,width) + tanh.
+  Sensor mixer: 2 Transformer encoder layers; width model dimension, 4 heads,
+  feed-forward dimension 2*width, GELU activation, norm_first=True, and the
+  PyTorch TransformerEncoderLayer default dropout (0.1).
+  Pooling: one learned width-dimensional query and multi-head attention over
+  the mixed sensor tokens; 4 heads. Output is the single latent vector z.
+
+Decoder and losses
+  Concatenates z with the generalized trainer's 11 query/case features.
+  Decoder: Linear(width+11,width), then two Linear(width,width) layers, all
+  with tanh, followed by Linear(width,2) for u,v.
+  Optimizer: Adam, lr=0.001, gradient norm clipped to 1.0; no scheduler.
+  Loss: masked sensor velocity MSE + physics_weight * (continuity MSE +
+  vorticity-transport MSE) + boundary_weight * wall velocity MSE.
+  Physics and wall defaults: physics_weight=1, boundary_weight=1; derivatives
+  are taken with z held fixed.
+
+Training defaults for both entry points
+  seed=42; width=96; steps=5000; batch=64 masked targets; sensors=64;
+  context_radius=2 snapshots on either side; mask_fraction=0.2;
+  collocation=64; boundary=64; physics_weight=1; boundary_weight=1;
+  noise_level=0; device=auto.
+  Each update chooses one time, masks a fraction of its valid sensor records,
+  and uses the remaining same-frame observations plus available observations
+  from the five-frame context window as encoder input. Targets are sampled
+  without replacement unless fewer than batch targets are available. Airfoil
+  sensors inside the moving body are excluded at each time.
+  --noise-level is a fraction of each velocity component's RMS; Gaussian noise
+  is added to context and supervised target velocities, not to physics labels.
+  NumPy and PyTorch random generators are initialized from --seed.
+  Evaluation uses clean reference velocities at up to 2,048 non-sensor nodes
+  and up to 8 snapshots. These counts are fixed in the current implementation.
+
+CLI options include --data, --run-dir, --steps, --width, --batch, --sensors,
+--context-radius, --mask-fraction, --collocation, --boundary,
+--physics-weight, --boundary-weight, --noise-level, --seed, and --device.
+
+
+4. NON-LEARNED SENSOR INTERPOLATION REFERENCE (PINN/train.py interpolate)
+-------------------------------------------------------------------------
+
+This is an evaluation baseline, not a trained neural architecture. It uses the
+same 64 farthest-point sensor layout. For each time and non-sensor grid node it
+uses linear Delaunay interpolation from the sensor triangle; points outside
+the sensor convex hull use the nearest sensor. There are no trainable weights,
+optimizer, epochs, or loss hyperparameters. Its key setting is sensor count=64.
+
+
+Reading the saved run files
+---------------------------
+  PINN and archived PINN runs: config.json/log records may identify the preset;
+  per-experiment metrics record segment count, steps, and errors.
+  generalized_PINN and airfoil_PINN: the corresponding configs/default.json
+  files define training values; metrics.json records the experiment and totals.
+  sensor_observation_PINN: CLI values are written only partially in
+  checkpoint.pt and metrics.json. Keep the command line with experiment results
+  when overriding defaults.
+
