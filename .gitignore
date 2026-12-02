@@ -83,4 +83,6 @@ proprietary_data/*
 /specialist-checkout/
 /PINN/results_airfoil_re300_19147/prepared.npz
 /PINN/runs/airfoil_local/prepared.npz
+/PINN/runs/airfoil_local/
+/PINN/airfoil-hpc-handoff.zip
 

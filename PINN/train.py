@@ -77,9 +77,17 @@ def residual(model,x,re):
 def route_segment(edges,t):
     return min(max(int(np.searchsorted(edges,t,side="right")-1),0),len(edges)-2)
 
-def train(args,d,sensors,c,kind):
+def velocity_run_signature(d, sensors):
+    checksum = hashlib.sha256()
+    for a in (d['xy'], d['times'], d['fields'], sensors, d['re']):
+        checksum.update(np.ascontiguousarray(a))
+    return checksum.hexdigest()
+
+def train(args,d,sensors,c,kind,*,training_only=False):
     out=Path(args.run_dir)/kind; out.mkdir(parents=True,exist_ok=True); device=torch.device(args.device if args.device!='auto' else ('cuda' if torch.cuda.is_available() else 'cpu')); torch.manual_seed(c['seed']); rng=np.random.default_rng(c['seed']); times=d['times']; xy=d['xy']; fields=d['fields']; nseg=c['segments'] if kind=='segmented' else 1; edges=np.linspace(times[0],times[-1],nseg+1)
-    lo=np.r_[xy.min(0),times[0]]; hi=np.r_[xy.max(0),times[-1]]; model=Net(c['width'],kind=='attention',(lo+hi)/2,np.maximum((hi-lo)/2,1e-6)).to(device); opt=torch.optim.Adam(model.parameters(),lr=c['lr']); ck=out/'checkpoint.pt'; segstart=0; step=0; completed=[]; elapsed=0.; sig=hashlib.sha256(xy.tobytes()+times.tobytes()+fields.tobytes()+sensors.tobytes()).hexdigest()
+    lo=np.r_[xy.min(0),times[0]]; hi=np.r_[xy.max(0),times[-1]]; model=Net(c['width'],kind=='attention',(lo+hi)/2,np.maximum((hi-lo)/2,1e-6)).to(device); opt=torch.optim.Adam(model.parameters(),lr=c['lr']); ck=out/'checkpoint.pt'; segstart=0; step=0; completed=[]; elapsed=0.; sig=None if training_only else hashlib.sha256(xy.tobytes()+times.tobytes()+fields.tobytes()+sensors.tobytes()).hexdigest()
+    if training_only:
+        sig=velocity_run_signature(d,sensors)
     if args.resume and ck.exists():
         state=torch.load(ck,map_location=device,weights_only=False)
         if state['config']!=c or state['signature']!=sig: raise ValueError('Checkpoint mismatch')
@@ -97,6 +105,7 @@ def train(args,d,sensors,c,kind):
         completed.append({k:v.detach().cpu().clone() for k,v in model.state_dict().items()}); step=0; opt=torch.optim.Adam(model.parameters(),lr=c['lr']); checkpoint(seg+1,0); print(kind,'segment',seg+1,'loss',float(loss.detach()),flush=True)
         if args.stop_after_segment and seg+1 == args.stop_after_segment: return
     if len(completed)!=nseg: raise RuntimeError('Incomplete checkpoint')
+    if training_only: return
     model.eval(); held=np.ones(len(xy),bool); held[sensors]=False; ti=len(times)//2; coords=xy[held]; preds=[]; seg=route_segment(edges,times[ti]); model.load_state_dict(completed[seg])
     with torch.no_grad():
         for chunk in np.array_split(coords,max(1,int(np.ceil(len(coords)/4096)))):
