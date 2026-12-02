@@ -1,0 +1,97 @@
+{
+  "experiment_name": "sundar2025_M2_TD_TLLR_PVS_pilot",
+  "variant": "M2_TD+TLLR",
+  "seed": 42,
+  "data": {
+    "path": "proprietary_data/300_1pt0/300_1pt0",
+    "dt": 0.0002,
+    "body_center_x": 0.0,
+    "body_center_y": 0.0,
+    "body_a": 0.5,
+    "body_b": 0.0625,
+    "body_amplitude": 0.25,
+    "body_omega": 4.0,
+    "body_phase": 0.0,
+    "domain": {
+      "xmin": -1.5,
+      "xmax": 3.5,
+      "ymin": -2.0,
+      "ymax": 2.0
+    }
+  },
+  "physics": {
+    "reynolds": 300.0
+  },
+  "model": {
+    "width": 100,
+    "depth": 10
+  },
+  "sampling": {
+    "mode": "PVS",
+    "coarsen_stride": 3,
+    "vorticity_cutoff": 0.1,
+    "weak_vorticity_fraction": 0.05,
+    "near_field_xmax": 1.0,
+    "nf_time_stride": 8,
+    "ff_time_stride": 32,
+    "phy_time_stride": 1,
+    "ib_markers_per_frame": 256,
+    "phy_points_per_frame": 4000
+  },
+  "training": {
+    "n_segments": 2,
+    "steps_per_segment": 30000,
+    "lr_schedule": [
+      [
+        10000,
+        0.001
+      ],
+      [
+        20000,
+        0.0005
+      ],
+      [
+        30000,
+        0.0001
+      ]
+    ],
+    "tllr_steps_per_segment": 20000,
+    "tllr_lr_schedule": [
+      [
+        10000,
+        0.0002
+      ],
+      [
+        20000,
+        0.0001
+      ]
+    ],
+    "batch_bulk": 2048,
+    "batch_inlet": 256,
+    "batch_ib": 512,
+    "batch_phy": 2048,
+    "loss_weights": {
+      "bulk": 1.0,
+      "inlet": 1.0,
+      "ib": 0.001,
+      "momentum": 0.01,
+      "continuity": 0.01
+    },
+    "log_every": 5000,
+    "checkpoint_every": 10000,
+    "eval_spatial_stride": 3,
+    "eval_frame_stride": 4,
+    "final_eval_spatial_stride": 2,
+    "final_eval_frame_stride": 2
+  },
+  "resolved_body": {
+    "center_x": 0.0,
+    "center_y": -1.5193354499065364e-10,
+    "a": 0.5,
+    "b": 0.0625,
+    "amplitude": 0.2500000003452587,
+    "omega": 4.0,
+    "phase": -4.958530320950507e-10
+  },
+  "plunging_period": 1.5707963267948966
+}

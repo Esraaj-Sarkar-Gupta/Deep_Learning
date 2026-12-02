@@ -1,0 +1,28 @@
+{
+  "experiment_name": "sota_airfoil_fast_debug",
+  "elapsed_seconds": 23.65,
+  "mean_unseen_rel_l2_u_pct": 33.8802791817444,
+  "mean_unseen_rel_l2_v_pct": 101.27721644867619,
+  "windows": [
+    {
+      "window": 1,
+      "t_start": 36.211200000000005,
+      "t_end": 39.3354,
+      "rmse_u": 0.3934978552245729,
+      "rmse_v": 0.5115286582277367,
+      "rel_l2_u": 34.23496535346523,
+      "rel_l2_v": 100.57399356435181,
+      "eval_points": 64356
+    },
+    {
+      "window": 2,
+      "t_start": 38.8926,
+      "t_end": 42.5088,
+      "rmse_u": 0.38536103310564024,
+      "rmse_v": 0.5177058844297627,
+      "rel_l2_u": 33.52559301002358,
+      "rel_l2_v": 101.98043933300056,
+      "eval_points": 74403
+    }
+  ]
+}

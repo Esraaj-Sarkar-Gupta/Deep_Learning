@@ -1,0 +1,19 @@
+{
+  "label": "plunging-airfoil velocity PINN",
+  "seed": 42,
+  "width": 64,
+  "lr": 0.001,
+  "batch": 256,
+  "collocation": 128,
+  "boundary": 128,
+  "boundary_weight": 1.0,
+  "physics_weight": 1.0,
+  "gradient_clip": 1.0,
+  "steps": 5000,
+  "segments": 4,
+  "checkpoint_every": 250,
+  "log_every": 100,
+  "sensor_count": 64,
+  "eval_nodes": 4096,
+  "eval_snapshots": 8
+}

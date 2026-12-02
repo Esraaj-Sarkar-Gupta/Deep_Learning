@@ -1,0 +1,81 @@
+{
+  "experiment_name": "sundar2025_v2_mmlp_1T_pvs",
+  "variant": "M2_TD+TLLR",
+  "seed": 42,
+  "data": {
+    "path": "proprietary_data/300_1pt0/300_1pt0",
+    "dt": 0.0002,
+    "body_center_x": 0.0,
+    "body_center_y": 0.0,
+    "body_a": 0.5,
+    "body_b": 0.0625,
+    "body_amplitude": 0.25,
+    "body_omega": 4.0,
+    "body_phase": 0.0,
+    "domain": {
+      "xmin": -1.5,
+      "xmax": 3.5,
+      "ymin": -2.0,
+      "ymax": 2.0
+    }
+  },
+  "physics": {
+    "reynolds": 300.0
+  },
+  "model": {
+    "width": 100,
+    "depth": 10,
+    "backbone": "mmlp",
+    "body_relative_features": true
+  },
+  "sampling": {
+    "mode": "PVS",
+    "coarsen_stride": 3,
+    "vorticity_cutoff": 0.1,
+    "weak_vorticity_fraction": 0.05,
+    "near_field_xmax": 1.0,
+    "nf_time_stride": 8,
+    "ff_time_stride": 32,
+    "phy_time_stride": 1,
+    "ib_markers_per_frame": 256,
+    "phy_points_per_frame": 4000,
+    "near_body_phy_fraction": 0.45
+  },
+  "training": {
+    "n_segments": 4,
+    "overlap_frames": 2,
+    "steps_per_segment": 25000,
+    "tllr_steps_per_segment": 15000,
+    "lr_schedule_type": "cosine",
+    "lr_start": 0.001,
+    "lr_min": 2e-05,
+    "tllr_lr_start": 0.0003,
+    "tllr_lr_min": 1e-05,
+    "batch_bulk": 2048,
+    "batch_inlet": 256,
+    "batch_ib": 512,
+    "batch_phy": 2048,
+    "batch_interface": 512,
+    "grad_clip": 1.0,
+    "loss_weights": {
+      "bulk": 1.0,
+      "inlet": 1.0,
+      "ib": 0.001,
+      "momentum": 0.01,
+      "continuity": 0.01,
+      "interface": 1.0
+    },
+    "use_best_checkpoint": true,
+    "lbfgs_steps": 250,
+    "lbfgs_batch_bulk": 8192,
+    "lbfgs_batch_phy": 8192,
+    "lbfgs_batch_ib": 1024,
+    "lbfgs_batch_inlet": 512,
+    "log_every": 2500,
+    "checkpoint_every": 5000,
+    "eval_spatial_stride": 3,
+    "eval_frame_stride": 4,
+    "final_eval_spatial_stride": 2,
+    "final_eval_frame_stride": 2
+  }
+}
