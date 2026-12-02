@@ -1,3 +1,7 @@
+# Watch the video that explains our project
+
+[Click the link!](https://youtu.be/d5wLESjSqSo)
+
 # Airfoil PINN: physics, losses, and architecture
 
 This note explains the physics used for the plunging-airfoil model, how its losses relate to the fixed-cylinder model, and what the three network variants contain. The attached [paper](docs/rahul_etal.pdf) is the reference for the moving-boundary setup. The implementation details below describe the trainers in `generalized_PINN/` and `airfoil_PINN/`.
