@@ -1,0 +1,46 @@
+experiment_name: "cylinder_transolver_fast"
+seed: 42
+device: "cuda"
+
+data:
+  data_dir: "./data/cylinder"
+  xy_file: "xy.npy"
+  times_file: "times.npy"
+  fields_file: "fields.npy"
+  train_ratio: 0.8
+  val_ratio: 0.1
+  test_ratio: 0.1
+  history_steps: 2
+  rollout_steps: 2
+  stride: 2
+  cylinder_center: [0.0, 0.0]
+  cylinder_radius: 0.5
+  normalize: true
+
+model:
+  name: "TemporalTransolver"
+  hidden_dim: 64
+  num_layers: 3
+  num_heads: 4
+  slice_num: 32
+  mlp_ratio: 2
+  dropout: 0.0
+  use_sdf_features: true
+  predict_delta: true
+
+training:
+  epochs: 30
+  batch_size: 4
+  lr: 1.5e-3
+  weight_decay: 1.0e-4
+  grad_clip: 1.0
+  scheduler: "cosine"
+  warmup_epochs: 3
+  pushforward_prob: 0.5
+  loss_weights:
+    rel_l2: 1.0
+    mse: 0.1
+    wall_bc: 0.2
+  eval_rollout_horizon: 15
+  save_dir: "./checkpoints/cylinder_fast"
+  log_interval: 5

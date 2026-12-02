@@ -1,0 +1,73 @@
+{
+  "experiment_name": "sota_airfoil_fast_debug",
+  "seed": 2026,
+  "data": {
+    "path": "proprietary_data/300_1pt0/300_1pt0",
+    "format": "airfoil_dir",
+    "dt": 0.0002,
+    "body_center_x": 0.0,
+    "body_center_y": 0.0,
+    "body_a": 0.5,
+    "body_b": 0.0625,
+    "body_amplitude": 0.25,
+    "body_omega": 4.0,
+    "body_phase": 0.0,
+    "domain": {
+      "xmin": -1.5,
+      "xmax": 6.0,
+      "ymin": -1.5,
+      "ymax": 1.5
+    },
+    "n_sensors": 64,
+    "bin_size": 0.5,
+    "n_holdout": 1024,
+    "heldout_time_stride": 2
+  },
+  "physics": {
+    "reynolds_start": 100.0,
+    "reynolds_target": 300.0,
+    "re_anneal_fraction": 0.4,
+    "boundary_layer_delta": 0.04
+  },
+  "model": {
+    "architecture": "physicsformer_sdf",
+    "d_model": 64,
+    "n_heads": 4,
+    "n_layers": 2,
+    "d_ff": 128,
+    "seq_len": 5,
+    "seq_dt": 0.05,
+    "fourier_features": 16,
+    "fourier_scale": 2.0,
+    "hard_noslip": true
+  },
+  "training": {
+    "n_time_windows": 2,
+    "window_overlap_ratio": 0.15,
+    "epochs_per_window": 100,
+    "lbfgs_steps_per_window": 0,
+    "lr": 0.001,
+    "lr_min": 0.0001,
+    "batch_collocation": 512,
+    "near_wall_fraction": 0.45,
+    "wake_fraction": 0.35,
+    "causal_epsilon": 1.5,
+    "causal_bins": 8,
+    "loss_weights": {
+      "data": 10.0,
+      "pde_momentum": 1.0,
+      "pde_continuity": 1.0,
+      "window_overlap": 5.0
+    },
+    "eval_every": 50
+  },
+  "resolved_body_meta": {
+    "center_x": 0.0,
+    "center_y": -1.5193354499065364e-10,
+    "a": 0.5,
+    "b": 0.0625,
+    "amplitude": 0.2500000003452587,
+    "omega": 4.0,
+    "phase": -4.958530320950507e-10
+  }
+}

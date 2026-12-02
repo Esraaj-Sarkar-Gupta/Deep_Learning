@@ -1,0 +1,7 @@
+row_label,model,steps,eval_points,u_rrmse_pct,u_rmse,u_mae,u_r2,v_rrmse_pct,v_rmse,v_mae,v_r2,runtime_min,notes
+"Segment 1 (t=[36.21, 39.36], 2T)",Sundar M2_TD+TLLR + PVS (Pilot),30000,4473836,3.35,0.038,0.0257,0.9914,7.41,0.0364,0.0234,0.9945,11.49,Trained from scratch (lr: 1e-3 -> 5e-4 -> 1e-4) on 2 plunging cycles
+"Segment 2 Final (t=[39.36, 42.51], 2T)",Sundar M2_TD+TLLR + PVS (Pilot),20000,4473983,4.26,0.0482,0.0284,0.9862,8.59,0.0422,0.024,0.9926,7.59,Weight-transferred from Seg 1 with reduced LR (TLLR: 2e-4 -> 1e-4)
+Pilot Overall Mean (Seg 1 & 2),Sundar M2_TD+TLLR + PVS (Pilot),50000,8947819,3.8,0.0431,0.0271,0.9888,8.0,0.0393,0.0237,0.9936,19.09,Only 2% of paper step budget (50k vs 2.5M); evaluated on 112 unseen frames
+Pilot Best Checkpoint Step (Seg 2 @ 15k),Sundar M2_TD+TLLR + PVS (Pilot),15000,subset,2.71,,,,6.24,,,0.9961,5.8,Lowest logged unseen error before minor late mini-batch jitter at lr=1e-4
+Paper Benchmark (Sundar et al. Table 11),"M2_TD+TLLR + PVS (Omega_2^r, lambda_IB=0.001)",2500000,Ref-IBM,,,,,3.99,0.036,0.0155,0.9984,~893 (est. 14.9h),Reference target from arXiv:2503.15679v1 Table 11 (1.5M + 1.0M steps)
+Best Prior Repo Airfoil PINN (64 sensors),"sota_airfoil_pinn (PhysicsFormer-SDF, job 19146)",12000,575501,36.57,0.4173,,,110.85,0.5632,,,32.16,Sparse 64 fixed spatial sensors (wake vortices spatially under-sampled)

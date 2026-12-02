@@ -1,0 +1,31 @@
+{
+  "case": "cylinder",
+  "steps": 500,
+  "elapsed_seconds": 16.411060204729438,
+  "sensor_count": 256,
+  "masked_sensor_training": true,
+  "noise_level": 0.0,
+  "outputs": [
+    "u",
+    "v"
+  ],
+  "eval_times": [
+    400.0,
+    402.8,
+    405.7,
+    408.5,
+    411.4,
+    414.2,
+    417.1,
+    420.0
+  ],
+  "eval_points": 16248,
+  "rmse_uv": [
+    0.385497510433197,
+    0.2542794644832611
+  ],
+  "relative_l2_percent_uv": [
+    49.32056427001953,
+    100.13390350341797
+  ]
+}

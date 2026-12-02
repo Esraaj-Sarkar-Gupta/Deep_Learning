@@ -1,0 +1,11 @@
+run_dir,case,noise_level,sensor_count,steps,eval_points,u_rmse,v_rmse,u_relative_l2_percent,v_relative_l2_percent,elapsed_seconds
+airfoil_noise_0.0_sensors_64_steps_100_seed_42_job_19095,airfoil,0.0,64,100,16046,0.724791,0.62552,63.5872,121.6414,6.87
+airfoil_noise_0.0_sensors_256_steps_500_seed_42_job_19099,airfoil,0.0,256,500,16087,0.668081,0.65469,58.2036,127.0998,17.4
+airfoil_noise_0.0_sensors_256_steps_5000_seed_42_job_19104,airfoil,0.0,256,5000,16080,0.557804,0.574138,49.1407,114.0115,171.54
+airfoil_noise_0.05_sensors_256_steps_5000_seed_42_job_19111,airfoil,0.05,256,5000,16100,0.551265,0.586893,48.2964,114.3905,172.94
+airfoil_noise_0.10_sensors_256_steps_5000_seed_42_job_19112,airfoil,0.1,256,5000,16100,0.571874,0.594858,50.102,115.9429,171.24
+cylinder_noise_0.0_sensors_64_steps_100_seed_42_job_19094,cylinder,0.0,64,100,16280,0.450201,0.260837,58.1008,101.8216,20.02
+cylinder_noise_0.0_sensors_256_steps_500_seed_42_job_19098,cylinder,0.0,256,500,16248,0.385498,0.254279,49.3206,100.1339,16.41
+cylinder_noise_0.0_sensors_256_steps_5000_seed_42_job_19103,cylinder,0.0,256,5000,16248,0.262756,0.238666,34.085,95.0049,215.73
+cylinder_noise_0.05_sensors_256_steps_5000_seed_42_job_19109,cylinder,0.05,256,5000,16272,0.27022,0.244759,35.0775,94.4634,162.35
+cylinder_noise_0.10_sensors_256_steps_5000_seed_42_job_19110,cylinder,0.1,256,5000,16272,0.271054,0.243037,35.1857,93.7991,162.74

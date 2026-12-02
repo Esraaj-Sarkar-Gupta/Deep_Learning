@@ -1,0 +1,8 @@
+row_label,model,t_range,adam_steps,u_rrmse_pct,u_rmse,u_r2,v_rrmse_pct,v_rmse,v_mae,v_r2,runtime_min,notes
+v2 Segment 1 (1T),"v2: mMLP + body features, 4x1T","[36.211, 37.786]",25000,1.84,0.0208,0.9974,4.12,0.0202,0.0114,0.9983,22.62,"From scratch, cosine LR 1e-3 -> 2e-5, + L-BFGS"
+v2 Segment 2 (1T),"v2: mMLP + body features, 4x1T","[37.736, 39.360]",15000,1.5,0.017,0.9983,3.46,0.0171,0.0101,0.9988,14.41,"TLLR warm start, cosine LR 3e-4 -> 1e-5, overlap interface loss, + L-BFGS (reverted if worse)"
+v2 Segment 3 (1T),"v2: mMLP + body features, 4x1T","[39.311, 40.934]",15000,1.41,0.0159,0.9985,3.12,0.0154,0.0094,0.999,14.4,"TLLR warm start, cosine LR 3e-4 -> 1e-5, overlap interface loss, + L-BFGS (reverted if worse)"
+v2 Segment 4 (1T),"v2: mMLP + body features, 4x1T","[40.885, 42.509]",15000,1.31,0.0149,0.9987,2.91,0.0144,0.0088,0.9992,14.31,"TLLR warm start, cosine LR 3e-4 -> 1e-5, overlap interface loss, + L-BFGS (reverted if worse)"
+v2 Overall Mean (4 segments),"v2: mMLP + body features, 4x1T","[36.211, 42.509]",70000,1.51,0.0171,0.9982,3.4,0.0168,0.0099,0.9988,65.76,Median 56.1 ms/iter on RTX PRO 6000 MIG 2g.48gb (job 19235)
+v1 Overall Mean (2 segments),"v1: exact paper MLP, 2x2T (pilot)","[36.211, 42.509]",50000,3.8,0.0431,0.9888,8.0,0.0393,0.0237,0.9936,19.09,Median 21.4 ms/iter (job 19202)
+Paper Benchmark (Table 11),Sundar et al. M2_TD+TLLR + PVS,4T,2500000,,,,3.99,0.036,0.0155,0.9984,,arXiv:2503.15679v1 reference target
