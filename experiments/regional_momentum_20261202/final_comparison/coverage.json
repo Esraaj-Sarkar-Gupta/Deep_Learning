@@ -1,0 +1,12 @@
+{
+  "nodes": 297229,
+  "full_prepared_nodes": 300084,
+  "blend_support_nodes": 9380,
+  "blend_support_fraction": 0.03155815886067645,
+  "fully_interpolation_nodes": 2345,
+  "fully_interpolation_fraction": 0.007889539715169112,
+  "mean_interpolation_coefficient": 0.016582109034061432,
+  "active_blend_support_fraction": 0.0,
+  "gate": "quintic in x: alpha=1 at x<=-1.2, alpha=0 at x>=-.8; independent of CFD values",
+  "wake_and_near_body_unchanged": true
+}

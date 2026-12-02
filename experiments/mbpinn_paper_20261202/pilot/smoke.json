@@ -1,0 +1,14 @@
+{
+  "analytic_ns_max_error": 1.4040418133687282e-16,
+  "motion_time_chain_error": 0.0,
+  "wall_velocity_fd_max_error": 0.0005546212196350098,
+  "normalized_decoder_fd_max_error": 3.25031578540802e-05,
+  "reload_exact": true,
+  "weight_transfer_exact": true,
+  "routing_passed": true,
+  "finite_gradients": true,
+  "parameters": 91603,
+  "residual64_backward_seconds": 0.05109631000086665,
+  "process_peak_resident_bytes": 300949504,
+  "cuda_peak_bytes": null
+}

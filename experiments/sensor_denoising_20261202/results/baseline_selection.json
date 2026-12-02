@@ -1,0 +1,12 @@
+{
+  "dev_noisy_masked_mse": {
+    "spatial": 0.06843586948981634,
+    "training_mean": 0.09091301262378693,
+    "sensor_phase": 0.0002662170509886511,
+    "ridge": 0.004129322601554623
+  },
+  "phase_harmonics": 16,
+  "ridge_alpha": 10.0,
+  "strongest_field_capable_baseline": "sensor_phase",
+  "selection": "cycle-three noisy hidden targets only; no clean values or dense fields"
+}

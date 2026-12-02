@@ -1,0 +1,14 @@
+[
+  {
+    "segment": 0,
+    "updates": 6000,
+    "seconds_including_validation": 726.1865676000016,
+    "initial_parameter_sha256": "a1cc1952d75a3b910b71b07d0ec237773031215b3aa1346e06a6c108b8b7c331"
+  },
+  {
+    "segment": 1,
+    "updates": 6000,
+    "seconds_including_validation": 1001.5863337999908,
+    "initial_parameter_sha256": "299d30e634b401e94aecf8c1d1ed172d57e97d5b775ace0bc6dfd4bd7b594f0d"
+  }
+]

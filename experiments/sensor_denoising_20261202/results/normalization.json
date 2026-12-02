@@ -1,0 +1,16 @@
+{
+  "mean": [
+    1.0572104454040527,
+    0.0023722979240119457
+  ],
+  "scale": [
+    0.2522159516811371,
+    0.3529367744922638
+  ],
+  "noise_sigma_uv": [
+    0.012595174146293398,
+    0.017629196350725688
+  ],
+  "noise_scale_source": "component std across training frames and 64 sensor sites only",
+  "normalization_source": "noisy training sensor bank only"
+}

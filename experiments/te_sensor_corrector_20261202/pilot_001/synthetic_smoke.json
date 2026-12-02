@@ -1,0 +1,7 @@
+{
+  "zero_initial_delta": 0.0,
+  "outside_delta_after_updates": 0.0,
+  "c2_first_derivative_max": 0.0,
+  "c2_second_derivative_max": 0.0,
+  "status": "passed"
+}

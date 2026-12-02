@@ -1,0 +1,33 @@
+{
+  "300_1pt0/convert_add_body_position.py": "67f3c1610bb6f479a444b1c038e419890acb1134bf62864e24b5faa97668bd31",
+  "300_1pt0/plot_three_timestamps.py": "624b3dbaa3bfcde2ad79c48b2a6293e505884cf5bdbe45f895a9763e2438044d",
+  "training_frame": "300_1pt0/Spatial_files/AllinOne181056.dat",
+  "time": 36.211200000000005,
+  "body_center_y": 0.08137439902729939,
+  "wall_velocity_v": 0.9455428678421374,
+  "raw_check": {
+    "interior": {
+      "points": 5538,
+      "rmse_to_rigid_velocity": [
+        0.4871700617338569,
+        0.12366448101324276
+      ],
+      "mean_uv": [
+        -0.02732791363819069,
+        0.9574133907547812
+      ]
+    },
+    "surface_band": {
+      "points": 384,
+      "rmse_to_rigid_velocity": [
+        0.14081878832155836,
+        0.2223157861260929
+      ],
+      "mean_uv": [
+        -0.01180708667447918,
+        0.9291136424739576
+      ]
+    }
+  },
+  "interpretation": "Training-only diagnostic of rigid-body values; dense targets not passed to fitting or model selection. Boundary convention supported by archive motion/geometry and rigid-body field check; full solver viscosity/pressure metadata unverified."
+}

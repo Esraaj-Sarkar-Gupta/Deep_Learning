@@ -1,0 +1,14 @@
+{
+  "data_only": {
+    "seconds": 9.484974900027737,
+    "selected_step": 3000,
+    "dev_noisy_mse": 0.04606764763593674,
+    "parameters": 2482
+  },
+  "physics": {
+    "seconds": 21.39217110001482,
+    "selected_step": 3000,
+    "dev_noisy_mse": 0.05501540005207062,
+    "parameters": 2482
+  }
+}

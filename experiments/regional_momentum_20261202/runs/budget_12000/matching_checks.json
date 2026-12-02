@@ -1,0 +1,6 @@
+{
+  "batch_hashes_identical": true,
+  "first_initialization_identical": true,
+  "parallel_wall_seconds": 766.4255740999943,
+  "later_initialization": "each inherits its own predecessor final weights"
+}

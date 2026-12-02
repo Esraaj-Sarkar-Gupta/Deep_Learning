@@ -1,0 +1,27 @@
+{
+  "region": "trailing_edge",
+  "scores_pct_of_full_uv_sse": {
+    "trailing_edge": 63.51889159062826,
+    "near_wake": 22.57059287031023,
+    "downstream_wake": 0.3254699290105669
+  },
+  "windows": {
+    "trailing_edge": [
+      0.25,
+      0.8,
+      0.3
+    ],
+    "near_wake": [
+      0.8,
+      2.5,
+      0.6
+    ],
+    "downstream_wake": [
+      2.5,
+      6.0,
+      0.75
+    ]
+  },
+  "base_sha256": "a0a9bcdb7be558ca02d85f32c0b892e150195c78c1f75366897141934b070d75",
+  "data_sha256": "d465109cf5da996266d6dc24bd7f02a32276d4ccf8e28053f909c48c84427431"
+}

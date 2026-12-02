@@ -1,0 +1,3085 @@
+probe,method,time,v
+Trailing edge,CFD truth,36.211200000000005,1.13162
+Trailing edge,CFD truth,36.235800000000005,1.24506
+Trailing edge,CFD truth,36.260400000000004,1.32362
+Trailing edge,CFD truth,36.285000000000004,1.37577
+Trailing edge,CFD truth,36.3096,1.39971
+Trailing edge,CFD truth,36.3342,1.3825
+Trailing edge,CFD truth,36.3588,1.31449
+Trailing edge,CFD truth,36.3834,1.20585
+Trailing edge,CFD truth,36.408,1.0828
+Trailing edge,CFD truth,36.4326,0.970972
+Trailing edge,CFD truth,36.4572,0.884767
+Trailing edge,CFD truth,36.4818,0.825474
+Trailing edge,CFD truth,36.5064,0.786036
+Trailing edge,CFD truth,36.531,0.758181
+Trailing edge,CFD truth,36.5556,0.736574
+Trailing edge,CFD truth,36.580200000000005,0.718591
+Trailing edge,CFD truth,36.604800000000004,0.703207
+Trailing edge,CFD truth,36.629400000000004,0.690109
+Trailing edge,CFD truth,36.654,0.679718
+Trailing edge,CFD truth,36.6786,0.672562
+Trailing edge,CFD truth,36.7032,0.669159
+Trailing edge,CFD truth,36.7278,0.669616
+Trailing edge,CFD truth,36.7524,0.673727
+Trailing edge,CFD truth,36.777,0.681086
+Trailing edge,CFD truth,36.8016,0.691158
+Trailing edge,CFD truth,36.8262,0.702595
+Trailing edge,CFD truth,36.8508,0.711035
+Trailing edge,CFD truth,36.8754,0.699519
+Trailing edge,CFD truth,36.9,0.585668
+Trailing edge,CFD truth,36.924600000000005,0.100469
+Trailing edge,CFD truth,36.949200000000005,-0.61407
+Trailing edge,CFD truth,36.973800000000004,-0.976105
+Trailing edge,CFD truth,36.998400000000004,-1.14136
+Trailing edge,CFD truth,37.023,-1.25131
+Trailing edge,CFD truth,37.0476,-1.32718
+Trailing edge,CFD truth,37.0722,-1.37702
+Trailing edge,CFD truth,37.0968,-1.39808
+Trailing edge,CFD truth,37.1214,-1.37714
+Trailing edge,CFD truth,37.146,-1.30573
+Trailing edge,CFD truth,37.1706,-1.19562
+Trailing edge,CFD truth,37.1952,-1.07339
+Trailing edge,CFD truth,37.2198,-0.963822
+Trailing edge,CFD truth,37.2444,-0.880179
+Trailing edge,CFD truth,37.269,-0.822853
+Trailing edge,CFD truth,37.293600000000005,-0.784536
+Trailing edge,CFD truth,37.318200000000004,-0.757198
+Trailing edge,CFD truth,37.342800000000004,-0.735821
+Trailing edge,CFD truth,37.3674,-0.717977
+Trailing edge,CFD truth,37.392,-0.702685
+Trailing edge,CFD truth,37.4166,-0.689714
+Trailing edge,CFD truth,37.4412,-0.679473
+Trailing edge,CFD truth,37.4658,-0.672564
+Trailing edge,CFD truth,37.4904,-0.669379
+Trailing edge,CFD truth,37.515,-0.670073
+Trailing edge,CFD truth,37.5396,-0.674382
+Trailing edge,CFD truth,37.5642,-0.681924
+Trailing edge,CFD truth,37.5888,-0.692119
+Trailing edge,CFD truth,37.6134,-0.703526
+Trailing edge,CFD truth,37.638000000000005,-0.711335
+Trailing edge,CFD truth,37.662600000000005,-0.696643
+Trailing edge,CFD truth,37.687200000000004,-0.566915
+Trailing edge,CFD truth,37.711800000000004,-0.0466092
+Trailing edge,CFD truth,37.7364,0.6541
+Trailing edge,CFD truth,37.761,0.991714
+Trailing edge,CFD truth,37.7856,1.15131
+Trailing edge,CFD truth,37.8102,1.25894
+Trailing edge,CFD truth,37.8348,1.33323
+Trailing edge,CFD truth,37.8594,1.38154
+Trailing edge,CFD truth,37.884,1.40007
+Trailing edge,CFD truth,37.9086,1.37515
+Trailing edge,CFD truth,37.9332,1.29951
+Trailing edge,CFD truth,37.9578,1.18671
+Trailing edge,CFD truth,37.9824,1.064
+Trailing edge,CFD truth,38.007000000000005,0.955665
+Trailing edge,CFD truth,38.031600000000005,0.873959
+Trailing edge,CFD truth,38.056200000000004,0.818442
+Trailing edge,CFD truth,38.0808,0.781371
+Trailing edge,CFD truth,38.1054,0.75481
+Trailing edge,CFD truth,38.13,0.733903
+Trailing edge,CFD truth,38.1546,0.716406
+Trailing edge,CFD truth,38.1792,0.701356
+Trailing edge,CFD truth,38.2038,0.688665
+Trailing edge,CFD truth,38.2284,0.678708
+Trailing edge,CFD truth,38.253,0.672106
+Trailing edge,CFD truth,38.2776,0.669278
+Trailing edge,CFD truth,38.3022,0.670275
+Trailing edge,CFD truth,38.3268,0.674889
+Trailing edge,CFD truth,38.351400000000005,0.682659
+Trailing edge,CFD truth,38.376000000000005,0.693027
+Trailing edge,CFD truth,38.400600000000004,0.704452
+Trailing edge,CFD truth,38.425200000000004,0.711555
+Trailing edge,CFD truth,38.4498,0.693342
+Trailing edge,CFD truth,38.4744,0.546027
+Trailing edge,CFD truth,38.499,-0.00850141
+Trailing edge,CFD truth,38.5236,-0.691521
+Trailing edge,CFD truth,38.5482,-1.00632
+Trailing edge,CFD truth,38.5728,-1.16004
+Trailing edge,CFD truth,38.5974,-1.26439
+Trailing edge,CFD truth,38.622,-1.3363
+Trailing edge,CFD truth,38.6466,-1.38258
+Trailing edge,CFD truth,38.6712,-1.39858
+Trailing edge,CFD truth,38.6958,-1.37044
+Trailing edge,CFD truth,38.720400000000005,-1.29203
+Trailing edge,CFD truth,38.745000000000005,-1.17817
+Trailing edge,CFD truth,38.769600000000004,-1.05623
+Trailing edge,CFD truth,38.794200000000004,-0.949807
+Trailing edge,CFD truth,38.8188,-0.870133
+Trailing edge,CFD truth,38.8434,-0.816118
+Trailing edge,CFD truth,38.868,-0.779864
+Trailing edge,CFD truth,38.8926,-0.753675
+Trailing edge,CFD truth,38.9172,-0.732943
+Trailing edge,CFD truth,38.9418,-0.71554
+Trailing edge,CFD truth,38.9664,-0.700591
+Trailing edge,CFD truth,38.991,-0.688029
+Trailing edge,CFD truth,39.0156,-0.678255
+Trailing edge,CFD truth,39.0402,-0.67185
+Trailing edge,CFD truth,39.064800000000005,-0.669269
+Trailing edge,CFD truth,39.089400000000005,-0.670515
+Trailing edge,CFD truth,39.114000000000004,-0.675332
+Trailing edge,CFD truth,39.138600000000004,-0.683283
+Trailing edge,CFD truth,39.1632,-0.693786
+Trailing edge,CFD truth,39.1878,-0.705077
+Trailing edge,CFD truth,39.2124,-0.711376
+Trailing edge,CFD truth,39.237,-0.689109
+Trailing edge,CFD truth,39.2616,-0.522336
+Trailing edge,CFD truth,39.2862,0.0646311
+Trailing edge,CFD truth,39.3108,0.726498
+Trailing edge,CFD truth,39.3354,1.02049
+Trailing edge,CFD truth,39.36,1.16925
+Trailing edge,CFD truth,39.3846,1.27089
+Trailing edge,CFD truth,39.4092,1.34079
+Trailing edge,CFD truth,39.433800000000005,1.38508
+Trailing edge,CFD truth,39.458400000000005,1.3981
+Trailing edge,CFD truth,39.483000000000004,1.36589
+Trailing edge,CFD truth,39.507600000000004,1.28376
+Trailing edge,CFD truth,39.5322,1.16817
+Trailing edge,CFD truth,39.5568,1.04671
+Trailing edge,CFD truth,39.5814,0.94217
+Trailing edge,CFD truth,39.606,0.864753
+Trailing edge,CFD truth,39.6306,0.812528
+Trailing edge,CFD truth,39.6552,0.777374
+Trailing edge,CFD truth,39.6798,0.751803
+Trailing edge,CFD truth,39.7044,0.731432
+Trailing edge,CFD truth,39.729,0.714278
+Trailing edge,CFD truth,39.7536,0.699531
+Trailing edge,CFD truth,39.778200000000005,0.687173
+Trailing edge,CFD truth,39.802800000000005,0.677643
+Trailing edge,CFD truth,39.827400000000004,0.671539
+Trailing edge,CFD truth,39.852000000000004,0.669249
+Trailing edge,CFD truth,39.8766,0.670786
+Trailing edge,CFD truth,39.9012,0.675873
+Trailing edge,CFD truth,39.9258,0.684052
+Trailing edge,CFD truth,39.9504,0.694725
+Trailing edge,CFD truth,39.975,0.705965
+Trailing edge,CFD truth,39.9996,0.711405
+Trailing edge,CFD truth,40.0242,0.684675
+Trailing edge,CFD truth,40.0488,0.496468
+Trailing edge,CFD truth,40.0734,-0.121198
+Trailing edge,CFD truth,40.098,-0.759044
+Trailing edge,CFD truth,40.1226,-1.03387
+Trailing edge,CFD truth,40.147200000000005,-1.17815
+Trailing edge,CFD truth,40.171800000000005,-1.27731
+Trailing edge,CFD truth,40.196400000000004,-1.34545
+Trailing edge,CFD truth,40.221000000000004,-1.38798
+Trailing edge,CFD truth,40.2456,-1.39829
+Trailing edge,CFD truth,40.2702,-1.36239
+Trailing edge,CFD truth,40.2948,-1.27693
+Trailing edge,CFD truth,40.3194,-1.15972
+Trailing edge,CFD truth,40.344,-1.0386
+Trailing edge,CFD truth,40.3686,-0.935632
+Trailing edge,CFD truth,40.3932,-0.860108
+Trailing edge,CFD truth,40.4178,-0.809369
+Trailing edge,CFD truth,40.4424,-0.775127
+Trailing edge,CFD truth,40.467,-0.750066
+Trailing edge,CFD truth,40.491600000000005,-0.729995
+Trailing edge,CFD truth,40.516200000000005,-0.713055
+Trailing edge,CFD truth,40.540800000000004,-0.698489
+Trailing edge,CFD truth,40.565400000000004,-0.6863
+Trailing edge,CFD truth,40.59,-0.67701
+Trailing edge,CFD truth,40.6146,-0.671212
+Trailing edge,CFD truth,40.6392,-0.669219
+Trailing edge,CFD truth,40.6638,-0.671008
+Trailing edge,CFD truth,40.6884,-0.676325
+Trailing edge,CFD truth,40.713,-0.684736
+Trailing edge,CFD truth,40.7376,-0.695507
+Trailing edge,CFD truth,40.7622,-0.706614
+Trailing edge,CFD truth,40.7868,-0.711066
+Trailing edge,CFD truth,40.8114,-0.679201
+Trailing edge,CFD truth,40.836,-0.467528
+Trailing edge,CFD truth,40.860600000000005,0.177805
+Trailing edge,CFD truth,40.885200000000005,0.789253
+Trailing edge,CFD truth,40.909800000000004,1.0467
+Trailing edge,CFD truth,40.934400000000004,1.18647
+Trailing edge,CFD truth,40.959,1.28278
+Trailing edge,CFD truth,40.9836,1.34879
+Trailing edge,CFD truth,41.0082,1.38924
+Trailing edge,CFD truth,41.0328,1.39665
+Trailing edge,CFD truth,41.0574,1.35711
+Trailing edge,CFD truth,41.082,1.26874
+Trailing edge,CFD truth,41.1066,1.15057
+Trailing edge,CFD truth,41.1312,1.0304
+Trailing edge,CFD truth,41.1558,0.929436
+Trailing edge,CFD truth,41.1804,0.855988
+Trailing edge,CFD truth,41.205000000000005,0.806736
+Trailing edge,CFD truth,41.229600000000005,0.773324
+Trailing edge,CFD truth,41.254200000000004,0.748685
+Trailing edge,CFD truth,41.278800000000004,0.728844
+Trailing edge,CFD truth,41.3034,0.712067
+Trailing edge,CFD truth,41.328,0.697648
+Trailing edge,CFD truth,41.3526,0.685632
+Trailing edge,CFD truth,41.3772,0.676565
+Trailing edge,CFD truth,41.4018,0.671021
+Trailing edge,CFD truth,41.4264,0.669275
+Trailing edge,CFD truth,41.451,0.671334
+Trailing edge,CFD truth,41.4756,0.676881
+Trailing edge,CFD truth,41.5002,0.685476
+Trailing edge,CFD truth,41.5248,0.696369
+Trailing edge,CFD truth,41.5494,0.707339
+Trailing edge,CFD truth,41.574000000000005,0.710626
+Trailing edge,CFD truth,41.598600000000005,0.673034
+Trailing edge,CFD truth,41.623200000000004,0.435953
+Trailing edge,CFD truth,41.647800000000004,-0.234001
+Trailing edge,CFD truth,41.6724,-0.817319
+Trailing edge,CFD truth,41.697,-1.05913
+Trailing edge,CFD truth,41.7216,-1.19496
+Trailing edge,CFD truth,41.7462,-1.28885
+Trailing edge,CFD truth,41.7708,-1.35304
+Trailing edge,CFD truth,41.7954,-1.39148
+Trailing edge,CFD truth,41.82,-1.39581
+Trailing edge,CFD truth,41.8446,-1.35231
+Trailing edge,CFD truth,41.8692,-1.26066
+Trailing edge,CFD truth,41.8938,-1.14123
+Trailing edge,CFD truth,41.918400000000005,-1.02178
+Trailing edge,CFD truth,41.943000000000005,-0.9227
+Trailing edge,CFD truth,41.967600000000004,-0.851287
+Trailing edge,CFD truth,41.992200000000004,-0.80356
+Trailing edge,CFD truth,42.0168,-0.771055
+Trailing edge,CFD truth,42.0414,-0.746924
+Trailing edge,CFD truth,42.066,-0.727381
+Trailing edge,CFD truth,42.0906,-0.71081
+Trailing edge,CFD truth,42.1152,-0.696578
+Trailing edge,CFD truth,42.1398,-0.684784
+Trailing edge,CFD truth,42.1644,-0.675987
+Trailing edge,CFD truth,42.189,-0.670694
+Trailing edge,CFD truth,42.2136,-0.669272
+Trailing edge,CFD truth,42.2382,-0.671627
+Trailing edge,CFD truth,42.2628,-0.677424
+Trailing edge,CFD truth,42.287400000000005,-0.686224
+Trailing edge,CFD truth,42.312000000000005,-0.697244
+Trailing edge,CFD truth,42.336600000000004,-0.708066
+Trailing edge,CFD truth,42.361200000000004,-0.710136
+Trailing edge,CFD truth,42.3858,-0.66602
+Trailing edge,CFD truth,42.4104,-0.401357
+Trailing edge,CFD truth,42.435,0.289458
+Trailing edge,CFD truth,42.4596,0.843326
+Trailing edge,CFD truth,42.4842,1.07101
+Trailing edge,CFD truth,42.5088,1.20296
+Trailing edge,Interpolation,36.211200000000005,1.2574411511072534
+Trailing edge,Interpolation,36.235800000000005,1.2893870362909752
+Trailing edge,Interpolation,36.260400000000004,1.3026793198076179
+Trailing edge,Interpolation,36.285000000000004,1.2827762980582724
+Trailing edge,Interpolation,36.3096,1.2170007301208214
+Trailing edge,Interpolation,36.3342,1.1106432037687342
+Trailing edge,Interpolation,36.3588,0.9874382406921354
+Trailing edge,Interpolation,36.3834,0.8741353896736753
+Trailing edge,Interpolation,36.408,0.7865830607169774
+Trailing edge,Interpolation,36.4326,0.7256809601010373
+Trailing edge,Interpolation,36.4572,0.683065155442376
+Trailing edge,Interpolation,36.4818,0.6499221213458032
+Trailing edge,Interpolation,36.5064,0.6212474429312179
+Trailing edge,Interpolation,36.531,0.5949309788966151
+Trailing edge,Interpolation,36.5556,0.5702346632963399
+Trailing edge,Interpolation,36.580200000000005,0.5467731735286132
+Trailing edge,Interpolation,36.604800000000004,0.5245452890996924
+Trailing edge,Interpolation,36.629400000000004,0.5035874809785449
+Trailing edge,Interpolation,36.654,0.4841021631429233
+Trailing edge,Interpolation,36.6786,0.46596984898412314
+Trailing edge,Interpolation,36.7032,0.4489617268212218
+Trailing edge,Interpolation,36.7278,0.43265394988812145
+Trailing edge,Interpolation,36.7524,0.41686549699693864
+Trailing edge,Interpolation,36.777,0.40185496262621495
+Trailing edge,Interpolation,36.8016,0.387203857402312
+Trailing edge,Interpolation,36.8262,0.3709409488692754
+Trailing edge,Interpolation,36.8508,0.35185571788541403
+Trailing edge,Interpolation,36.8754,0.33041957833204916
+Trailing edge,Interpolation,36.9,0.3047570160462646
+Trailing edge,Interpolation,36.924600000000005,0.23751159138127795
+Trailing edge,Interpolation,36.949200000000005,-0.10444635078167994
+Trailing edge,Interpolation,36.973800000000004,-0.789532305299837
+Trailing edge,Interpolation,36.998400000000004,-0.9971855120179638
+Trailing edge,Interpolation,37.023,-1.020082429376892
+Trailing edge,Interpolation,37.0476,-1.032114990562663
+Trailing edge,Interpolation,37.0722,-1.038865053864661
+Trailing edge,Interpolation,37.0968,-1.0297105196531975
+Trailing edge,Interpolation,37.1214,-0.9931301737779349
+Trailing edge,Interpolation,37.146,-0.9247195197719369
+Trailing edge,Interpolation,37.1706,-0.8336353150125567
+Trailing edge,Interpolation,37.1952,-0.7383161012971348
+Trailing edge,Interpolation,37.2198,-0.65682916286607
+Trailing edge,Interpolation,37.2444,-0.6003340830480094
+Trailing edge,Interpolation,37.269,-0.5695966687906759
+Trailing edge,Interpolation,37.293600000000005,-0.5561620807357555
+Trailing edge,Interpolation,37.318200000000004,-0.5493829916844717
+Trailing edge,Interpolation,37.342800000000004,-0.5433480707626567
+Trailing edge,Interpolation,37.3674,-0.5365143413349087
+Trailing edge,Interpolation,37.392,-0.5294721225059883
+Trailing edge,Interpolation,37.4166,-0.5233815575719711
+Trailing edge,Interpolation,37.4412,-0.5198917803792438
+Trailing edge,Interpolation,37.4658,-0.5202828239520879
+Trailing edge,Interpolation,37.4904,-0.5249984090085983
+Trailing edge,Interpolation,37.515,-0.5340274019128761
+Trailing edge,Interpolation,37.5396,-0.5471580763400729
+Trailing edge,Interpolation,37.5642,-0.5648750358640309
+Trailing edge,Interpolation,37.5888,-0.5836206990571181
+Trailing edge,Interpolation,37.6134,-0.5448565832272629
+Trailing edge,Interpolation,37.638000000000005,-0.06718529177412749
+Trailing edge,Interpolation,37.662600000000005,0.7784651944317428
+Trailing edge,Interpolation,37.687200000000004,0.9960792193573238
+Trailing edge,Interpolation,37.711800000000004,1.0816984479746168
+Trailing edge,Interpolation,37.7364,1.1595089851450417
+Trailing edge,Interpolation,37.761,1.2195515542316606
+Trailing edge,Interpolation,37.7856,1.2631674743622787
+Trailing edge,Interpolation,37.8102,1.2928561104014815
+Trailing edge,Interpolation,37.8348,1.3020673458344802
+Trailing edge,Interpolation,37.8594,1.2754805351662841
+Trailing edge,Interpolation,37.884,1.2024073992781281
+Trailing edge,Interpolation,37.9086,1.0915934531329718
+Trailing edge,Interpolation,37.9332,0.9683902375167701
+Trailing edge,Interpolation,37.9578,0.8585345012488317
+Trailing edge,Interpolation,37.9824,0.7755384017944577
+Trailing edge,Interpolation,38.007000000000005,0.7182506110157265
+Trailing edge,Interpolation,38.031600000000005,0.6776778061908784
+Trailing edge,Interpolation,38.056200000000004,0.6455235740330261
+Trailing edge,Interpolation,38.0808,0.6173433901691378
+Trailing edge,Interpolation,38.1054,0.5913443090545125
+Trailing edge,Interpolation,38.13,0.5668589253218481
+Trailing edge,Interpolation,38.1546,0.5436150897015615
+Trailing edge,Interpolation,38.1792,0.5215596886001277
+Trailing edge,Interpolation,38.2038,0.5008506363691954
+Trailing edge,Interpolation,38.2284,0.4815618302683105
+Trailing edge,Interpolation,38.253,0.46365110371531487
+Trailing edge,Interpolation,38.2776,0.4467703341572579
+Trailing edge,Interpolation,38.3022,0.430513750361845
+Trailing edge,Interpolation,38.3268,0.4148423481270534
+Trailing edge,Interpolation,38.351400000000005,0.39993134560092647
+Trailing edge,Interpolation,38.376000000000005,0.3851567274999174
+Trailing edge,Interpolation,38.400600000000004,0.36851910120090914
+Trailing edge,Interpolation,38.425200000000004,0.3490055088932672
+Trailing edge,Interpolation,38.4498,0.32724852088313483
+Trailing edge,Interpolation,38.4744,0.2998213864180982
+Trailing edge,Interpolation,38.499,0.21483525547598373
+Trailing edge,Interpolation,38.5236,-0.20149670275818715
+Trailing edge,Interpolation,38.5482,-0.8518481455783106
+Trailing edge,Interpolation,38.5728,-1.0035847342441968
+Trailing edge,Interpolation,38.5974,-1.0219647912737726
+Trailing edge,Interpolation,38.622,-1.033726404045997
+Trailing edge,Interpolation,38.6466,-1.0389521113078486
+Trailing edge,Interpolation,38.6712,-1.026503835272134
+Trailing edge,Interpolation,38.6958,-0.9851950416272737
+Trailing edge,Interpolation,38.720400000000005,-0.9124981258300885
+Trailing edge,Interpolation,38.745000000000005,-0.8194131806784256
+Trailing edge,Interpolation,38.769600000000004,-0.724958552167896
+Trailing edge,Interpolation,38.794200000000004,-0.6465910133037337
+Trailing edge,Interpolation,38.8188,-0.593994020668784
+Trailing edge,Interpolation,38.8434,-0.5665007570026113
+Trailing edge,Interpolation,38.868,-0.5546745214426086
+Trailing edge,Interpolation,38.8926,-0.5483141718952582
+Trailing edge,Interpolation,38.9172,-0.5422108507776849
+Trailing edge,Interpolation,38.9418,-0.5353320436469428
+Trailing edge,Interpolation,38.9664,-0.5283374747425582
+Trailing edge,Interpolation,38.991,-0.5226058963155643
+Trailing edge,Interpolation,39.0156,-0.5196384513827934
+Trailing edge,Interpolation,39.0402,-0.5206137918310595
+Trailing edge,Interpolation,39.064800000000005,-0.5260249973197568
+Trailing edge,Interpolation,39.089400000000005,-0.5356489509529282
+Trailing edge,Interpolation,39.114000000000004,-0.5494106628964988
+Trailing edge,Interpolation,39.138600000000004,-0.567734340320982
+Trailing edge,Interpolation,39.1632,-0.5849275121071059
+Trailing edge,Interpolation,39.1878,-0.5192289546648323
+Trailing edge,Interpolation,39.2124,0.07181362436141007
+Trailing edge,Interpolation,39.237,0.8400191794667914
+Trailing edge,Interpolation,39.2616,1.0094336072242287
+Trailing edge,Interpolation,39.2862,1.0936547391699105
+Trailing edge,Interpolation,39.3108,1.169021753831212
+Trailing edge,Interpolation,39.3354,1.2261207089246753
+Trailing edge,Interpolation,39.36,1.2674605794711107
+Trailing edge,Interpolation,39.3846,1.2946917060454053
+Trailing edge,Interpolation,39.4092,1.2996111204591099
+Trailing edge,Interpolation,39.433800000000005,1.2665840645735442
+Trailing edge,Interpolation,39.458400000000005,1.1871379719375605
+Trailing edge,Interpolation,39.483000000000004,1.0731104996498964
+Trailing edge,Interpolation,39.507600000000004,0.9508638971652892
+Trailing edge,Interpolation,39.5322,0.8448174533327922
+Trailing edge,Interpolation,39.5568,0.7661128184362581
+Trailing edge,Interpolation,39.5814,0.7119284776368894
+Trailing edge,Interpolation,39.606,0.6729652694487664
+Trailing edge,Interpolation,39.6306,0.6415261495418874
+Trailing edge,Interpolation,39.6552,0.6136702222099658
+Trailing edge,Interpolation,39.6798,0.5878838641466538
+Trailing edge,Interpolation,39.7044,0.5635538954712787
+Trailing edge,Interpolation,39.729,0.5404567370429875
+Trailing edge,Interpolation,39.7536,0.5185630621493041
+Trailing edge,Interpolation,39.778200000000005,0.4980338102276855
+Trailing edge,Interpolation,39.802800000000005,0.4789361475486574
+Trailing edge,Interpolation,39.827400000000004,0.4611515268459093
+Trailing edge,Interpolation,39.852000000000004,0.4443598161604238
+Trailing edge,Interpolation,39.8766,0.42818036840903717
+Trailing edge,Interpolation,39.9012,0.41257415806983516
+Trailing edge,Interpolation,39.9258,0.39775460263430173
+Trailing edge,Interpolation,39.9504,0.38281661465960776
+Trailing edge,Interpolation,39.975,0.365774805482391
+Trailing edge,Interpolation,39.9996,0.3458982440201317
+Trailing edge,Interpolation,40.0242,0.3237911321441461
+Trailing edge,Interpolation,40.0488,0.2937664802638441
+Trailing edge,Interpolation,40.0734,0.18534326614473098
+Trailing edge,Interpolation,40.098,-0.3084725917449837
+Trailing edge,Interpolation,40.1226,-0.8993756198643788
+Trailing edge,Interpolation,40.147200000000005,-1.008246205249671
+Trailing edge,Interpolation,40.171800000000005,-1.0239520884722892
+Trailing edge,Interpolation,40.196400000000004,-1.0353624553234946
+Trailing edge,Interpolation,40.221000000000004,-1.038730792282697
+Trailing edge,Interpolation,40.2456,-1.0224755683072342
+Trailing edge,Interpolation,40.2702,-0.9761590579212673
+Trailing edge,Interpolation,40.2948,-0.8991874099001071
+Trailing edge,Interpolation,40.3194,-0.8044231662065917
+Trailing edge,Interpolation,40.344,-0.7112810276617417
+Trailing edge,Interpolation,40.3686,-0.6363201383314316
+Trailing edge,Interpolation,40.3932,-0.5878715799347571
+Trailing edge,Interpolation,40.4178,-0.5635690172235616
+Trailing edge,Interpolation,40.4424,-0.5532448182618268
+Trailing edge,Interpolation,40.467,-0.5472540789369568
+Trailing edge,Interpolation,40.491600000000005,-0.5411089921355269
+Trailing edge,Interpolation,40.516200000000005,-0.5342289074260516
+Trailing edge,Interpolation,40.540800000000004,-0.527356597404243
+Trailing edge,Interpolation,40.565400000000004,-0.5219094903927312
+Trailing edge,Interpolation,40.59,-0.519483724920891
+Trailing edge,Interpolation,40.6146,-0.5211826097930787
+Trailing edge,Interpolation,40.6392,-0.5272475131642878
+Trailing edge,Interpolation,40.6638,-0.5374288255717835
+Trailing edge,Interpolation,40.6884,-0.5518359209939009
+Trailing edge,Interpolation,40.713,-0.5708370247954546
+Trailing edge,Interpolation,40.7376,-0.5851018869299395
+Trailing edge,Interpolation,40.7622,-0.48275689802639504
+Trailing edge,Interpolation,40.7868,0.21874477712445567
+Trailing edge,Interpolation,40.8114,0.8862971279107442
+Trailing edge,Interpolation,40.836,1.022093974257678
+Trailing edge,Interpolation,40.860600000000005,1.1056203561022422
+Trailing edge,Interpolation,40.885200000000005,1.1785365099985707
+Trailing edge,Interpolation,40.909800000000004,1.233034906921227
+Trailing edge,Interpolation,40.934400000000004,1.2723989972901226
+Trailing edge,Interpolation,40.959,1.2971894917075928
+Trailing edge,Interpolation,40.9836,1.2976672228589365
+Trailing edge,Interpolation,41.0082,1.2581211741613543
+Trailing edge,Interpolation,41.0328,1.172512986271385
+Trailing edge,Interpolation,41.0574,1.0555487614704702
+Trailing edge,Interpolation,41.082,0.9343637461326505
+Trailing edge,Interpolation,41.1066,0.8318870918436521
+Trailing edge,Interpolation,41.1312,0.7571241117124248
+Trailing edge,Interpolation,41.1558,0.705691798257743
+Trailing edge,Interpolation,41.1804,0.6681856703571509
+Trailing edge,Interpolation,41.205000000000005,0.6374010287284515
+Trailing edge,Interpolation,41.229600000000005,0.6098797489318005
+Trailing edge,Interpolation,41.254200000000004,0.5843258957902667
+Trailing edge,Interpolation,41.278800000000004,0.5601678179996619
+Trailing edge,Interpolation,41.3034,0.5372467014896649
+Trailing edge,Interpolation,41.328,0.515538270392808
+Trailing edge,Interpolation,41.3526,0.49518370861278965
+Trailing edge,Interpolation,41.3772,0.47628983977387535
+Trailing edge,Interpolation,41.4018,0.45870086210781785
+Trailing edge,Interpolation,41.4264,0.4419989448086687
+Trailing edge,Interpolation,41.451,0.4258707368880741
+Trailing edge,Interpolation,41.4756,0.4103560061775578
+Trailing edge,Interpolation,41.5002,0.3956260398335621
+Trailing edge,Interpolation,41.5248,0.38048501137789237
+Trailing edge,Interpolation,41.5494,0.3630326213266593
+Trailing edge,Interpolation,41.574000000000005,0.3427632682492892
+Trailing edge,Interpolation,41.598600000000005,0.32026982224478867
+Trailing edge,Interpolation,41.623200000000004,0.28656108390101614
+Trailing edge,Interpolation,41.647800000000004,0.14749566045335646
+Trailing edge,Interpolation,41.6724,-0.4204120935722916
+Trailing edge,Interpolation,41.697,-0.9344660476762761
+Trailing edge,Interpolation,41.7216,-1.0116174305057148
+Trailing edge,Interpolation,41.7462,-1.0257068316388716
+Trailing edge,Interpolation,41.7708,-1.0364961121142946
+Trailing edge,Interpolation,41.7954,-1.0377181604432326
+Trailing edge,Interpolation,41.82,-1.017529355420659
+Trailing edge,Interpolation,41.8446,-0.9664120162693415
+Trailing edge,Interpolation,41.8692,-0.8857962676980566
+Trailing edge,Interpolation,41.8938,-0.7900980131681244
+Trailing edge,Interpolation,41.918400000000005,-0.6988274087492826
+Trailing edge,Interpolation,41.943000000000005,-0.627552134164551
+Trailing edge,Interpolation,41.967600000000004,-0.5831142542047125
+Trailing edge,Interpolation,41.992200000000004,-0.5616011520594458
+Trailing edge,Interpolation,42.0168,-0.5523809570026693
+Trailing edge,Interpolation,42.0414,-0.5465086443517436
+Trailing edge,Interpolation,42.066,-0.5402109879720529
+Trailing edge,Interpolation,42.0906,-0.5332523562768845
+Trailing edge,Interpolation,42.1152,-0.5264865797512622
+Trailing edge,Interpolation,42.1398,-0.5213877785961375
+Trailing edge,Interpolation,42.1644,-0.5195388786367414
+Trailing edge,Interpolation,42.189,-0.5218102137957769
+Trailing edge,Interpolation,42.2136,-0.5285010852264888
+Trailing edge,Interpolation,42.2382,-0.5393565638554303
+Trailing edge,Interpolation,42.2628,-0.5544182826246181
+Trailing edge,Interpolation,42.287400000000005,-0.5738578606791758
+Trailing edge,Interpolation,42.312000000000005,-0.5835649027414886
+Trailing edge,Interpolation,42.336600000000004,-0.4326763077319839
+Trailing edge,Interpolation,42.361200000000004,0.36423692886568415
+Trailing edge,Interpolation,42.3858,0.9209342734510807
+Trailing edge,Interpolation,42.4104,1.0344526951515518
+Trailing edge,Interpolation,42.435,1.1173864014698538
+Trailing edge,Interpolation,42.4596,1.187753847221535
+Trailing edge,Interpolation,42.4842,1.2398302895875486
+Trailing edge,Interpolation,42.5088,1.2772964538180873
+Trailing edge,Plain,36.211200000000005,0.06105212
+Trailing edge,Plain,36.235800000000005,0.0608216
+Trailing edge,Plain,36.260400000000004,0.06059078
+Trailing edge,Plain,36.285000000000004,0.060359605
+Trailing edge,Plain,36.3096,0.06012825
+Trailing edge,Plain,36.3342,0.059896715
+Trailing edge,Plain,36.3588,0.05966509
+Trailing edge,Plain,36.3834,0.059433408
+Trailing edge,Plain,36.408,0.059201933
+Trailing edge,Plain,36.4326,0.05897043
+Trailing edge,Plain,36.4572,0.058739133
+Trailing edge,Plain,36.4818,0.058508135
+Trailing edge,Plain,36.5064,0.058277406
+Trailing edge,Plain,36.531,0.058047123
+Trailing edge,Plain,36.5556,0.057817258
+Trailing edge,Plain,36.580200000000005,0.0575879
+Trailing edge,Plain,36.604800000000004,0.057359017
+Trailing edge,Plain,36.629400000000004,0.05713097
+Trailing edge,Plain,36.654,0.05690349
+Trailing edge,Plain,36.6786,0.056676753
+Trailing edge,Plain,36.7032,0.056451
+Trailing edge,Plain,36.7278,0.056226052
+Trailing edge,Plain,36.7524,0.056002147
+Trailing edge,Plain,36.777,0.055779137
+Trailing edge,Plain,36.8016,0.0555572
+Trailing edge,Plain,36.8262,0.055336572
+Trailing edge,Plain,36.8508,0.05511705
+Trailing edge,Plain,36.8754,0.054898925
+Trailing edge,Plain,36.9,0.054682024
+Trailing edge,Plain,36.924600000000005,0.054466553
+Trailing edge,Plain,36.949200000000005,0.054252513
+Trailing edge,Plain,36.973800000000004,0.054039963
+Trailing edge,Plain,36.998400000000004,0.05382905
+Trailing edge,Plain,37.023,0.05361972
+Trailing edge,Plain,37.0476,0.053412117
+Trailing edge,Plain,37.0722,0.053206153
+Trailing edge,Plain,37.0968,0.053002007
+Trailing edge,Plain,37.1214,0.05279974
+Trailing edge,Plain,37.146,0.052599348
+Trailing edge,Plain,37.1706,0.052400924
+Trailing edge,Plain,37.1952,0.052204408
+Trailing edge,Plain,37.2198,0.052010007
+Trailing edge,Plain,37.2444,0.051817633
+Trailing edge,Plain,37.269,0.051627435
+Trailing edge,Plain,37.293600000000005,0.05143944
+Trailing edge,Plain,37.318200000000004,0.051253624
+Trailing edge,Plain,37.342800000000004,0.051069982
+Trailing edge,Plain,37.3674,0.050888725
+Trailing edge,Plain,37.392,0.05070985
+Trailing edge,Plain,37.4166,0.050533243
+Trailing edge,Plain,37.4412,0.050359108
+Trailing edge,Plain,37.4658,0.050187446
+Trailing edge,Plain,37.4904,0.05001826
+Trailing edge,Plain,37.515,0.049851455
+Trailing edge,Plain,37.5396,0.049687304
+Trailing edge,Plain,37.5642,0.049525686
+Trailing edge,Plain,37.5888,0.04936666
+Trailing edge,Plain,37.6134,0.049210317
+Trailing edge,Plain,37.638000000000005,0.049056508
+Trailing edge,Plain,37.662600000000005,0.0489055
+Trailing edge,Plain,37.687200000000004,0.048757024
+Trailing edge,Plain,37.711800000000004,0.04861135
+Trailing edge,Plain,37.7364,0.0484683
+Trailing edge,Plain,37.761,0.04832811
+Trailing edge,Plain,37.7856,0.04819057
+Trailing edge,Plain,37.8102,0.048055835
+Trailing edge,Plain,37.8348,0.04792381
+Trailing edge,Plain,37.8594,0.047794558
+Trailing edge,Plain,37.884,0.047668137
+Trailing edge,Plain,37.9086,0.047544487
+Trailing edge,Plain,37.9332,0.04742364
+Trailing edge,Plain,37.9578,0.04730553
+Trailing edge,Plain,37.9824,0.047190107
+Trailing edge,Plain,38.007000000000005,0.047077574
+Trailing edge,Plain,38.031600000000005,0.046967782
+Trailing edge,Plain,38.056200000000004,0.04686079
+Trailing edge,Plain,38.0808,0.046756513
+Trailing edge,Plain,38.1054,0.046654947
+Trailing edge,Plain,38.13,0.046556063
+Trailing edge,Plain,38.1546,0.04645998
+Trailing edge,Plain,38.1792,0.04636646
+Trailing edge,Plain,38.2038,0.046275742
+Trailing edge,Plain,38.2284,0.046187617
+Trailing edge,Plain,38.253,0.046102084
+Trailing edge,Plain,38.2776,0.046019174
+Trailing edge,Plain,38.3022,0.045938797
+Trailing edge,Plain,38.3268,0.045860983
+Trailing edge,Plain,38.351400000000005,0.045785673
+Trailing edge,Plain,38.376000000000005,0.045712776
+Trailing edge,Plain,38.400600000000004,0.045642324
+Trailing edge,Plain,38.425200000000004,0.045574345
+Trailing edge,Plain,38.4498,0.04550869
+Trailing edge,Plain,38.4744,0.04544524
+Trailing edge,Plain,38.499,0.045384087
+Trailing edge,Plain,38.5236,0.045325227
+Trailing edge,Plain,38.5482,0.045268483
+Trailing edge,Plain,38.5728,0.045213856
+Trailing edge,Plain,38.5974,0.045161404
+Trailing edge,Plain,38.622,0.04511083
+Trailing edge,Plain,38.6466,0.0450624
+Trailing edge,Plain,38.6712,0.04501579
+Trailing edge,Plain,38.6958,0.044971056
+Trailing edge,Plain,38.720400000000005,0.04492808
+Trailing edge,Plain,38.745000000000005,0.044886865
+Trailing edge,Plain,38.769600000000004,0.044847377
+Trailing edge,Plain,38.794200000000004,0.044809528
+Trailing edge,Plain,38.8188,0.0447732
+Trailing edge,Plain,38.8434,0.04473836
+Trailing edge,Plain,38.868,0.04470495
+Trailing edge,Plain,38.8926,0.044672944
+Trailing edge,Plain,38.9172,0.044642188
+Trailing edge,Plain,38.9418,0.044612654
+Trailing edge,Plain,38.9664,0.044584252
+Trailing edge,Plain,38.991,0.044556983
+Trailing edge,Plain,39.0156,0.044530757
+Trailing edge,Plain,39.0402,0.044505455
+Trailing edge,Plain,39.064800000000005,0.044481076
+Trailing edge,Plain,39.089400000000005,0.044457413
+Trailing edge,Plain,39.114000000000004,0.044434555
+Trailing edge,Plain,39.138600000000004,0.044412352
+Trailing edge,Plain,39.1632,0.044390775
+Trailing edge,Plain,39.1878,0.044369675
+Trailing edge,Plain,39.2124,0.044349022
+Trailing edge,Plain,39.237,0.044328727
+Trailing edge,Plain,39.2616,0.04430879
+Trailing edge,Plain,39.2862,0.04428897
+Trailing edge,Plain,39.3108,0.04426948
+Trailing edge,Plain,39.3354,0.04424993
+Trailing edge,Plain,39.36,0.0442305
+Trailing edge,Plain,39.3846,0.04421089
+Trailing edge,Plain,39.4092,0.04419128
+Trailing edge,Plain,39.433800000000005,0.04417143
+Trailing edge,Plain,39.458400000000005,0.044151403
+Trailing edge,Plain,39.483000000000004,0.0441309
+Trailing edge,Plain,39.507600000000004,0.044110097
+Trailing edge,Plain,39.5322,0.04408879
+Trailing edge,Plain,39.5568,0.044066943
+Trailing edge,Plain,39.5814,0.044044532
+Trailing edge,Plain,39.606,0.044021524
+Trailing edge,Plain,39.6306,0.043997712
+Trailing edge,Plain,39.6552,0.043973185
+Trailing edge,Plain,39.6798,0.043947734
+Trailing edge,Plain,39.7044,0.043921508
+Trailing edge,Plain,39.729,0.04389433
+Trailing edge,Plain,39.7536,0.043866076
+Trailing edge,Plain,39.778200000000005,0.04383681
+Trailing edge,Plain,39.802800000000005,0.04380635
+Trailing edge,Plain,39.827400000000004,0.04377485
+Trailing edge,Plain,39.852000000000004,0.043742068
+Trailing edge,Plain,39.8766,0.043708034
+Trailing edge,Plain,39.9012,0.043672718
+Trailing edge,Plain,39.9258,0.04363609
+Trailing edge,Plain,39.9504,0.043597974
+Trailing edge,Plain,39.975,0.043558486
+Trailing edge,Plain,39.9996,0.043517537
+Trailing edge,Plain,40.0242,0.04347504
+Trailing edge,Plain,40.0488,0.04343117
+Trailing edge,Plain,40.0734,0.043385573
+Trailing edge,Plain,40.098,0.043338306
+Trailing edge,Plain,40.1226,0.04328946
+Trailing edge,Plain,40.147200000000005,0.043238975
+Trailing edge,Plain,40.171800000000005,0.04318679
+Trailing edge,Plain,40.196400000000004,0.04313285
+Trailing edge,Plain,40.221000000000004,0.04307715
+Trailing edge,Plain,40.2456,0.04301972
+Trailing edge,Plain,40.2702,0.042960502
+Trailing edge,Plain,40.2948,0.042899467
+Trailing edge,Plain,40.3194,0.042836644
+Trailing edge,Plain,40.344,0.042771943
+Trailing edge,Plain,40.3686,0.042705365
+Trailing edge,Plain,40.3932,0.042636998
+Trailing edge,Plain,40.4178,0.042566694
+Trailing edge,Plain,40.4424,0.042494573
+Trailing edge,Plain,40.467,0.042420514
+Trailing edge,Plain,40.491600000000005,0.04234446
+Trailing edge,Plain,40.516200000000005,0.042266645
+Trailing edge,Plain,40.540800000000004,0.042186923
+Trailing edge,Plain,40.565400000000004,0.042105265
+Trailing edge,Plain,40.59,0.0420217
+Trailing edge,Plain,40.6146,0.041936137
+Trailing edge,Plain,40.6392,0.041848786
+Trailing edge,Plain,40.6638,0.041759618
+Trailing edge,Plain,40.6884,0.041668393
+Trailing edge,Plain,40.713,0.04157529
+Trailing edge,Plain,40.7376,0.04148037
+Trailing edge,Plain,40.7622,0.041383572
+Trailing edge,Plain,40.7868,0.041284867
+Trailing edge,Plain,40.8114,0.041184403
+Trailing edge,Plain,40.836,0.041082032
+Trailing edge,Plain,40.860600000000005,0.040977813
+Trailing edge,Plain,40.885200000000005,0.040871806
+Trailing edge,Plain,40.909800000000004,0.04076407
+Trailing edge,Plain,40.934400000000004,0.040654548
+Trailing edge,Plain,40.959,0.040543176
+Trailing edge,Plain,40.9836,0.040430076
+Trailing edge,Plain,41.0082,0.040315308
+Trailing edge,Plain,41.0328,0.04019884
+Trailing edge,Plain,41.0574,0.040080585
+Trailing edge,Plain,41.082,0.03996075
+Trailing edge,Plain,41.1066,0.039839335
+Trailing edge,Plain,41.1312,0.03971616
+Trailing edge,Plain,41.1558,0.03959153
+Trailing edge,Plain,41.1804,0.039465226
+Trailing edge,Plain,41.205000000000005,0.039337344
+Trailing edge,Plain,41.229600000000005,0.039208062
+Trailing edge,Plain,41.254200000000004,0.03907714
+Trailing edge,Plain,41.278800000000004,0.03894476
+Trailing edge,Plain,41.3034,0.038811035
+Trailing edge,Plain,41.328,0.038675822
+Trailing edge,Plain,41.3526,0.03853921
+Trailing edge,Plain,41.3772,0.038401224
+Trailing edge,Plain,41.4018,0.038261928
+Trailing edge,Plain,41.4264,0.03812135
+Trailing edge,Plain,41.451,0.03797946
+Trailing edge,Plain,41.4756,0.03783623
+Trailing edge,Plain,41.5002,0.03769181
+Trailing edge,Plain,41.5248,0.037546195
+Trailing edge,Plain,41.5494,0.037399508
+Trailing edge,Plain,41.574000000000005,0.03725151
+Trailing edge,Plain,41.598600000000005,0.037102498
+Trailing edge,Plain,41.623200000000004,0.036952414
+Trailing edge,Plain,41.647800000000004,0.036801256
+Trailing edge,Plain,41.6724,0.036648996
+Trailing edge,Plain,41.697,0.03649587
+Trailing edge,Plain,41.7216,0.036341704
+Trailing edge,Plain,41.7462,0.036186643
+Trailing edge,Plain,41.7708,0.036030628
+Trailing edge,Plain,41.7954,0.03587375
+Trailing edge,Plain,41.82,0.035716005
+Trailing edge,Plain,41.8446,0.035557456
+Trailing edge,Plain,41.8692,0.035398103
+Trailing edge,Plain,41.8938,0.035238005
+Trailing edge,Plain,41.918400000000005,0.03507722
+Trailing edge,Plain,41.943000000000005,0.034915633
+Trailing edge,Plain,41.967600000000004,0.03475342
+Trailing edge,Plain,41.992200000000004,0.03459052
+Trailing edge,Plain,42.0168,0.034427114
+Trailing edge,Plain,42.0414,0.034262963
+Trailing edge,Plain,42.066,0.034098364
+Trailing edge,Plain,42.0906,0.03393326
+Trailing edge,Plain,42.1152,0.03376762
+Trailing edge,Plain,42.1398,0.03360141
+Trailing edge,Plain,42.1644,0.033434846
+Trailing edge,Plain,42.189,0.033267774
+Trailing edge,Plain,42.2136,0.033100434
+Trailing edge,Plain,42.2382,0.032932617
+Trailing edge,Plain,42.2628,0.032764442
+Trailing edge,Plain,42.287400000000005,0.032596
+Trailing edge,Plain,42.312000000000005,0.03242729
+Trailing edge,Plain,42.336600000000004,0.03225819
+Trailing edge,Plain,42.361200000000004,0.032088943
+Trailing edge,Plain,42.3858,0.031919546
+Trailing edge,Plain,42.4104,0.031749763
+Trailing edge,Plain,42.435,0.03157995
+Trailing edge,Plain,42.4596,0.031409986
+Trailing edge,Plain,42.4842,0.031239875
+Trailing edge,Plain,42.5088,0.031069703
+Trailing edge,Segmented,36.211200000000005,0.55273795
+Trailing edge,Segmented,36.235800000000005,0.6343686
+Trailing edge,Segmented,36.260400000000004,0.70538026
+Trailing edge,Segmented,36.285000000000004,0.7655024
+Trailing edge,Segmented,36.3096,0.81475174
+Trailing edge,Segmented,36.3342,0.8533782
+Trailing edge,Segmented,36.3588,0.88176525
+Trailing edge,Segmented,36.3834,0.9003725
+Trailing edge,Segmented,36.408,0.9096642
+Trailing edge,Segmented,36.4326,0.91009736
+Trailing edge,Segmented,36.4572,0.90210646
+Trailing edge,Segmented,36.4818,0.88610536
+Trailing edge,Segmented,36.5064,0.86250263
+Trailing edge,Segmented,36.531,0.8317265
+Trailing edge,Segmented,36.5556,0.79422754
+Trailing edge,Segmented,36.580200000000005,0.75053066
+Trailing edge,Segmented,36.604800000000004,0.701237
+Trailing edge,Segmented,36.629400000000004,0.64705116
+Trailing edge,Segmented,36.654,0.588747
+Trailing edge,Segmented,36.6786,0.5272149
+Trailing edge,Segmented,36.7032,0.46340537
+Trailing edge,Segmented,36.7278,0.39832062
+Trailing edge,Segmented,36.7524,0.33293948
+Trailing edge,Segmented,36.777,0.26823688
+Trailing edge,Segmented,36.8016,0.20511171
+Trailing edge,Segmented,36.8262,0.14437097
+Trailing edge,Segmented,36.8508,0.0866718
+Trailing edge,Segmented,36.8754,0.03256586
+Trailing edge,Segmented,36.9,-0.01754326
+Trailing edge,Segmented,36.924600000000005,-0.06337884
+Trailing edge,Segmented,36.949200000000005,-0.10480702
+Trailing edge,Segmented,36.973800000000004,-0.14177936
+Trailing edge,Segmented,36.998400000000004,-0.1743454
+Trailing edge,Segmented,37.023,-0.20262355
+Trailing edge,Segmented,37.0476,-0.22680032
+Trailing edge,Segmented,37.0722,-0.24709073
+Trailing edge,Segmented,37.0968,-0.26374236
+Trailing edge,Segmented,37.1214,-0.27701893
+Trailing edge,Segmented,37.146,-0.287199
+Trailing edge,Segmented,37.1706,-0.29455665
+Trailing edge,Segmented,37.1952,-0.29936546
+Trailing edge,Segmented,37.2198,-0.3018904
+Trailing edge,Segmented,37.2444,-0.30238813
+Trailing edge,Segmented,37.269,-0.30110115
+Trailing edge,Segmented,37.293600000000005,-0.29825893
+Trailing edge,Segmented,37.318200000000004,-0.29407397
+Trailing edge,Segmented,37.342800000000004,-0.2887448
+Trailing edge,Segmented,37.3674,-0.2824544
+Trailing edge,Segmented,37.392,-0.27536982
+Trailing edge,Segmented,37.4166,-0.26763996
+Trailing edge,Segmented,37.4412,-0.25940242
+Trailing edge,Segmented,37.4658,-0.25077814
+Trailing edge,Segmented,37.4904,-0.24187651
+Trailing edge,Segmented,37.515,-0.23279011
+Trailing edge,Segmented,37.5396,-0.22360283
+Trailing edge,Segmented,37.5642,-0.2143862
+Trailing edge,Segmented,37.5888,-0.20520356
+Trailing edge,Segmented,37.6134,-0.19610432
+Trailing edge,Segmented,37.638000000000005,-0.1871331
+Trailing edge,Segmented,37.662600000000005,-0.17832643
+Trailing edge,Segmented,37.687200000000004,-0.16971487
+Trailing edge,Segmented,37.711800000000004,-0.1613189
+Trailing edge,Segmented,37.7364,-0.15315801
+Trailing edge,Segmented,37.761,-0.14524564
+Trailing edge,Segmented,37.7856,0.7274921
+Trailing edge,Segmented,37.8102,0.8067671
+Trailing edge,Segmented,37.8348,0.87062114
+Trailing edge,Segmented,37.8594,0.9210135
+Trailing edge,Segmented,37.884,0.95983243
+Trailing edge,Segmented,37.9086,0.98878086
+Trailing edge,Segmented,37.9332,1.009288
+Trailing edge,Segmented,37.9578,1.0225252
+Trailing edge,Segmented,37.9824,1.029414
+Trailing edge,Segmented,38.007000000000005,1.0306509
+Trailing edge,Segmented,38.031600000000005,1.0267262
+Trailing edge,Segmented,38.056200000000004,1.0179541
+Trailing edge,Segmented,38.0808,1.0044844
+Trailing edge,Segmented,38.1054,0.98632914
+Trailing edge,Segmented,38.13,0.9633713
+Trailing edge,Segmented,38.1546,0.93538535
+Trailing edge,Segmented,38.1792,0.90203404
+Trailing edge,Segmented,38.2038,0.8629122
+Trailing edge,Segmented,38.2284,0.81755334
+Trailing edge,Segmented,38.253,0.7654786
+Trailing edge,Segmented,38.2776,0.70620966
+Trailing edge,Segmented,38.3022,0.63938475
+Trailing edge,Segmented,38.3268,0.56481653
+Trailing edge,Segmented,38.351400000000005,0.48261625
+Trailing edge,Segmented,38.376000000000005,0.39325804
+Trailing edge,Segmented,38.400600000000004,0.2977531
+Trailing edge,Segmented,38.425200000000004,0.19765304
+Trailing edge,Segmented,38.4498,0.09504056
+Trailing edge,Segmented,38.4744,-0.0076660067
+Trailing edge,Segmented,38.499,-0.107837304
+Trailing edge,Segmented,38.5236,-0.20295458
+Trailing edge,Segmented,38.5482,-0.29080713
+Trailing edge,Segmented,38.5728,-0.36970472
+Trailing edge,Segmented,38.5974,-0.4384572
+Trailing edge,Segmented,38.622,-0.4964192
+Trailing edge,Segmented,38.6466,-0.54340124
+Trailing edge,Segmented,38.6712,-0.57960296
+Trailing edge,Segmented,38.6958,-0.60547763
+Trailing edge,Segmented,38.720400000000005,-0.6216794
+Trailing edge,Segmented,38.745000000000005,-0.62899566
+Trailing edge,Segmented,38.769600000000004,-0.6283059
+Trailing edge,Segmented,38.794200000000004,-0.6205454
+Trailing edge,Segmented,38.8188,-0.6066907
+Trailing edge,Segmented,38.8434,-0.58773875
+Trailing edge,Segmented,38.868,-0.5646703
+Trailing edge,Segmented,38.8926,-0.5384406
+Trailing edge,Segmented,38.9172,-0.50994146
+Trailing edge,Segmented,38.9418,-0.47995538
+Trailing edge,Segmented,38.9664,-0.4491589
+Trailing edge,Segmented,38.991,-0.41808397
+Trailing edge,Segmented,39.0156,-0.38712037
+Trailing edge,Segmented,39.0402,-0.3564993
+Trailing edge,Segmented,39.064800000000005,-0.32633144
+Trailing edge,Segmented,39.089400000000005,-0.29660654
+Trailing edge,Segmented,39.114000000000004,-0.267228
+Trailing edge,Segmented,39.138600000000004,-0.23802455
+Trailing edge,Segmented,39.1632,-0.20881225
+Trailing edge,Segmented,39.1878,-0.17941956
+Trailing edge,Segmented,39.2124,-0.14974184
+Trailing edge,Segmented,39.237,-0.1197692
+Trailing edge,Segmented,39.2616,-0.08965431
+Trailing edge,Segmented,39.2862,-0.059706822
+Trailing edge,Segmented,39.3108,-0.030384913
+Trailing edge,Segmented,39.3354,-0.0022141784
+Trailing edge,Segmented,39.36,0.7602221
+Trailing edge,Segmented,39.3846,0.8406595
+Trailing edge,Segmented,39.4092,0.9030111
+Trailing edge,Segmented,39.433800000000005,0.9496127
+Trailing edge,Segmented,39.458400000000005,0.9828738
+Trailing edge,Segmented,39.483000000000004,1.0050068
+Trailing edge,Segmented,39.507600000000004,1.0178784
+Trailing edge,Segmented,39.5322,1.0229839
+Trailing edge,Segmented,39.5568,1.0214639
+Trailing edge,Segmented,39.5814,1.0141608
+Trailing edge,Segmented,39.606,1.0016749
+Trailing edge,Segmented,39.6306,0.9844034
+Trailing edge,Segmented,39.6552,0.96259665
+Trailing edge,Segmented,39.6798,0.9363903
+Trailing edge,Segmented,39.7044,0.9058219
+Trailing edge,Segmented,39.729,0.87088
+Trailing edge,Segmented,39.7536,0.83151317
+Trailing edge,Segmented,39.778200000000005,0.78766143
+Trailing edge,Segmented,39.802800000000005,0.73925245
+Trailing edge,Segmented,39.827400000000004,0.6862603
+Trailing edge,Segmented,39.852000000000004,0.6287047
+Trailing edge,Segmented,39.8766,0.56668854
+Trailing edge,Segmented,39.9012,0.5003809
+Trailing edge,Segmented,39.9258,0.43009663
+Trailing edge,Segmented,39.9504,0.35627502
+Trailing edge,Segmented,39.975,0.27951252
+Trailing edge,Segmented,39.9996,0.20051563
+Trailing edge,Segmented,40.0242,0.12016665
+Trailing edge,Segmented,40.0488,0.039455347
+Trailing edge,Segmented,40.0734,-0.04052598
+Trailing edge,Segmented,40.098,-0.11866892
+Trailing edge,Segmented,40.1226,-0.1938209
+Trailing edge,Segmented,40.147200000000005,-0.26487976
+Trailing edge,Segmented,40.171800000000005,-0.33081698
+Trailing edge,Segmented,40.196400000000004,-0.3907616
+Trailing edge,Segmented,40.221000000000004,-0.4439692
+Trailing edge,Segmented,40.2456,-0.4898914
+Trailing edge,Segmented,40.2702,-0.5281726
+Trailing edge,Segmented,40.2948,-0.55867493
+Trailing edge,Segmented,40.3194,-0.5814361
+Trailing edge,Segmented,40.344,-0.59667295
+Trailing edge,Segmented,40.3686,-0.60475236
+Trailing edge,Segmented,40.3932,-0.60616124
+Trailing edge,Segmented,40.4178,-0.6014681
+Trailing edge,Segmented,40.4424,-0.591295
+Trailing edge,Segmented,40.467,-0.5762916
+Trailing edge,Segmented,40.491600000000005,-0.5571001
+Trailing edge,Segmented,40.516200000000005,-0.5343487
+Trailing edge,Segmented,40.540800000000004,-0.50863504
+Trailing edge,Segmented,40.565400000000004,-0.48050267
+Trailing edge,Segmented,40.59,-0.4504596
+Trailing edge,Segmented,40.6146,-0.4189613
+Trailing edge,Segmented,40.6392,-0.38642263
+Trailing edge,Segmented,40.6638,-0.35319972
+Trailing edge,Segmented,40.6884,-0.31962347
+Trailing edge,Segmented,40.713,-0.28598773
+Trailing edge,Segmented,40.7376,-0.25256228
+Trailing edge,Segmented,40.7622,-0.21958137
+Trailing edge,Segmented,40.7868,-0.18727446
+Trailing edge,Segmented,40.8114,-0.15585315
+Trailing edge,Segmented,40.836,-0.12551856
+Trailing edge,Segmented,40.860600000000005,-0.09644068
+Trailing edge,Segmented,40.885200000000005,-0.0687846
+Trailing edge,Segmented,40.909800000000004,-0.042683847
+Trailing edge,Segmented,40.934400000000004,0.7084205
+Trailing edge,Segmented,40.959,0.77929235
+Trailing edge,Segmented,40.9836,0.8376957
+Trailing edge,Segmented,41.0082,0.88423634
+Trailing edge,Segmented,41.0328,0.91968536
+Trailing edge,Segmented,41.0574,0.94489694
+Trailing edge,Segmented,41.082,0.9606974
+Trailing edge,Segmented,41.1066,0.9678644
+Trailing edge,Segmented,41.1312,0.96709836
+Trailing edge,Segmented,41.1558,0.9590111
+Trailing edge,Segmented,41.1804,0.9441321
+Trailing edge,Segmented,41.205000000000005,0.9229195
+Trailing edge,Segmented,41.229600000000005,0.8957751
+Trailing edge,Segmented,41.254200000000004,0.8630463
+Trailing edge,Segmented,41.278800000000004,0.82506883
+Trailing edge,Segmented,41.3034,0.7821753
+Trailing edge,Segmented,41.328,0.73469186
+Trailing edge,Segmented,41.3526,0.6829946
+Trailing edge,Segmented,41.3772,0.62749887
+Trailing edge,Segmented,41.4018,0.5686877
+Trailing edge,Segmented,41.4264,0.50708103
+Trailing edge,Segmented,41.451,0.44329175
+Trailing edge,Segmented,41.4756,0.37798545
+Trailing edge,Segmented,41.5002,0.31188342
+Trailing edge,Segmented,41.5248,0.24570248
+Trailing edge,Segmented,41.5494,0.18019351
+Trailing edge,Segmented,41.574000000000005,0.116069525
+Trailing edge,Segmented,41.598600000000005,0.054001182
+Trailing edge,Segmented,41.623200000000004,-0.005444318
+Trailing edge,Segmented,41.647800000000004,-0.06176403
+Trailing edge,Segmented,41.6724,-0.114563376
+Trailing edge,Segmented,41.697,-0.16354588
+Trailing edge,Segmented,41.7216,-0.20853534
+Trailing edge,Segmented,41.7462,-0.2494215
+Trailing edge,Segmented,41.7708,-0.2861779
+Trailing edge,Segmented,41.7954,-0.31883577
+Trailing edge,Segmented,41.82,-0.34748915
+Trailing edge,Segmented,41.8446,-0.3722476
+Trailing edge,Segmented,41.8692,-0.39324763
+Trailing edge,Segmented,41.8938,-0.41063264
+Trailing edge,Segmented,41.918400000000005,-0.42455462
+Trailing edge,Segmented,41.943000000000005,-0.435151
+Trailing edge,Segmented,41.967600000000004,-0.44254842
+Trailing edge,Segmented,41.992200000000004,-0.44685987
+Trailing edge,Segmented,42.0168,-0.44818202
+Trailing edge,Segmented,42.0414,-0.4465932
+Trailing edge,Segmented,42.066,-0.44215682
+Trailing edge,Segmented,42.0906,-0.43492654
+Trailing edge,Segmented,42.1152,-0.42494836
+Trailing edge,Segmented,42.1398,-0.41227308
+Trailing edge,Segmented,42.1644,-0.3969634
+Trailing edge,Segmented,42.189,-0.3790976
+Trailing edge,Segmented,42.2136,-0.3587902
+Trailing edge,Segmented,42.2382,-0.33619466
+Trailing edge,Segmented,42.2628,-0.3115137
+Trailing edge,Segmented,42.287400000000005,-0.2849895
+Trailing edge,Segmented,42.312000000000005,-0.25692442
+Trailing edge,Segmented,42.336600000000004,-0.2276583
+Trailing edge,Segmented,42.361200000000004,-0.1975694
+Trailing edge,Segmented,42.3858,-0.16703847
+Trailing edge,Segmented,42.4104,-0.13646212
+Trailing edge,Segmented,42.435,-0.10621455
+Trailing edge,Segmented,42.4596,-0.07664612
+Trailing edge,Segmented,42.4842,-0.048047572
+Trailing edge,Segmented,42.5088,-0.020673662
+Near wake,CFD truth,36.211200000000005,-0.948511
+Near wake,CFD truth,36.235800000000005,-1.12543
+Near wake,CFD truth,36.260400000000004,-1.23727
+Near wake,CFD truth,36.285000000000004,-1.29038
+Near wake,CFD truth,36.3096,-1.29711
+Near wake,CFD truth,36.3342,-1.27349
+Near wake,CFD truth,36.3588,-1.23537
+Near wake,CFD truth,36.3834,-1.19422
+Near wake,CFD truth,36.408,-1.15533
+Near wake,CFD truth,36.4326,-1.11985
+Near wake,CFD truth,36.4572,-1.08813
+Near wake,CFD truth,36.4818,-1.06127
+Near wake,CFD truth,36.5064,-1.04069
+Near wake,CFD truth,36.531,-1.02735
+Near wake,CFD truth,36.5556,-1.02173
+Near wake,CFD truth,36.580200000000005,-1.02413
+Near wake,CFD truth,36.604800000000004,-1.03505
+Near wake,CFD truth,36.629400000000004,-1.05518
+Near wake,CFD truth,36.654,-1.08552
+Near wake,CFD truth,36.6786,-1.12708
+Near wake,CFD truth,36.7032,-1.17751
+Near wake,CFD truth,36.7278,-1.21502
+Near wake,CFD truth,36.7524,-1.18997
+Near wake,CFD truth,36.777,-1.11431
+Near wake,CFD truth,36.8016,-1.04895
+Near wake,CFD truth,36.8262,-0.945816
+Near wake,CFD truth,36.8508,-0.766261
+Near wake,CFD truth,36.8754,-0.514724
+Near wake,CFD truth,36.9,-0.211777
+Near wake,CFD truth,36.924600000000005,0.115087
+Near wake,CFD truth,36.949200000000005,0.436734
+Near wake,CFD truth,36.973800000000004,0.725983
+Near wake,CFD truth,36.998400000000004,0.962184
+Near wake,CFD truth,37.023,1.13454
+Near wake,CFD truth,37.0476,1.24208
+Near wake,CFD truth,37.0722,1.29161
+Near wake,CFD truth,37.0968,1.29579
+Near wake,CFD truth,37.1214,1.27076
+Near wake,CFD truth,37.146,1.23218
+Near wake,CFD truth,37.1706,1.19109
+Near wake,CFD truth,37.1952,1.15241
+Near wake,CFD truth,37.2198,1.11717
+Near wake,CFD truth,37.2444,1.08572
+Near wake,CFD truth,37.269,1.05923
+Near wake,CFD truth,37.293600000000005,1.0391
+Near wake,CFD truth,37.318200000000004,1.02626
+Near wake,CFD truth,37.342800000000004,1.02115
+Near wake,CFD truth,37.3674,1.02409
+Near wake,CFD truth,37.392,1.03559
+Near wake,CFD truth,37.4166,1.05635
+Near wake,CFD truth,37.4412,1.08739
+Near wake,CFD truth,37.4658,1.12964
+Near wake,CFD truth,37.4904,1.18008
+Near wake,CFD truth,37.515,1.2144
+Near wake,CFD truth,37.5396,1.18338
+Near wake,CFD truth,37.5642,1.10733
+Near wake,CFD truth,37.5888,1.04202
+Near wake,CFD truth,37.6134,0.934091
+Near wake,CFD truth,37.638000000000005,0.749119
+Near wake,CFD truth,37.662600000000005,0.493191
+Near wake,CFD truth,37.687200000000004,0.187662
+Near wake,CFD truth,37.711800000000004,-0.139698
+Near wake,CFD truth,37.7364,-0.459737
+Near wake,CFD truth,37.761,-0.745573
+Near wake,CFD truth,37.7856,-0.977207
+Near wake,CFD truth,37.8102,-1.14463
+Near wake,CFD truth,37.8348,-1.24753
+Near wake,CFD truth,37.8594,-1.29321
+Near wake,CFD truth,37.884,-1.29468
+Near wake,CFD truth,37.9086,-1.26818
+Near wake,CFD truth,37.9332,-1.22916
+Near wake,CFD truth,37.9578,-1.1882
+Near wake,CFD truth,37.9824,-1.14981
+Near wake,CFD truth,38.007000000000005,-1.11485
+Near wake,CFD truth,38.031600000000005,-1.08374
+Near wake,CFD truth,38.056200000000004,-1.05769
+Near wake,CFD truth,38.0808,-1.03811
+Near wake,CFD truth,38.1054,-1.02585
+Near wake,CFD truth,38.13,-1.02135
+Near wake,CFD truth,38.1546,-1.02495
+Near wake,CFD truth,38.1792,-1.03715
+Near wake,CFD truth,38.2038,-1.0587
+Near wake,CFD truth,38.2284,-1.09065
+Near wake,CFD truth,38.253,-1.13385
+Near wake,CFD truth,38.2776,-1.18458
+Near wake,CFD truth,38.3022,-1.21596
+Near wake,CFD truth,38.3268,-1.17949
+Near wake,CFD truth,38.351400000000005,-1.10344
+Near wake,CFD truth,38.376000000000005,-1.0372
+Near wake,CFD truth,38.400600000000004,-0.923398
+Near wake,CFD truth,38.425200000000004,-0.732175
+Near wake,CFD truth,38.4498,-0.471286
+Near wake,CFD truth,38.4744,-0.162862
+Near wake,CFD truth,38.499,0.165098
+Near wake,CFD truth,38.5236,0.483491
+Near wake,CFD truth,38.5482,0.7658
+Near wake,CFD truth,38.5728,0.992715
+Near wake,CFD truth,38.5974,1.15501
+Near wake,CFD truth,38.622,1.25306
+Near wake,CFD truth,38.6466,1.29467
+Near wake,CFD truth,38.6712,1.29325
+Near wake,CFD truth,38.6958,1.26518
+Near wake,CFD truth,38.720400000000005,1.22567
+Near wake,CFD truth,38.745000000000005,1.1848
+Near wake,CFD truth,38.769600000000004,1.14668
+Near wake,CFD truth,38.794200000000004,1.11201
+Near wake,CFD truth,38.8188,1.08126
+Near wake,CFD truth,38.8434,1.05568
+Near wake,CFD truth,38.868,1.03665
+Near wake,CFD truth,38.8926,1.02498
+Near wake,CFD truth,38.9172,1.02109
+Near wake,CFD truth,38.9418,1.02532
+Near wake,CFD truth,38.9664,1.03819
+Near wake,CFD truth,38.991,1.06045
+Near wake,CFD truth,39.0156,1.09314
+Near wake,CFD truth,39.0402,1.13708
+Near wake,CFD truth,39.064800000000005,1.18759
+Near wake,CFD truth,39.089400000000005,1.21524
+Near wake,CFD truth,39.114000000000004,1.17319
+Near wake,CFD truth,39.138600000000004,1.09763
+Near wake,CFD truth,39.1632,1.03068
+Near wake,CFD truth,39.1878,0.911931
+Near wake,CFD truth,39.2124,0.71558
+Near wake,CFD truth,39.237,0.450748
+Near wake,CFD truth,39.2616,0.140204
+Near wake,CFD truth,39.2862,-0.187875
+Near wake,CFD truth,39.3108,-0.504441
+Near wake,CFD truth,39.3354,-0.783347
+Near wake,CFD truth,39.36,-1.00594
+Near wake,CFD truth,39.3846,-1.16374
+Near wake,CFD truth,39.4092,-1.25765
+Near wake,CFD truth,39.433800000000005,-1.29595
+Near wake,CFD truth,39.458400000000005,-1.29228
+Near wake,CFD truth,39.483000000000004,-1.26306
+Near wake,CFD truth,39.507600000000004,-1.22323
+Near wake,CFD truth,39.5322,-1.18246
+Near wake,CFD truth,39.5568,-1.14455
+Near wake,CFD truth,39.5814,-1.11009
+Near wake,CFD truth,39.606,-1.07962
+Near wake,CFD truth,39.6306,-1.05444
+Near wake,CFD truth,39.6552,-1.03587
+Near wake,CFD truth,39.6798,-1.02472
+Near wake,CFD truth,39.7044,-1.02136
+Near wake,CFD truth,39.729,-1.02616
+Near wake,CFD truth,39.7536,-1.03964
+Near wake,CFD truth,39.778200000000005,-1.06261
+Near wake,CFD truth,39.802800000000005,-1.09609
+Near wake,CFD truth,39.827400000000004,-1.14078
+Near wake,CFD truth,39.852000000000004,-1.19104
+Near wake,CFD truth,39.8766,-1.21472
+Near wake,CFD truth,39.9012,-1.16732
+Near wake,CFD truth,39.9258,-1.0924
+Near wake,CFD truth,39.9504,-1.02376
+Near wake,CFD truth,39.975,-0.899239
+Near wake,CFD truth,39.9996,-0.697101
+Near wake,CFD truth,40.0242,-0.427889
+Near wake,CFD truth,40.0488,-0.115024
+Near wake,CFD truth,40.0734,0.213118
+Near wake,CFD truth,40.098,0.527553
+Near wake,CFD truth,40.1226,0.802558
+Near wake,CFD truth,40.147200000000005,1.02023
+Near wake,CFD truth,40.171800000000005,1.17284
+Near wake,CFD truth,40.196400000000004,1.262
+Near wake,CFD truth,40.221000000000004,1.29643
+Near wake,CFD truth,40.2456,1.29015
+Near wake,CFD truth,40.2702,1.25964
+Near wake,CFD truth,40.2948,1.21953
+Near wake,CFD truth,40.3194,1.17898
+Near wake,CFD truth,40.344,1.14139
+Near wake,CFD truth,40.3686,1.10726
+Near wake,CFD truth,40.3932,1.07719
+Near wake,CFD truth,40.4178,1.05252
+Near wake,CFD truth,40.4424,1.03454
+Near wake,CFD truth,40.467,1.02401
+Near wake,CFD truth,40.491600000000005,1.02129
+Near wake,CFD truth,40.516200000000005,1.02677
+Near wake,CFD truth,40.540800000000004,1.04098
+Near wake,CFD truth,40.565400000000004,1.06473
+Near wake,CFD truth,40.59,1.09911
+Near wake,CFD truth,40.6146,1.14466
+Near wake,CFD truth,40.6392,1.19469
+Near wake,CFD truth,40.6638,1.21444
+Near wake,CFD truth,40.6884,1.16239
+Near wake,CFD truth,40.713,1.08858
+Near wake,CFD truth,40.7376,1.01799
+Near wake,CFD truth,40.7622,0.887797
+Near wake,CFD truth,40.7868,0.680074
+Near wake,CFD truth,40.8114,0.406651
+Near wake,CFD truth,40.836,0.0915526
+Near wake,CFD truth,40.860600000000005,-0.236692
+Near wake,CFD truth,40.885200000000005,-0.549194
+Near wake,CFD truth,40.909800000000004,-0.820636
+Near wake,CFD truth,40.934400000000004,-1.0338
+Near wake,CFD truth,40.959,-1.18172
+Near wake,CFD truth,40.9836,-1.26654
+Near wake,CFD truth,41.0082,-1.29748
+Near wake,CFD truth,41.0328,-1.28884
+Near wake,CFD truth,41.0574,-1.25711
+Near wake,CFD truth,41.082,-1.21667
+Near wake,CFD truth,41.1066,-1.17622
+Near wake,CFD truth,41.1312,-1.13883
+Near wake,CFD truth,41.1558,-1.10494
+Near wake,CFD truth,41.1804,-1.07519
+Near wake,CFD truth,41.205000000000005,-1.05095
+Near wake,CFD truth,41.229600000000005,-1.03347
+Near wake,CFD truth,41.254200000000004,-1.02348
+Near wake,CFD truth,41.278800000000004,-1.02133
+Near wake,CFD truth,41.3034,-1.02741
+Near wake,CFD truth,41.328,-1.04226
+Near wake,CFD truth,41.3526,-1.06672
+Near wake,CFD truth,41.3772,-1.10188
+Near wake,CFD truth,41.4018,-1.1481
+Near wake,CFD truth,41.4264,-1.19746
+Near wake,CFD truth,41.451,-1.21266
+Near wake,CFD truth,41.4756,-1.15603
+Near wake,CFD truth,41.5002,-1.08345
+Near wake,CFD truth,41.5248,-1.0106
+Near wake,CFD truth,41.5494,-0.874946
+Near wake,CFD truth,41.574000000000005,-0.661993
+Near wake,CFD truth,41.598600000000005,-0.384763
+Near wake,CFD truth,41.623200000000004,-0.0678149
+Near wake,CFD truth,41.647800000000004,0.260179
+Near wake,CFD truth,41.6724,0.57044
+Near wake,CFD truth,41.697,0.838095
+Near wake,CFD truth,41.7216,1.04665
+Near wake,CFD truth,41.7462,1.18985
+Near wake,CFD truth,41.7708,1.27044
+Near wake,CFD truth,41.7954,1.29805
+Near wake,CFD truth,41.82,1.28724
+Near wake,CFD truth,41.8446,1.25451
+Near wake,CFD truth,41.8692,1.21388
+Near wake,CFD truth,41.8938,1.17362
+Near wake,CFD truth,41.918400000000005,1.13647
+Near wake,CFD truth,41.943000000000005,1.10284
+Near wake,CFD truth,41.967600000000004,1.07343
+Near wake,CFD truth,41.992200000000004,1.04963
+Near wake,CFD truth,42.0168,1.03267
+Near wake,CFD truth,42.0414,1.02323
+Near wake,CFD truth,42.066,1.02167
+Near wake,CFD truth,42.0906,1.02835
+Near wake,CFD truth,42.1152,1.04387
+Near wake,CFD truth,42.1398,1.06908
+Near wake,CFD truth,42.1644,1.10506
+Near wake,CFD truth,42.189,1.15202
+Near wake,CFD truth,42.2136,1.20064
+Near wake,CFD truth,42.2382,1.21113
+Near wake,CFD truth,42.2628,1.15037
+Near wake,CFD truth,42.287400000000005,1.07902
+Near wake,CFD truth,42.312000000000005,1.00322
+Near wake,CFD truth,42.336600000000004,0.861675
+Near wake,CFD truth,42.361200000000004,0.643218
+Near wake,CFD truth,42.3858,0.362056
+Near wake,CFD truth,42.4104,0.0432619
+Near wake,CFD truth,42.435,-0.284369
+Near wake,CFD truth,42.4596,-0.592194
+Near wake,CFD truth,42.4842,-0.855836
+Near wake,CFD truth,42.5088,-1.05955
+Near wake,Interpolation,36.211200000000005,-0.3581748846542946
+Near wake,Interpolation,36.235800000000005,-0.3749016560655908
+Near wake,Interpolation,36.260400000000004,-0.3866264280663405
+Near wake,Interpolation,36.285000000000004,-0.39396662013831674
+Near wake,Interpolation,36.3096,-0.39803307556608136
+Near wake,Interpolation,36.3342,-0.3996590762848523
+Near wake,Interpolation,36.3588,-0.3991910903331152
+Near wake,Interpolation,36.3834,-0.3966251812750918
+Near wake,Interpolation,36.408,-0.3918753616591708
+Near wake,Interpolation,36.4326,-0.3849516002226433
+Near wake,Interpolation,36.4572,-0.37604354897837555
+Near wake,Interpolation,36.4818,-0.3654324309317063
+Near wake,Interpolation,36.5064,-0.35310217838772046
+Near wake,Interpolation,36.531,-0.3383680879781655
+Near wake,Interpolation,36.5556,-0.3205913158424963
+Near wake,Interpolation,36.580200000000005,-0.30097040006912223
+Near wake,Interpolation,36.604800000000004,-0.28260809774284235
+Near wake,Interpolation,36.629400000000004,-0.2676267528527897
+Near wake,Interpolation,36.654,-0.2559043770848663
+Near wake,Interpolation,36.6786,-0.24661162738043396
+Near wake,Interpolation,36.7032,-0.2381895625774766
+Near wake,Interpolation,36.7278,-0.22713350339185642
+Near wake,Interpolation,36.7524,-0.20663294675407473
+Near wake,Interpolation,36.777,-0.1674468082425747
+Near wake,Interpolation,36.8016,-0.10743243217279959
+Near wake,Interpolation,36.8262,-0.03801312866834544
+Near wake,Interpolation,36.8508,0.028789215189521884
+Near wake,Interpolation,36.8754,0.0910090773592185
+Near wake,Interpolation,36.9,0.1508241388777964
+Near wake,Interpolation,36.924600000000005,0.20819735812866
+Near wake,Interpolation,36.949200000000005,0.261002185549283
+Near wake,Interpolation,36.973800000000004,0.30708520468166756
+Near wake,Interpolation,36.998400000000004,0.3453337438083597
+Near wake,Interpolation,37.023,0.3758791681116086
+Near wake,Interpolation,37.0476,0.3999210486128203
+Near wake,Interpolation,37.0722,0.41910327585492335
+Near wake,Interpolation,37.0968,0.43439853230888326
+Near wake,Interpolation,37.1214,0.44555993217187384
+Near wake,Interpolation,37.146,0.45185030829822503
+Near wake,Interpolation,37.1706,0.45320996141487263
+Near wake,Interpolation,37.1952,0.45049583344869026
+Near wake,Interpolation,37.2198,0.44487650007933044
+Near wake,Interpolation,37.2444,0.43725375153374313
+Near wake,Interpolation,37.269,0.42809799553660294
+Near wake,Interpolation,37.293600000000005,0.4172095353442093
+Near wake,Interpolation,37.318200000000004,0.4034901164124036
+Near wake,Interpolation,37.342800000000004,0.3857675204630421
+Near wake,Interpolation,37.3674,0.3645173780333031
+Near wake,Interpolation,37.392,0.34162217122268357
+Near wake,Interpolation,37.4166,0.3173485090217777
+Near wake,Interpolation,37.4412,0.28965805970405245
+Near wake,Interpolation,37.4658,0.2565470184819184
+Near wake,Interpolation,37.4904,0.21700883223792877
+Near wake,Interpolation,37.515,0.17110946420237907
+Near wake,Interpolation,37.5396,0.12008351678833634
+Near wake,Interpolation,37.5642,0.06579100009932413
+Near wake,Interpolation,37.5888,0.009916450815387147
+Near wake,Interpolation,37.6134,-0.047693707668279926
+Near wake,Interpolation,37.638000000000005,-0.10985671290428495
+Near wake,Interpolation,37.662600000000005,-0.1762333746088682
+Near wake,Interpolation,37.687200000000004,-0.2370851949718384
+Near wake,Interpolation,37.711800000000004,-0.28291642365386016
+Near wake,Interpolation,37.7364,-0.3152120819515134
+Near wake,Interpolation,37.761,-0.3402573474300252
+Near wake,Interpolation,37.7856,-0.36091126559209
+Near wake,Interpolation,37.8102,-0.37688667244862945
+Near wake,Interpolation,37.8348,-0.38789320355222784
+Near wake,Interpolation,37.8594,-0.3946730906425237
+Near wake,Interpolation,37.884,-0.3983258314863556
+Near wake,Interpolation,37.9086,-0.39961726459090535
+Near wake,Interpolation,37.9332,-0.3988273922598528
+Near wake,Interpolation,37.9578,-0.3959275555613081
+Near wake,Interpolation,37.9824,-0.3908323077574206
+Near wake,Interpolation,38.007000000000005,-0.3835779472438663
+Near wake,Interpolation,38.031600000000005,-0.3743814034335762
+Near wake,Interpolation,38.056200000000004,-0.3635009662282428
+Near wake,Interpolation,38.0808,-0.3508630862920001
+Near wake,Interpolation,38.1054,-0.33569726041816306
+Near wake,Interpolation,38.13,-0.31751288010475887
+Near wake,Interpolation,38.1546,-0.297823985453325
+Near wake,Interpolation,38.1792,-0.27980654954015327
+Near wake,Interpolation,38.2038,-0.2652368740965866
+Near wake,Interpolation,38.2284,-0.2538083496768167
+Near wake,Interpolation,38.253,-0.2446428785637506
+Near wake,Interpolation,38.2776,-0.2359864564446393
+Near wake,Interpolation,38.3022,-0.223938532812873
+Near wake,Interpolation,38.3268,-0.20115169319175402
+Near wake,Interpolation,38.351400000000005,-0.15862474558825734
+Near wake,Interpolation,38.376000000000005,-0.09628352514401585
+Near wake,Interpolation,38.400600000000004,-0.02682011088016442
+Near wake,Interpolation,38.425200000000004,0.039063701870080826
+Near wake,Interpolation,38.4498,0.1006431596131177
+Near wake,Interpolation,38.4744,0.16001314091857424
+Near wake,Interpolation,38.499,0.21671967742607431
+Near wake,Interpolation,38.5236,0.268518425328458
+Near wake,Interpolation,38.5482,0.3133798203055859
+Near wake,Interpolation,38.5728,0.3503799782222643
+Near wake,Interpolation,38.5974,0.3798328509077026
+Near wake,Interpolation,38.622,0.40306348427936733
+Near wake,Interpolation,38.6466,0.42166314805383887
+Near wake,Interpolation,38.6712,0.4364148823456395
+Near wake,Interpolation,38.6958,0.44690678762515434
+Near wake,Interpolation,38.720400000000005,0.4524546653531757
+Near wake,Interpolation,38.745000000000005,0.45315599138845875
+Near wake,Interpolation,38.769600000000004,0.4499592847496692
+Near wake,Interpolation,38.794200000000004,0.4440169787744993
+Near wake,Interpolation,38.8188,0.43617967221388354
+Near wake,Interpolation,38.8434,0.42682419217095957
+Near wake,Interpolation,38.868,0.415627760303225
+Near wake,Interpolation,38.8926,0.40139015572365133
+Near wake,Interpolation,38.9172,0.3830828571448224
+Near wake,Interpolation,38.9418,0.36150774347062997
+Near wake,Interpolation,38.9664,0.3385029694561862
+Near wake,Interpolation,38.991,0.31391015007268547
+Near wake,Interpolation,39.0156,0.28555552789652916
+Near wake,Interpolation,39.0402,0.25155891154716264
+Near wake,Interpolation,39.064800000000005,0.21105457410171774
+Near wake,Interpolation,39.089400000000005,0.16428745493830882
+Near wake,Interpolation,39.114000000000004,0.1126103003486403
+Near wake,Interpolation,39.138600000000004,0.05793179044661411
+Near wake,Interpolation,39.1632,0.0017947805831553254
+Near wake,Interpolation,39.1878,-0.05638802730874817
+Near wake,Interpolation,39.2124,-0.11951205029730216
+Near wake,Interpolation,39.237,-0.18594570946545402
+Near wake,Interpolation,39.2616,-0.24497201200091245
+Near wake,Interpolation,39.2862,-0.28843749914352595
+Near wake,Interpolation,39.3108,-0.31926325247820764
+Near wake,Interpolation,39.3354,-0.3435760179800842
+Near wake,Interpolation,39.36,-0.36358756589192365
+Near wake,Interpolation,39.3846,-0.3788286302625731
+Near wake,Interpolation,39.4092,-0.3891336223581733
+Near wake,Interpolation,39.433800000000005,-0.3953666793853642
+Near wake,Interpolation,39.458400000000005,-0.39860843084374037
+Near wake,Interpolation,39.483000000000004,-0.3995671357685018
+Near wake,Interpolation,39.507600000000004,-0.39845282136602833
+Near wake,Interpolation,39.5322,-0.395217146326171
+Near wake,Interpolation,39.5568,-0.3897864582843449
+Near wake,Interpolation,39.5814,-0.3822215282074487
+Near wake,Interpolation,39.606,-0.3727656091278749
+Near wake,Interpolation,39.6306,-0.3616585336820738
+Near wake,Interpolation,39.6552,-0.348715753004349
+Near wake,Interpolation,39.6798,-0.3331144960993205
+Near wake,Interpolation,39.7044,-0.314558800715373
+Near wake,Interpolation,39.729,-0.2949592330560282
+Near wake,Interpolation,39.7536,-0.27746317776086926
+Near wake,Interpolation,39.778200000000005,-0.2634844486234611
+Near wake,Interpolation,39.802800000000005,-0.25253877984447837
+Near wake,Interpolation,39.827400000000004,-0.24369480652044323
+Near wake,Interpolation,39.852000000000004,-0.2349415528684178
+Near wake,Interpolation,39.8766,-0.22195507947793147
+Near wake,Interpolation,39.9012,-0.1968228769811018
+Near wake,Interpolation,39.9258,-0.1510348513520533
+Near wake,Interpolation,39.9504,-0.08658518131420863
+Near wake,Interpolation,39.975,-0.017040336045950663
+Near wake,Interpolation,39.9996,0.04829191939421832
+Near wake,Interpolation,40.0242,0.10962343739944433
+Near wake,Interpolation,40.0488,0.16882308521204153
+Near wake,Interpolation,40.0734,0.22505608268185653
+Near wake,Interpolation,40.098,0.2760080719528449
+Near wake,Interpolation,40.1226,0.3197794414443695
+Near wake,Interpolation,40.147200000000005,0.35563700642849927
+Near wake,Interpolation,40.171800000000005,0.38406574411919425
+Near wake,Interpolation,40.196400000000004,0.40650230304826473
+Near wake,Interpolation,40.221000000000004,0.4244871204284898
+Near wake,Interpolation,40.2456,0.4386216212939955
+Near wake,Interpolation,40.2702,0.44838154927662216
+Near wake,Interpolation,40.2948,0.45314197784361676
+Near wake,Interpolation,40.3194,0.4531545633993978
+Near wake,Interpolation,40.344,0.4494542083688805
+Near wake,Interpolation,40.3686,0.44315878977160955
+Near wake,Interpolation,40.3932,0.43505488803544157
+Near wake,Interpolation,40.4178,0.4254489742863269
+Near wake,Interpolation,40.4424,0.41387446350852813
+Near wake,Interpolation,40.467,0.3990578743763478
+Near wake,Interpolation,40.491600000000005,0.38014701668415174
+Near wake,Interpolation,40.516200000000005,0.35823662282906643
+Near wake,Interpolation,40.540800000000004,0.33503428080774633
+Near wake,Interpolation,40.565400000000004,0.3100035514639087
+Near wake,Interpolation,40.59,0.2808774890600681
+Near wake,Interpolation,40.6146,0.2459279306274661
+Near wake,Interpolation,40.6392,0.20444029703869065
+Near wake,Interpolation,40.6638,0.15683219142096405
+Near wake,Interpolation,40.6884,0.10459021055966317
+Near wake,Interpolation,40.713,0.04963040540598516
+Near wake,Interpolation,40.7376,-0.0066816417093025215
+Near wake,Interpolation,40.7622,-0.06539451394805333
+Near wake,Interpolation,40.7868,-0.12932625025770458
+Near wake,Interpolation,40.8114,-0.19542673274111916
+Near wake,Interpolation,40.836,-0.25233952125909564
+Near wake,Interpolation,40.860600000000005,-0.29348972202057155
+Near wake,Interpolation,40.885200000000005,-0.3229950596659818
+Near wake,Interpolation,40.909800000000004,-0.3466227870342024
+Near wake,Interpolation,40.934400000000004,-0.3659739911656501
+Near wake,Interpolation,40.959,-0.38046867127871387
+Near wake,Interpolation,40.9836,-0.3901066720502544
+Near wake,Interpolation,41.0082,-0.3958417532451596
+Near wake,Interpolation,41.0328,-0.3987270054387599
+Near wake,Interpolation,41.0574,-0.3993782349168772
+Near wake,Interpolation,41.082,-0.3979678389244974
+Near wake,Interpolation,41.1066,-0.3944226583863105
+Near wake,Interpolation,41.1312,-0.3886792499628413
+Near wake,Interpolation,41.1558,-0.38083264499123604
+Near wake,Interpolation,41.1804,-0.3711340060253612
+Near wake,Interpolation,41.205000000000005,-0.3597970554628739
+Near wake,Interpolation,41.229600000000005,-0.346528235313433
+Near wake,Interpolation,41.254200000000004,-0.33047208367307496
+Near wake,Interpolation,41.278800000000004,-0.3115869684185206
+Near wake,Interpolation,41.3034,-0.2921388799451131
+Near wake,Interpolation,41.328,-0.2751753600244711
+Near wake,Interpolation,41.3526,-0.261739556695891
+Near wake,Interpolation,41.3772,-0.25121731375805634
+Near wake,Interpolation,41.4018,-0.24259315792076974
+Near wake,Interpolation,41.4264,-0.2335995242425442
+Near wake,Interpolation,41.451,-0.21944373639621223
+Near wake,Interpolation,41.4756,-0.19170565617577665
+Near wake,Interpolation,41.5002,-0.14266638369441792
+Near wake,Interpolation,41.5248,-0.07652135376018475
+Near wake,Interpolation,41.5494,-0.0072740645046847074
+Near wake,Interpolation,41.574000000000005,0.05732950391526208
+Near wake,Interpolation,41.598600000000005,0.11830814069468257
+Near wake,Interpolation,41.623200000000004,0.17721321809985324
+Near wake,Interpolation,41.647800000000004,0.23285589452951733
+Near wake,Interpolation,41.6724,0.28288580292891374
+Near wake,Interpolation,41.697,0.32554312194247953
+Near wake,Interpolation,41.7216,0.3602767163963393
+Near wake,Interpolation,41.7462,0.38773452870408853
+Near wake,Interpolation,41.7708,0.4094350702207214
+Near wake,Interpolation,41.7954,0.426845763331417
+Near wake,Interpolation,41.82,0.4403809476273427
+Near wake,Interpolation,41.8446,0.44943132011217357
+Near wake,Interpolation,41.8692,0.45345551987578503
+Near wake,Interpolation,41.8938,0.45285067061795625
+Near wake,Interpolation,41.918400000000005,0.44869887222442795
+Near wake,Interpolation,41.943000000000005,0.4420961691225067
+Near wake,Interpolation,41.967600000000004,0.4337627318812314
+Near wake,Interpolation,41.992200000000004,0.4239156432804515
+Near wake,Interpolation,42.0168,0.4119537137055363
+Near wake,Interpolation,42.0414,0.3965465640674094
+Near wake,Interpolation,42.066,0.3770746150776827
+Near wake,Interpolation,42.0906,0.35488490654819316
+Near wake,Interpolation,42.1152,0.33149669166564627
+Near wake,Interpolation,42.1398,0.30599001351385796
+Near wake,Interpolation,42.1644,0.276057521673003
+Near wake,Interpolation,42.189,0.24013208809917863
+Near wake,Interpolation,42.2136,0.19765021434491026
+Near wake,Interpolation,42.2382,0.14922138818691752
+Near wake,Interpolation,42.2628,0.09644300469649086
+Near wake,Interpolation,42.287400000000005,0.04123276068560826
+Near wake,Interpolation,42.312000000000005,-0.015271027715163664
+Near wake,Interpolation,42.336600000000004,-0.07455861229536687
+Near wake,Interpolation,42.361200000000004,-0.13920978644762022
+Near wake,Interpolation,42.3858,-0.20470959497923935
+Near wake,Interpolation,42.4104,-0.2594270029910467
+Near wake,Interpolation,42.435,-0.2984528417319884
+Near wake,Interpolation,42.4596,-0.32681586348174335
+Near wake,Interpolation,42.4842,-0.3498002887156506
+Near wake,Interpolation,42.5088,-0.36847304528406905
+Near wake,Plain,36.211200000000005,0.045491405
+Near wake,Plain,36.235800000000005,0.045298018
+Near wake,Plain,36.260400000000004,0.04510612
+Near wake,Plain,36.285000000000004,0.044915505
+Near wake,Plain,36.3096,0.04472623
+Near wake,Plain,36.3342,0.044538505
+Near wake,Plain,36.3588,0.04435209
+Near wake,Plain,36.3834,0.04416717
+Near wake,Plain,36.408,0.043983705
+Near wake,Plain,36.4326,0.043801792
+Near wake,Plain,36.4572,0.04362134
+Near wake,Plain,36.4818,0.043442376
+Near wake,Plain,36.5064,0.043264993
+Near wake,Plain,36.531,0.04308922
+Near wake,Plain,36.5556,0.042914994
+Near wake,Plain,36.580200000000005,0.04274238
+Near wake,Plain,36.604800000000004,0.042571343
+Near wake,Plain,36.629400000000004,0.042402066
+Near wake,Plain,36.654,0.04223425
+Near wake,Plain,36.6786,0.04206828
+Near wake,Plain,36.7032,0.04190395
+Near wake,Plain,36.7278,0.04174141
+Near wake,Plain,36.7524,0.041580595
+Near wake,Plain,36.777,0.04142142
+Near wake,Plain,36.8016,0.041264094
+Near wake,Plain,36.8262,0.041108616
+Near wake,Plain,36.8508,0.040954925
+Near wake,Plain,36.8754,0.040803112
+Near wake,Plain,36.9,0.040653087
+Near wake,Plain,36.924600000000005,0.04050497
+Near wake,Plain,36.949200000000005,0.04035879
+Near wake,Plain,36.973800000000004,0.040214367
+Near wake,Plain,36.998400000000004,0.04007197
+Near wake,Plain,37.023,0.039931662
+Near wake,Plain,37.0476,0.03979317
+Near wake,Plain,37.0722,0.039656647
+Near wake,Plain,37.0968,0.039522238
+Near wake,Plain,37.1214,0.039389826
+Near wake,Plain,37.146,0.0392595
+Near wake,Plain,37.1706,0.03913126
+Near wake,Plain,37.1952,0.03900502
+Near wake,Plain,37.2198,0.038880862
+Near wake,Plain,37.2444,0.03875903
+Near wake,Plain,37.269,0.038639195
+Near wake,Plain,37.293600000000005,0.038521536
+Near wake,Plain,37.318200000000004,0.03840608
+Near wake,Plain,37.342800000000004,0.038292773
+Near wake,Plain,37.3674,0.0381817
+Near wake,Plain,37.392,0.03807295
+Near wake,Plain,37.4166,0.037966438
+Near wake,Plain,37.4412,0.03786213
+Near wake,Plain,37.4658,0.037760176
+Near wake,Plain,37.4904,0.037660517
+Near wake,Plain,37.515,0.037563123
+Near wake,Plain,37.5396,0.037468113
+Near wake,Plain,37.5642,0.037375487
+Near wake,Plain,37.5888,0.037285127
+Near wake,Plain,37.6134,0.03719724
+Near wake,Plain,37.638000000000005,0.037111677
+Near wake,Plain,37.662600000000005,0.03702859
+Near wake,Plain,37.687200000000004,0.036947913
+Near wake,Plain,37.711800000000004,0.036869593
+Near wake,Plain,37.7364,0.036793776
+Near wake,Plain,37.761,0.036720432
+Near wake,Plain,37.7856,0.036649592
+Near wake,Plain,37.8102,0.036581077
+Near wake,Plain,37.8348,0.036515124
+Near wake,Plain,37.8594,0.036451675
+Near wake,Plain,37.884,0.03639076
+Near wake,Plain,37.9086,0.036332257
+Near wake,Plain,37.9332,0.036276348
+Near wake,Plain,37.9578,0.036222972
+Near wake,Plain,37.9824,0.03617204
+Near wake,Plain,38.007000000000005,0.03612361
+Near wake,Plain,38.031600000000005,0.036077775
+Near wake,Plain,38.056200000000004,0.036034413
+Near wake,Plain,38.0808,0.035993584
+Near wake,Plain,38.1054,0.035955288
+Near wake,Plain,38.13,0.035919525
+Near wake,Plain,38.1546,0.035886295
+Near wake,Plain,38.1792,0.03585563
+Near wake,Plain,38.2038,0.035827436
+Near wake,Plain,38.2284,0.035801776
+Near wake,Plain,38.253,0.03577859
+Near wake,Plain,38.2776,0.035757847
+Near wake,Plain,38.3022,0.035739608
+Near wake,Plain,38.3268,0.035723872
+Near wake,Plain,38.351400000000005,0.03571061
+Near wake,Plain,38.376000000000005,0.035699792
+Near wake,Plain,38.400600000000004,0.03569133
+Near wake,Plain,38.425200000000004,0.035685338
+Near wake,Plain,38.4498,0.03568182
+Near wake,Plain,38.4744,0.0356806
+Near wake,Plain,38.499,0.03568179
+Near wake,Plain,38.5236,0.03568525
+Near wake,Plain,38.5482,0.03569112
+Near wake,Plain,38.5728,0.035699286
+Near wake,Plain,38.5974,0.035709627
+Near wake,Plain,38.622,0.035722323
+Near wake,Plain,38.6466,0.035737135
+Near wake,Plain,38.6712,0.03575427
+Near wake,Plain,38.6958,0.035773464
+Near wake,Plain,38.720400000000005,0.03579483
+Near wake,Plain,38.745000000000005,0.035818256
+Near wake,Plain,38.769600000000004,0.035843708
+Near wake,Plain,38.794200000000004,0.035871275
+Near wake,Plain,38.8188,0.03590084
+Near wake,Plain,38.8434,0.03593228
+Near wake,Plain,38.868,0.0359656
+Near wake,Plain,38.8926,0.036000796
+Near wake,Plain,38.9172,0.03603787
+Near wake,Plain,38.9418,0.03607676
+Near wake,Plain,38.9664,0.036117323
+Near wake,Plain,38.991,0.036159612
+Near wake,Plain,39.0156,0.03620348
+Near wake,Plain,39.0402,0.03624902
+Near wake,Plain,39.064800000000005,0.036296077
+Near wake,Plain,39.089400000000005,0.036344655
+Near wake,Plain,39.114000000000004,0.036394574
+Near wake,Plain,39.138600000000004,0.036446013
+Near wake,Plain,39.1632,0.036498703
+Near wake,Plain,39.1878,0.036552675
+Near wake,Plain,39.2124,0.0366079
+Near wake,Plain,39.237,0.036664285
+Near wake,Plain,39.2616,0.036721684
+Near wake,Plain,39.2862,0.036780275
+Near wake,Plain,39.3108,0.03683985
+Near wake,Plain,39.3354,0.0369002
+Near wake,Plain,39.36,0.036961533
+Near wake,Plain,39.3846,0.03702361
+Near wake,Plain,39.4092,0.037086464
+Near wake,Plain,39.433800000000005,0.037150003
+Near wake,Plain,39.458400000000005,0.037214078
+Near wake,Plain,39.483000000000004,0.03727884
+Near wake,Plain,39.507600000000004,0.037344016
+Near wake,Plain,39.5322,0.03740955
+Near wake,Plain,39.5568,0.037475474
+Near wake,Plain,39.5814,0.037541665
+Near wake,Plain,39.606,0.037608154
+Near wake,Plain,39.6306,0.037674733
+Near wake,Plain,39.6552,0.03774149
+Near wake,Plain,39.6798,0.037808158
+Near wake,Plain,39.7044,0.037874855
+Near wake,Plain,39.729,0.037941433
+Near wake,Plain,39.7536,0.038007952
+Near wake,Plain,39.778200000000005,0.038074084
+Near wake,Plain,39.802800000000005,0.038139977
+Near wake,Plain,39.827400000000004,0.038205452
+Near wake,Plain,39.852000000000004,0.03827063
+Near wake,Plain,39.8766,0.0383353
+Near wake,Plain,39.9012,0.038399406
+Near wake,Plain,39.9258,0.038462795
+Near wake,Plain,39.9504,0.03852568
+Near wake,Plain,39.975,0.038587756
+Near wake,Plain,39.9996,0.038649
+Near wake,Plain,40.0242,0.0387095
+Near wake,Plain,40.0488,0.038769044
+Near wake,Plain,40.0734,0.038827635
+Near wake,Plain,40.098,0.038885184
+Near wake,Plain,40.1226,0.03894169
+Near wake,Plain,40.147200000000005,0.03899703
+Near wake,Plain,40.171800000000005,0.039051272
+Near wake,Plain,40.196400000000004,0.03910426
+Near wake,Plain,40.221000000000004,0.039155968
+Near wake,Plain,40.2456,0.039206333
+Near wake,Plain,40.2702,0.03925536
+Near wake,Plain,40.2948,0.039302953
+Near wake,Plain,40.3194,0.039349146
+Near wake,Plain,40.344,0.03939379
+Near wake,Plain,40.3686,0.039436914
+Near wake,Plain,40.3932,0.03947843
+Near wake,Plain,40.4178,0.039518334
+Near wake,Plain,40.4424,0.03955663
+Near wake,Plain,40.467,0.039593108
+Near wake,Plain,40.491600000000005,0.039627977
+Near wake,Plain,40.516200000000005,0.039661057
+Near wake,Plain,40.540800000000004,0.03969223
+Near wake,Plain,40.565400000000004,0.039721735
+Near wake,Plain,40.59,0.03974936
+Near wake,Plain,40.6146,0.03977505
+Near wake,Plain,40.6392,0.039798863
+Near wake,Plain,40.6638,0.039820738
+Near wake,Plain,40.6884,0.039840706
+Near wake,Plain,40.713,0.039858676
+Near wake,Plain,40.7376,0.03987465
+Near wake,Plain,40.7622,0.039888628
+Near wake,Plain,40.7868,0.03990058
+Near wake,Plain,40.8114,0.039910503
+Near wake,Plain,40.836,0.03991843
+Near wake,Plain,40.860600000000005,0.039924182
+Near wake,Plain,40.885200000000005,0.039927877
+Near wake,Plain,40.909800000000004,0.039929546
+Near wake,Plain,40.934400000000004,0.03992907
+Near wake,Plain,40.959,0.039926536
+Near wake,Plain,40.9836,0.039921887
+Near wake,Plain,41.0082,0.039915092
+Near wake,Plain,41.0328,0.03990621
+Near wake,Plain,41.0574,0.039895214
+Near wake,Plain,41.082,0.03988207
+Near wake,Plain,41.1066,0.039866842
+Near wake,Plain,41.1312,0.039849527
+Near wake,Plain,41.1558,0.039830066
+Near wake,Plain,41.1804,0.03980852
+Near wake,Plain,41.205000000000005,0.039784797
+Near wake,Plain,41.229600000000005,0.039759047
+Near wake,Plain,41.254200000000004,0.039731182
+Near wake,Plain,41.278800000000004,0.03970126
+Near wake,Plain,41.3034,0.039669193
+Near wake,Plain,41.328,0.03963516
+Near wake,Plain,41.3526,0.03959904
+Near wake,Plain,41.3772,0.039560862
+Near wake,Plain,41.4018,0.0395206
+Near wake,Plain,41.4264,0.03947834
+Near wake,Plain,41.451,0.039434083
+Near wake,Plain,41.4756,0.03938783
+Near wake,Plain,41.5002,0.03933964
+Near wake,Plain,41.5248,0.03928954
+Near wake,Plain,41.5494,0.039237417
+Near wake,Plain,41.574000000000005,0.039183326
+Near wake,Plain,41.598600000000005,0.039127387
+Near wake,Plain,41.623200000000004,0.0390696
+Near wake,Plain,41.647800000000004,0.039009847
+Near wake,Plain,41.6724,0.038948305
+Near wake,Plain,41.697,0.038884886
+Near wake,Plain,41.7216,0.03881962
+Near wake,Plain,41.7462,0.038752653
+Near wake,Plain,41.7708,0.03868378
+Near wake,Plain,41.7954,0.038613267
+Near wake,Plain,41.82,0.038540937
+Near wake,Plain,41.8446,0.038467057
+Near wake,Plain,41.8692,0.03839136
+Near wake,Plain,41.8938,0.038313992
+Near wake,Plain,41.918400000000005,0.038234927
+Near wake,Plain,41.943000000000005,0.03815428
+Near wake,Plain,41.967600000000004,0.038072146
+Near wake,Plain,41.992200000000004,0.037988342
+Near wake,Plain,42.0168,0.037903078
+Near wake,Plain,42.0414,0.037816174
+Near wake,Plain,42.066,0.03772781
+Near wake,Plain,42.0906,0.037638016
+Near wake,Plain,42.1152,0.03754673
+Near wake,Plain,42.1398,0.037454017
+Near wake,Plain,42.1644,0.0373599
+Near wake,Plain,42.189,0.037264325
+Near wake,Plain,42.2136,0.037167467
+Near wake,Plain,42.2382,0.0370693
+Near wake,Plain,42.2628,0.03696982
+Near wake,Plain,42.287400000000005,0.036869027
+Near wake,Plain,42.312000000000005,0.036766984
+Near wake,Plain,42.336600000000004,0.03666369
+Near wake,Plain,42.361200000000004,0.036559142
+Near wake,Plain,42.3858,0.036453523
+Near wake,Plain,42.4104,0.03634668
+Near wake,Plain,42.435,0.036238678
+Near wake,Plain,42.4596,0.03612963
+Near wake,Plain,42.4842,0.03601948
+Near wake,Plain,42.5088,0.03590817
+Near wake,Segmented,36.211200000000005,-0.42868197
+Near wake,Segmented,36.235800000000005,-0.532298
+Near wake,Segmented,36.260400000000004,-0.6243331
+Near wake,Segmented,36.285000000000004,-0.705131
+Near wake,Segmented,36.3096,-0.77522665
+Near wake,Segmented,36.3342,-0.83526725
+Near wake,Segmented,36.3588,-0.88591146
+Near wake,Segmented,36.3834,-0.9278073
+Near wake,Segmented,36.408,-0.9615107
+Near wake,Segmented,36.4326,-0.98749393
+Near wake,Segmented,36.4572,-1.0061355
+Near wake,Segmented,36.4818,-1.017689
+Near wake,Segmented,36.5064,-1.0222955
+Near wake,Segmented,36.531,-1.0199809
+Near wake,Segmented,36.5556,-1.0106575
+Near wake,Segmented,36.580200000000005,-0.99413186
+Near wake,Segmented,36.604800000000004,-0.9701194
+Near wake,Segmented,36.629400000000004,-0.9382695
+Near wake,Segmented,36.654,-0.8981713
+Near wake,Segmented,36.6786,-0.8494255
+Near wake,Segmented,36.7032,-0.7916801
+Near wake,Segmented,36.7278,-0.7247085
+Near wake,Segmented,36.7524,-0.64845073
+Near wake,Segmented,36.777,-0.56315047
+Near wake,Segmented,36.8016,-0.4693966
+Near wake,Segmented,36.8262,-0.36819303
+Near wake,Segmented,36.8508,-0.26091844
+Near wake,Segmented,36.8754,-0.14938515
+Near wake,Segmented,36.9,-0.03570241
+Near wake,Segmented,36.924600000000005,0.07780807
+Near wake,Segmented,36.949200000000005,0.18883345
+Near wake,Segmented,36.973800000000004,0.29511324
+Near wake,Segmented,36.998400000000004,0.3946694
+Near wake,Segmented,37.023,0.48588037
+Near wake,Segmented,37.0476,0.5676033
+Near wake,Segmented,37.0722,0.6390937
+Near wake,Segmented,37.0968,0.7000183
+Near wake,Segmented,37.1214,0.7503536
+Near wake,Segmented,37.146,0.79032946
+Near wake,Segmented,37.1706,0.8202953
+Near wake,Segmented,37.1952,0.84068483
+Near wake,Segmented,37.2198,0.85195524
+Near wake,Segmented,37.2444,0.85456234
+Near wake,Segmented,37.269,0.8489366
+Near wake,Segmented,37.293600000000005,0.83549285
+Near wake,Segmented,37.318200000000004,0.8146302
+Near wake,Segmented,37.342800000000004,0.7867593
+Near wake,Segmented,37.3674,0.75231844
+Near wake,Segmented,37.392,0.7118009
+Near wake,Segmented,37.4166,0.6657513
+Near wake,Segmented,37.4412,0.6148153
+Near wake,Segmented,37.4658,0.55972356
+Near wake,Segmented,37.4904,0.5013016
+Near wake,Segmented,37.515,0.44042242
+Near wake,Segmented,37.5396,0.3780361
+Near wake,Segmented,37.5642,0.3151028
+Near wake,Segmented,37.5888,0.25257927
+Near wake,Segmented,37.6134,0.1913405
+Near wake,Segmented,37.638000000000005,0.13220814
+Near wake,Segmented,37.662600000000005,0.07588419
+Near wake,Segmented,37.687200000000004,0.022952463
+Near wake,Segmented,37.711800000000004,-0.02616394
+Near wake,Segmented,37.7364,-0.071151435
+Near wake,Segmented,37.761,-0.11183247
+Near wake,Segmented,37.7856,-0.62698305
+Near wake,Segmented,37.8102,-0.7490158
+Near wake,Segmented,37.8348,-0.8465315
+Near wake,Segmented,37.8594,-0.9227396
+Near wake,Segmented,37.884,-0.98110306
+Near wake,Segmented,37.9086,-1.0248916
+Near wake,Segmented,37.9332,-1.0569415
+Near wake,Segmented,37.9578,-1.0796403
+Near wake,Segmented,37.9824,-1.0949209
+Near wake,Segmented,38.007000000000005,-1.1042995
+Near wake,Segmented,38.031600000000005,-1.1089015
+Near wake,Segmented,38.056200000000004,-1.1095095
+Near wake,Segmented,38.0808,-1.1065978
+Near wake,Segmented,38.1054,-1.1003581
+Near wake,Segmented,38.13,-1.0907221
+Near wake,Segmented,38.1546,-1.0773728
+Near wake,Segmented,38.1792,-1.0597403
+Near wake,Segmented,38.2038,-1.0370055
+Near wake,Segmented,38.2284,-1.0080836
+Near wake,Segmented,38.253,-0.9716178
+Near wake,Segmented,38.2776,-0.925957
+Near wake,Segmented,38.3022,-0.8692156
+Near wake,Segmented,38.3268,-0.79934263
+Near wake,Segmented,38.351400000000005,-0.714342
+Near wake,Segmented,38.376000000000005,-0.6125814
+Near wake,Segmented,38.400600000000004,-0.49343336
+Near wake,Segmented,38.425200000000004,-0.35791838
+Near wake,Segmented,38.4498,-0.20932446
+Near wake,Segmented,38.4744,-0.05318533
+Near wake,Segmented,38.499,0.10334274
+Near wake,Segmented,38.5236,0.25303513
+Near wake,Segmented,38.5482,0.3900475
+Near wake,Segmented,38.5728,0.51084083
+Near wake,Segmented,38.5974,0.61403996
+Near wake,Segmented,38.622,0.69997066
+Near wake,Segmented,38.6466,0.76994824
+Near wake,Segmented,38.6712,0.8257626
+Near wake,Segmented,38.6958,0.86924934
+Near wake,Segmented,38.720400000000005,0.9021343
+Near wake,Segmented,38.745000000000005,0.925925
+Near wake,Segmented,38.769600000000004,0.9418939
+Near wake,Segmented,38.794200000000004,0.9510605
+Near wake,Segmented,38.8188,0.9542262
+Near wake,Segmented,38.8434,0.95199525
+Near wake,Segmented,38.868,0.9447975
+Near wake,Segmented,38.8926,0.9329161
+Near wake,Segmented,38.9172,0.91650873
+Near wake,Segmented,38.9418,0.8956151
+Near wake,Segmented,38.9664,0.8701878
+Near wake,Segmented,38.991,0.8400961
+Near wake,Segmented,39.0156,0.8051477
+Near wake,Segmented,39.0402,0.76507926
+Near wake,Segmented,39.064800000000005,0.71960944
+Near wake,Segmented,39.089400000000005,0.6684439
+Near wake,Segmented,39.114000000000004,0.61133015
+Near wake,Segmented,39.138600000000004,0.54807574
+Near wake,Segmented,39.1632,0.4786753
+Near wake,Segmented,39.1878,0.4033621
+Near wake,Segmented,39.2124,0.32271534
+Near wake,Segmented,39.237,0.23767675
+Near wake,Segmented,39.2616,0.14964579
+Near wake,Segmented,39.2862,0.060387567
+Near wake,Segmented,39.3108,-0.02805452
+Near wake,Segmented,39.3354,-0.11357583
+Near wake,Segmented,39.36,-0.65986466
+Near wake,Segmented,39.3846,-0.7762772
+Near wake,Segmented,39.4092,-0.8662919
+Near wake,Segmented,39.433800000000005,-0.93476784
+Near wake,Segmented,39.458400000000005,-0.98632395
+Near wake,Segmented,39.483000000000004,-1.0248482
+Near wake,Segmented,39.507600000000004,-1.0533726
+Near wake,Segmented,39.5322,-1.0741774
+Near wake,Segmented,39.5568,-1.0889012
+Near wake,Segmented,39.5814,-1.0986919
+Near wake,Segmented,39.606,-1.1043079
+Near wake,Segmented,39.6306,-1.1061975
+Near wake,Segmented,39.6552,-1.1045476
+Near wake,Segmented,39.6798,-1.0993246
+Near wake,Segmented,39.7044,-1.0902857
+Near wake,Segmented,39.729,-1.0769929
+Near wake,Segmented,39.7536,-1.058808
+Near wake,Segmented,39.778200000000005,-1.034892
+Near wake,Segmented,39.802800000000005,-1.0041801
+Near wake,Segmented,39.827400000000004,-0.9654021
+Near wake,Segmented,39.852000000000004,-0.917079
+Near wake,Segmented,39.8766,-0.85757405
+Near wake,Segmented,39.9012,-0.78513485
+Near wake,Segmented,39.9258,-0.6981021
+Near wake,Segmented,39.9504,-0.59512615
+Near wake,Segmented,39.975,-0.4755683
+Near wake,Segmented,39.9996,-0.33991936
+Near wake,Segmented,40.0242,-0.19044414
+Near wake,Segmented,40.0488,-0.031482674
+Near wake,Segmented,40.0734,0.13060635
+Near wake,Segmented,40.098,0.28836477
+Near wake,Segmented,40.1226,0.43449223
+Near wake,Segmented,40.147200000000005,0.5633921
+Near wake,Segmented,40.171800000000005,0.67196226
+Near wake,Segmented,40.196400000000004,0.7596312
+Near wake,Segmented,40.221000000000004,0.8276111
+Near wake,Segmented,40.2456,0.8781446
+Near wake,Segmented,40.2702,0.9137947
+Near wake,Segmented,40.2948,0.9370264
+Near wake,Segmented,40.3194,0.9499649
+Near wake,Segmented,40.344,0.9543596
+Near wake,Segmented,40.3686,0.9515981
+Near wake,Segmented,40.3932,0.9427579
+Near wake,Segmented,40.4178,0.92866826
+Near wake,Segmented,40.4424,0.9099624
+Near wake,Segmented,40.467,0.8871252
+Near wake,Segmented,40.491600000000005,0.86051303
+Near wake,Segmented,40.516200000000005,0.8303984
+Near wake,Segmented,40.540800000000004,0.79698014
+Near wake,Segmented,40.565400000000004,0.76038
+Near wake,Segmented,40.59,0.7206826
+Near wake,Segmented,40.6146,0.67792916
+Near wake,Segmented,40.6392,0.63213575
+Near wake,Segmented,40.6638,0.58328307
+Near wake,Segmented,40.6884,0.5313708
+Near wake,Segmented,40.713,0.4764151
+Near wake,Segmented,40.7376,0.41848445
+Near wake,Segmented,40.7622,0.3576911
+Near wake,Segmented,40.7868,0.2942714
+Near wake,Segmented,40.8114,0.2285732
+Near wake,Segmented,40.836,0.16109544
+Near wake,Segmented,40.860600000000005,0.09245258
+Near wake,Segmented,40.885200000000005,0.02343791
+Near wake,Segmented,40.909800000000004,-0.045034356
+Near wake,Segmented,40.934400000000004,-0.53813946
+Near wake,Segmented,40.959,-0.6489196
+Near wake,Segmented,40.9836,-0.74377847
+Near wake,Segmented,41.0082,-0.8231715
+Near wake,Segmented,41.0328,-0.8882265
+Near wake,Segmented,41.0574,-0.94045115
+Near wake,Segmented,41.082,-0.9814197
+Near wake,Segmented,41.1066,-1.0126468
+Near wake,Segmented,41.1312,-1.035467
+Near wake,Segmented,41.1558,-1.0509933
+Near wake,Segmented,41.1804,-1.0600736
+Near wake,Segmented,41.205000000000005,-1.0633034
+Near wake,Segmented,41.229600000000005,-1.0610265
+Near wake,Segmented,41.254200000000004,-1.053346
+Near wake,Segmented,41.278800000000004,-1.0401322
+Near wake,Segmented,41.3034,-1.0210358
+Near wake,Segmented,41.328,-0.99548566
+Near wake,Segmented,41.3526,-0.9627186
+Near wake,Segmented,41.3772,-0.9217992
+Near wake,Segmented,41.4018,-0.8716781
+Near wake,Segmented,41.4264,-0.81124604
+Near wake,Segmented,41.451,-0.7395146
+Near wake,Segmented,41.4756,-0.65576756
+Near wake,Segmented,41.5002,-0.5598135
+Near wake,Segmented,41.5248,-0.45216003
+Near wake,Segmented,41.5494,-0.33428064
+Near wake,Segmented,41.574000000000005,-0.20860913
+Near wake,Segmented,41.598600000000005,-0.07844439
+Near wake,Segmented,41.623200000000004,0.052460045
+Near wake,Segmented,41.647800000000004,0.18021068
+Near wake,Segmented,41.6724,0.3013079
+Near wake,Segmented,41.697,0.41294572
+Near wake,Segmented,41.7216,0.5132389
+Near wake,Segmented,41.7462,0.60111403
+Near wake,Segmented,41.7708,0.67625284
+Near wake,Segmented,41.7954,0.73888206
+Near wake,Segmented,41.82,0.78961957
+Near wake,Segmented,41.8446,0.82925963
+Near wake,Segmented,41.8692,0.85868955
+Near wake,Segmented,41.8938,0.8787948
+Near wake,Segmented,41.918400000000005,0.89041626
+Near wake,Segmented,41.943000000000005,0.89430726
+Near wake,Segmented,41.967600000000004,0.8911309
+Near wake,Segmented,41.992200000000004,0.88146734
+Near wake,Segmented,42.0168,0.86580586
+Near wake,Segmented,42.0414,0.84457326
+Near wake,Segmented,42.066,0.81813896
+Near wake,Segmented,42.0906,0.7868407
+Near wake,Segmented,42.1152,0.7509774
+Near wake,Segmented,42.1398,0.7108582
+Near wake,Segmented,42.1644,0.6668062
+Near wake,Segmented,42.189,0.6191466
+Near wake,Segmented,42.2136,0.56826484
+Near wake,Segmented,42.2382,0.5145861
+Near wake,Segmented,42.2628,0.45859692
+Near wake,Segmented,42.287400000000005,0.40081307
+Near wake,Segmented,42.312000000000005,0.3418257
+Near wake,Segmented,42.336600000000004,0.28225753
+Near wake,Segmented,42.361200000000004,0.22276422
+Near wake,Segmented,42.3858,0.16397902
+Near wake,Segmented,42.4104,0.1065453
+Near wake,Segmented,42.435,0.051057547
+Near wake,Segmented,42.4596,-0.001940161
+Near wake,Segmented,42.4842,-0.052001983
+Near wake,Segmented,42.5088,-0.098741084
+Downstream,CFD truth,36.211200000000005,0.980617
+Downstream,CFD truth,36.235800000000005,0.973255
+Downstream,CFD truth,36.260400000000004,0.969595
+Downstream,CFD truth,36.285000000000004,0.970313
+Downstream,CFD truth,36.3096,0.975323
+Downstream,CFD truth,36.3342,0.98402
+Downstream,CFD truth,36.3588,0.995455
+Downstream,CFD truth,36.3834,1.00829
+Downstream,CFD truth,36.408,1.02051
+Downstream,CFD truth,36.4326,1.029
+Downstream,CFD truth,36.4572,1.0293
+Downstream,CFD truth,36.4818,1.01583
+Downstream,CFD truth,36.5064,0.982655
+Downstream,CFD truth,36.531,0.924559
+Downstream,CFD truth,36.5556,0.837881
+Downstream,CFD truth,36.580200000000005,0.721023
+Downstream,CFD truth,36.604800000000004,0.574776
+Downstream,CFD truth,36.629400000000004,0.402767
+Downstream,CFD truth,36.654,0.211742
+Downstream,CFD truth,36.6786,0.011111
+Downstream,CFD truth,36.7032,-0.188426
+Downstream,CFD truth,36.7278,-0.376625
+Downstream,CFD truth,36.7524,-0.545054
+Downstream,CFD truth,36.777,-0.68784
+Downstream,CFD truth,36.8016,-0.801977
+Downstream,CFD truth,36.8262,-0.887232
+Downstream,CFD truth,36.8508,-0.945679
+Downstream,CFD truth,36.8754,-0.981035
+Downstream,CFD truth,36.9,-0.997977
+Downstream,CFD truth,36.924600000000005,-1.00156
+Downstream,CFD truth,36.949200000000005,-0.996742
+Downstream,CFD truth,36.973800000000004,-0.987944
+Downstream,CFD truth,36.998400000000004,-0.978762
+Downstream,CFD truth,37.023,-0.97179
+Downstream,CFD truth,37.0476,-0.968586
+Downstream,CFD truth,37.0722,-0.969758
+Downstream,CFD truth,37.0968,-0.975171
+Downstream,CFD truth,37.1214,-0.984199
+Downstream,CFD truth,37.146,-0.995877
+Downstream,CFD truth,37.1706,-1.00884
+Downstream,CFD truth,37.1952,-1.02102
+Downstream,CFD truth,37.2198,-1.0292
+Downstream,CFD truth,37.2444,-1.02883
+Downstream,CFD truth,37.269,-1.01427
+Downstream,CFD truth,37.293600000000005,-0.979614
+Downstream,CFD truth,37.318200000000004,-0.919724
+Downstream,CFD truth,37.342800000000004,-0.831074
+Downstream,CFD truth,37.3674,-0.712222
+Downstream,CFD truth,37.392,-0.564129
+Downstream,CFD truth,37.4166,-0.390625
+Downstream,CFD truth,37.4412,-0.198661
+Downstream,CFD truth,37.4658,0.00221849
+Downstream,CFD truth,37.4904,0.201281
+Downstream,CFD truth,37.515,0.388366
+Downstream,CFD truth,37.5396,0.555201
+Downstream,CFD truth,37.5642,0.696106
+Downstream,CFD truth,37.5888,0.808273
+Downstream,CFD truth,37.6134,0.891631
+Downstream,CFD truth,37.638000000000005,0.948388
+Downstream,CFD truth,37.662600000000005,0.98234
+Downstream,CFD truth,37.687200000000004,0.998207
+Downstream,CFD truth,37.711800000000004,1.00105
+Downstream,CFD truth,37.7364,0.995806
+Downstream,CFD truth,37.761,0.986844
+Downstream,CFD truth,37.7856,0.9777
+Downstream,CFD truth,37.8102,0.970905
+Downstream,CFD truth,37.8348,0.967951
+Downstream,CFD truth,37.8594,0.969398
+Downstream,CFD truth,37.884,0.975075
+Downstream,CFD truth,37.9086,0.984333
+Downstream,CFD truth,37.9332,0.9962
+Downstream,CFD truth,37.9578,1.00928
+Downstream,CFD truth,37.9824,1.02146
+Downstream,CFD truth,38.007000000000005,1.02946
+Downstream,CFD truth,38.031600000000005,1.02867
+Downstream,CFD truth,38.056200000000004,1.0134
+Downstream,CFD truth,38.0808,0.977743
+Downstream,CFD truth,38.1054,0.916609
+Downstream,CFD truth,38.13,0.82655
+Downstream,CFD truth,38.1546,0.706226
+Downstream,CFD truth,38.1792,0.556724
+Downstream,CFD truth,38.2038,0.382031
+Downstream,CFD truth,38.2284,0.189254
+Downstream,CFD truth,38.253,-0.011958
+Downstream,CFD truth,38.2776,-0.210855
+Downstream,CFD truth,38.3022,-0.397326
+Downstream,CFD truth,38.3268,-0.563188
+Downstream,CFD truth,38.351400000000005,-0.70288
+Downstream,CFD truth,38.376000000000005,-0.813724
+Downstream,CFD truth,38.400600000000004,-0.89578
+Downstream,CFD truth,38.425200000000004,-0.951347
+Downstream,CFD truth,38.4498,-0.984291
+Downstream,CFD truth,38.4744,-0.999363
+Downstream,CFD truth,38.499,-1.00164
+Downstream,CFD truth,38.5236,-0.996045
+Downstream,CFD truth,38.5482,-0.986932
+Downstream,CFD truth,38.5728,-0.977792
+Downstream,CFD truth,38.5974,-0.971109
+Downstream,CFD truth,38.622,-0.968328
+Downstream,CFD truth,38.6466,-0.969958
+Downstream,CFD truth,38.6712,-0.975797
+Downstream,CFD truth,38.6958,-0.985166
+Downstream,CFD truth,38.720400000000005,-0.99707
+Downstream,CFD truth,38.745000000000005,-1.01008
+Downstream,CFD truth,38.769600000000004,-1.02203
+Downstream,CFD truth,38.794200000000004,-1.02956
+Downstream,CFD truth,38.8188,-1.02797
+Downstream,CFD truth,38.8434,-1.01156
+Downstream,CFD truth,38.868,-0.97444
+Downstream,CFD truth,38.8926,-0.911625
+Downstream,CFD truth,38.9172,-0.819799
+Downstream,CFD truth,38.9418,-0.697762
+Downstream,CFD truth,38.9664,-0.546757
+Downstream,CFD truth,38.991,-0.370947
+Downstream,CFD truth,39.0156,-0.177594
+Downstream,CFD truth,39.0402,0.0235515
+Downstream,CFD truth,39.064800000000005,0.221754
+Downstream,CFD truth,39.089400000000005,0.407009
+Downstream,CFD truth,39.114000000000004,0.571299
+Downstream,CFD truth,39.138600000000004,0.709239
+Downstream,CFD truth,39.1632,0.818323
+Downstream,CFD truth,39.1878,0.89875
+Downstream,CFD truth,39.2124,0.95292
+Downstream,CFD truth,39.237,0.984755
+Downstream,CFD truth,39.2616,0.999032
+Downstream,CFD truth,39.2862,1.00082
+Downstream,CFD truth,39.3108,0.995012
+Downstream,CFD truth,39.3354,0.985912
+Downstream,CFD truth,39.36,0.976955
+Downstream,CFD truth,39.3846,0.97056
+Downstream,CFD truth,39.4092,0.968117
+Downstream,CFD truth,39.433800000000005,0.97009
+Downstream,CFD truth,39.458400000000005,0.976239
+Downstream,CFD truth,39.483000000000004,0.985863
+Downstream,CFD truth,39.507600000000004,0.997939
+Downstream,CFD truth,39.5322,1.011
+Downstream,CFD truth,39.5568,1.02279
+Downstream,CFD truth,39.5814,1.02988
+Downstream,CFD truth,39.606,1.02749
+Downstream,CFD truth,39.6306,1.00986
+Downstream,CFD truth,39.6552,0.971112
+Downstream,CFD truth,39.6798,0.906346
+Downstream,CFD truth,39.7044,0.812361
+Downstream,CFD truth,39.729,0.688115
+Downstream,CFD truth,39.7536,0.535053
+Downstream,CFD truth,39.778200000000005,0.357568
+Downstream,CFD truth,39.802800000000005,0.163142
+Downstream,CFD truth,39.827400000000004,-0.0383391
+Downstream,CFD truth,39.852000000000004,-0.236126
+Downstream,CFD truth,39.8766,-0.420302
+Downstream,CFD truth,39.9012,-0.582988
+Downstream,CFD truth,39.9258,-0.719008
+Downstream,CFD truth,39.9504,-0.826047
+Downstream,CFD truth,39.975,-0.904498
+Downstream,CFD truth,39.9996,-0.956898
+Downstream,CFD truth,40.0242,-0.98726
+Downstream,CFD truth,40.0488,-1.00041
+Downstream,CFD truth,40.0734,-1.00143
+Downstream,CFD truth,40.098,-0.995187
+Downstream,CFD truth,40.1226,-0.98593
+Downstream,CFD truth,40.147200000000005,-0.977026
+Downstream,CFD truth,40.171800000000005,-0.970817
+Downstream,CFD truth,40.196400000000004,-0.968617
+Downstream,CFD truth,40.221000000000004,-0.97083
+Downstream,CFD truth,40.2456,-0.977173
+Downstream,CFD truth,40.2702,-0.986926
+Downstream,CFD truth,40.2948,-0.999037
+Downstream,CFD truth,40.3194,-1.01199
+Downstream,CFD truth,40.344,-1.02346
+Downstream,CFD truth,40.3686,-1.02991
+Downstream,CFD truth,40.3932,-1.02646
+Downstream,CFD truth,40.4178,-1.00729
+Downstream,CFD truth,40.4424,-0.966605
+Downstream,CFD truth,40.467,-0.899608
+Downstream,CFD truth,40.491600000000005,-0.803274
+Downstream,CFD truth,40.516200000000005,-0.676741
+Downstream,CFD truth,40.540800000000004,-0.521672
+Downstream,CFD truth,40.565400000000004,-0.342698
+Downstream,CFD truth,40.59,-0.147519
+Downstream,CFD truth,40.6146,0.0538544
+Downstream,CFD truth,40.6392,0.250688
+Downstream,CFD truth,40.6638,0.433209
+Downstream,CFD truth,40.6884,0.593762
+Downstream,CFD truth,40.713,0.727395
+Downstream,CFD truth,40.7376,0.832033
+Downstream,CFD truth,40.7622,0.908251
+Downstream,CFD truth,40.7868,0.958729
+Downstream,CFD truth,40.8114,0.987561
+Downstream,CFD truth,40.836,0.999607
+Downstream,CFD truth,40.860600000000005,0.999941
+Downstream,CFD truth,40.885200000000005,0.993393
+Downstream,CFD truth,40.909800000000004,0.984145
+Downstream,CFD truth,40.934400000000004,0.975482
+Downstream,CFD truth,40.959,0.969663
+Downstream,CFD truth,40.9836,0.967919
+Downstream,CFD truth,41.0082,0.970591
+Downstream,CFD truth,41.0328,0.977355
+Downstream,CFD truth,41.0574,0.987457
+Downstream,CFD truth,41.082,0.999821
+Downstream,CFD truth,41.1066,1.01288
+Downstream,CFD truth,41.1312,1.02423
+Downstream,CFD truth,41.1558,1.03023
+Downstream,CFD truth,41.1804,1.02591
+Downstream,CFD truth,41.205000000000005,1.00543
+Downstream,CFD truth,41.229600000000005,0.963024
+Downstream,CFD truth,41.254200000000004,0.893998
+Downstream,CFD truth,41.278800000000004,0.795473
+Downstream,CFD truth,41.3034,0.666746
+Downstream,CFD truth,41.328,0.509688
+Downstream,CFD truth,41.3526,0.329151
+Downstream,CFD truth,41.3772,0.133051
+Downstream,CFD truth,41.4018,-0.0684907
+Downstream,CFD truth,41.4264,-0.264757
+Downstream,CFD truth,41.451,-0.446083
+Downstream,CFD truth,41.4756,-0.604987
+Downstream,CFD truth,41.5002,-0.73671
+Downstream,CFD truth,41.5248,-0.839372
+Downstream,CFD truth,41.5494,-0.913718
+Downstream,CFD truth,41.574000000000005,-0.962558
+Downstream,CFD truth,41.598600000000005,-0.990054
+Downstream,CFD truth,41.623200000000004,-1.0011
+Downstream,CFD truth,41.647800000000004,-1.00076
+Downstream,CFD truth,41.6724,-0.993832
+Downstream,CFD truth,41.697,-0.984455
+Downstream,CFD truth,41.7216,-0.97584
+Downstream,CFD truth,41.7462,-0.97018
+Downstream,CFD truth,41.7708,-0.968644
+Downstream,CFD truth,41.7954,-0.971519
+Downstream,CFD truth,41.82,-0.978439
+Downstream,CFD truth,41.8446,-0.988634
+Downstream,CFD truth,41.8692,-1.00099
+Downstream,CFD truth,41.8938,-1.01391
+Downstream,CFD truth,41.918400000000005,-1.02491
+Downstream,CFD truth,41.943000000000005,-1.03023
+Downstream,CFD truth,41.967600000000004,-1.02484
+Downstream,CFD truth,41.992200000000004,-1.00285
+Downstream,CFD truth,42.0168,-0.958537
+Downstream,CFD truth,42.0414,-0.887327
+Downstream,CFD truth,42.066,-0.786493
+Downstream,CFD truth,42.0906,-0.655521
+Downstream,CFD truth,42.1152,-0.49649
+Downstream,CFD truth,42.1398,-0.314495
+Downstream,CFD truth,42.1644,-0.117658
+Downstream,CFD truth,42.189,0.0837897
+Downstream,CFD truth,42.2136,0.279153
+Downstream,CFD truth,42.2382,0.458908
+Downstream,CFD truth,42.2628,0.615766
+Downstream,CFD truth,42.287400000000005,0.745206
+Downstream,CFD truth,42.312000000000005,0.845561
+Downstream,CFD truth,42.336600000000004,0.917763
+Downstream,CFD truth,42.361200000000004,0.964745
+Downstream,CFD truth,42.3858,0.990762
+Downstream,CFD truth,42.4104,1.00074
+Downstream,CFD truth,42.435,0.999733
+Downstream,CFD truth,42.4596,0.992513
+Downstream,CFD truth,42.4842,0.983136
+Downstream,CFD truth,42.5088,0.974738
+Downstream,Interpolation,36.211200000000005,0.7658117317246838
+Downstream,Interpolation,36.235800000000005,0.7680713948594027
+Downstream,Interpolation,36.260400000000004,0.7644789913389347
+Downstream,Interpolation,36.285000000000004,0.7582523915244102
+Downstream,Interpolation,36.3096,0.752029852920453
+Downstream,Interpolation,36.3342,0.7477238490082646
+Downstream,Interpolation,36.3588,0.7464661473274129
+Downstream,Interpolation,36.3834,0.7486343379148044
+Downstream,Interpolation,36.408,0.7539619186474331
+Downstream,Interpolation,36.4326,0.761704219132407
+Downstream,Interpolation,36.4572,0.7707573978708573
+Downstream,Interpolation,36.4818,0.7796797809751911
+Downstream,Interpolation,36.5064,0.7865889345598197
+Downstream,Interpolation,36.531,0.7888993623852922
+Downstream,Interpolation,36.5556,0.7831715599270804
+Downstream,Interpolation,36.580200000000005,0.7652865581518975
+Downstream,Interpolation,36.604800000000004,0.7310083960669574
+Downstream,Interpolation,36.629400000000004,0.6768646597885194
+Downstream,Interpolation,36.654,0.6008943700381447
+Downstream,Interpolation,36.6786,0.5029422829630468
+Downstream,Interpolation,36.7032,0.38462942787126636
+Downstream,Interpolation,36.7278,0.24943988355012559
+Downstream,Interpolation,36.7524,0.10290396871639508
+Downstream,Interpolation,36.777,-0.04776248433716689
+Downstream,Interpolation,36.8016,-0.19481041572379953
+Downstream,Interpolation,36.8262,-0.33121833256522526
+Downstream,Interpolation,36.8508,-0.45151834159192283
+Downstream,Interpolation,36.8754,-0.5521893437617869
+Downstream,Interpolation,36.9,-0.6317298158094272
+Downstream,Interpolation,36.924600000000005,-0.6904826365272919
+Downstream,Interpolation,36.949200000000005,-0.7302653753458387
+Downstream,Interpolation,36.973800000000004,-0.7539066263220553
+Downstream,Interpolation,36.998400000000004,-0.7648106573740592
+Downstream,Interpolation,37.023,-0.7666060172131439
+Downstream,Interpolation,37.0476,-0.7628370337924018
+Downstream,Interpolation,37.0722,-0.7566767442839227
+Downstream,Interpolation,37.0968,-0.7506900294790618
+Downstream,Interpolation,37.1214,-0.7467215812325099
+Downstream,Interpolation,37.146,-0.7458383037814857
+Downstream,Interpolation,37.1706,-0.7483609180209136
+Downstream,Interpolation,37.1952,-0.7539885077938955
+Downstream,Interpolation,37.2198,-0.761944559956832
+Downstream,Interpolation,37.2444,-0.7711158848040672
+Downstream,Interpolation,37.269,-0.7800445257308453
+Downstream,Interpolation,37.293600000000005,-0.786790409062991
+Downstream,Interpolation,37.318200000000004,-0.7887127533729434
+Downstream,Interpolation,37.342800000000004,-0.7823266085738848
+Downstream,Interpolation,37.3674,-0.7634744151628958
+Downstream,Interpolation,37.392,-0.7279475251850126
+Downstream,Interpolation,37.4166,-0.6723707599977645
+Downstream,Interpolation,37.4412,-0.5949072491905356
+Downstream,Interpolation,37.4658,-0.4955238354306421
+Downstream,Interpolation,37.4904,-0.375967445124874
+Downstream,Interpolation,37.515,-0.23985262737147472
+Downstream,Interpolation,37.5396,-0.09284401696751354
+Downstream,Interpolation,37.5642,0.057766698822884606
+Downstream,Interpolation,37.5888,0.20424584204470916
+Downstream,Interpolation,37.6134,0.33965229702532573
+Downstream,Interpolation,37.638000000000005,0.4586586643072322
+Downstream,Interpolation,37.662600000000005,0.5578831286816028
+Downstream,Interpolation,37.687200000000004,0.6359623135073764
+Downstream,Interpolation,37.711800000000004,0.6933477160816577
+Downstream,Interpolation,37.7364,0.7319339628672896
+Downstream,Interpolation,37.761,0.7545980098351174
+Downstream,Interpolation,37.7856,0.7647692965655165
+Downstream,Interpolation,37.8102,0.7660751953420055
+Downstream,Interpolation,37.8348,0.7620416515454181
+Downstream,Interpolation,37.8594,0.755796409525346
+Downstream,Interpolation,37.884,0.7498664766041743
+Downstream,Interpolation,37.9086,0.7460523481375712
+Downstream,Interpolation,37.9332,0.7453738900046272
+Downstream,Interpolation,37.9578,0.7481150701061204
+Downstream,Interpolation,37.9824,0.7539356768158363
+Downstream,Interpolation,38.007000000000005,0.7620498354092511
+Downstream,Interpolation,38.031600000000005,0.7713254910313839
+Downstream,Interpolation,38.056200000000004,0.7802884174036113
+Downstream,Interpolation,38.0808,0.7869897502890351
+Downstream,Interpolation,38.1054,0.7887417703689751
+Downstream,Interpolation,38.13,0.7820184154956795
+Downstream,Interpolation,38.1546,0.7626319563156603
+Downstream,Interpolation,38.1792,0.7263782887969497
+Downstream,Interpolation,38.2038,0.6699162727718951
+Downstream,Interpolation,38.2284,0.5914831519278447
+Downstream,Interpolation,38.253,0.49111710777306383
+Downstream,Interpolation,38.2776,0.370642519673808
+Downstream,Interpolation,38.3022,0.23377395696858255
+Downstream,Interpolation,38.3268,0.08627109179689961
+Downstream,Interpolation,38.351400000000005,-0.06451383358799956
+Downstream,Interpolation,38.376000000000005,-0.21084333370182085
+Downstream,Interpolation,38.400600000000004,-0.3458205114267523
+Downstream,Interpolation,38.425200000000004,-0.4641686097940528
+Downstream,Interpolation,38.4498,-0.5625896030039134
+Downstream,Interpolation,38.4744,-0.6398001361597337
+Downstream,Interpolation,38.499,-0.6963300410816454
+Downstream,Interpolation,38.5236,-0.7341330835412482
+Downstream,Interpolation,38.5482,-0.7561203645966612
+Downstream,Interpolation,38.5728,-0.7657541171103001
+Downstream,Interpolation,38.5974,-0.7666716364202338
+Downstream,Interpolation,38.622,-0.7623968526886706
+Downstream,Interpolation,38.6466,-0.7560476670001361
+Downstream,Interpolation,38.6712,-0.7501278315522245
+Downstream,Interpolation,38.6958,-0.7463943145701003
+Downstream,Interpolation,38.720400000000005,-0.745834628127907
+Downstream,Interpolation,38.745000000000005,-0.748692870702267
+Downstream,Interpolation,38.769600000000004,-0.7546002237209777
+Downstream,Interpolation,38.794200000000004,-0.7627414537746253
+Downstream,Interpolation,38.8188,-0.7719669552791731
+Downstream,Interpolation,38.8434,-0.7807822777478488
+Downstream,Interpolation,38.868,-0.7871834340649068
+Downstream,Interpolation,38.8926,-0.788462870488729
+Downstream,Interpolation,38.9172,-0.7810400164257046
+Downstream,Interpolation,38.9418,-0.760719726477221
+Downstream,Interpolation,38.9664,-0.7233252390192294
+Downstream,Interpolation,38.991,-0.6656229480288878
+Downstream,Interpolation,39.0156,-0.5859620081051029
+Downstream,Interpolation,39.0402,-0.4844887794528639
+Downstream,Interpolation,39.064800000000005,-0.363114642325593
+Downstream,Interpolation,39.089400000000005,-0.22565574801578586
+Downstream,Interpolation,39.114000000000004,-0.07796775654250804
+Downstream,Interpolation,39.138600000000004,0.0725549121153656
+Downstream,Interpolation,39.1632,0.21821015627242274
+Downstream,Interpolation,39.1878,0.3522034490811936
+Downstream,Interpolation,39.2124,0.46937734001193715
+Downstream,Interpolation,39.237,0.5665541364790041
+Downstream,Interpolation,39.2616,0.6425563675099186
+Downstream,Interpolation,39.2862,0.6979955941502451
+Downstream,Interpolation,39.3108,0.7348817110384542
+Downstream,Interpolation,39.3354,0.7561594376379268
+Downstream,Interpolation,39.36,0.7652927956121033
+Downstream,Interpolation,39.3846,0.7659204737813022
+Downstream,Interpolation,39.4092,0.7615436730254014
+Downstream,Interpolation,39.433800000000005,0.7552503013201028
+Downstream,Interpolation,39.458400000000005,0.7494983641469535
+Downstream,Interpolation,39.483000000000004,0.7460120972899373
+Downstream,Interpolation,39.507600000000004,0.7457270788035075
+Downstream,Interpolation,39.5322,0.7488503928079522
+Downstream,Interpolation,39.5568,0.7549814839809348
+Downstream,Interpolation,39.5814,0.7632837200060164
+Downstream,Interpolation,39.606,0.7725711365814696
+Downstream,Interpolation,39.6306,0.7813220586487325
+Downstream,Interpolation,39.6552,0.7875174795398044
+Downstream,Interpolation,39.6798,0.7883708161966095
+Downstream,Interpolation,39.7044,0.7802483903653159
+Downstream,Interpolation,39.729,0.7589231720043689
+Downstream,Interpolation,39.7536,0.7202493876030097
+Downstream,Interpolation,39.778200000000005,0.6610561305520093
+Downstream,Interpolation,39.802800000000005,0.5798045602991821
+Downstream,Interpolation,39.827400000000004,0.47676846740972123
+Downstream,Interpolation,39.852000000000004,0.3539913566974115
+Downstream,Interpolation,39.8766,0.21543737557852416
+Downstream,Interpolation,39.9012,0.06711718177381183
+Downstream,Interpolation,39.9258,-0.08351483915186098
+Downstream,Interpolation,39.9504,-0.22875391018639626
+Downstream,Interpolation,39.975,-0.36188470426860636
+Downstream,Interpolation,39.9996,-0.47786204183832465
+Downstream,Interpolation,40.0242,-0.5736467823498614
+Downstream,Interpolation,40.0488,-0.648197863884508
+Downstream,Interpolation,40.0734,-0.702247130534308
+Downstream,Interpolation,40.098,-0.7378942008980663
+Downstream,Interpolation,40.1226,-0.7581413370976204
+Downstream,Interpolation,40.147200000000005,-0.7664865960286484
+Downstream,Interpolation,40.171800000000005,-0.7665762373970496
+Downstream,Interpolation,40.196400000000004,-0.7618984290655542
+Downstream,Interpolation,40.221000000000004,-0.7554995479999675
+Downstream,Interpolation,40.2456,-0.7497949191827566
+Downstream,Interpolation,40.2702,-0.7464397254510999
+Downstream,Interpolation,40.2948,-0.7463246586701233
+Downstream,Interpolation,40.3194,-0.7496008219700261
+Downstream,Interpolation,40.344,-0.7558333884783184
+Downstream,Interpolation,40.3686,-0.7641549165507309
+Downstream,Interpolation,40.3932,-0.773358419720425
+Downstream,Interpolation,40.4178,-0.7819016200844566
+Downstream,Interpolation,40.4424,-0.7876890122979826
+Downstream,Interpolation,40.467,-0.7878808250172465
+Downstream,Interpolation,40.491600000000005,-0.778785370570985
+Downstream,Interpolation,40.516200000000005,-0.7561504380416525
+Downstream,Interpolation,40.540800000000004,-0.7158915903529934
+Downstream,Interpolation,40.565400000000004,-0.654961230636249
+Downstream,Interpolation,40.59,-0.5719711298689524
+Downstream,Interpolation,40.6146,-0.46733829365782215
+Downstream,Interpolation,40.6392,-0.34324978396587463
+Downstream,Interpolation,40.6638,-0.203830456344798
+Downstream,Interpolation,40.6884,-0.05522523729579791
+Downstream,Interpolation,40.713,0.09503733188631164
+Downstream,Interpolation,40.7376,0.23931894497922562
+Downstream,Interpolation,40.7622,0.3710312360624753
+Downstream,Interpolation,40.7868,0.48530244277340057
+Downstream,Interpolation,40.8114,0.5792655081828173
+Downstream,Interpolation,40.836,0.6520344529162108
+Downstream,Interpolation,40.860600000000005,0.7044663621780048
+Downstream,Interpolation,40.885200000000005,0.7387457023231123
+Downstream,Interpolation,40.909800000000004,0.7579254349743222
+Downstream,Interpolation,40.934400000000004,0.7655252871968381
+Downstream,Interpolation,40.959,0.7651829147598682
+Downstream,Interpolation,40.9836,0.7603483470557405
+Downstream,Interpolation,41.0082,0.754021339060196
+Downstream,Interpolation,41.0328,0.7485563472754642
+Downstream,Interpolation,41.0574,0.7455482520482563
+Downstream,Interpolation,41.082,0.745821826261443
+Downstream,Interpolation,41.1066,0.749476186025247
+Downstream,Interpolation,41.1312,0.7560332268633057
+Downstream,Interpolation,41.1558,0.7645962210819506
+Downstream,Interpolation,41.1804,0.7739380909453606
+Downstream,Interpolation,41.205000000000005,0.7824745003250735
+Downstream,Interpolation,41.229600000000005,0.7880573184373525
+Downstream,Interpolation,41.254200000000004,0.7878008765832673
+Downstream,Interpolation,41.278800000000004,0.7779400874346764
+Downstream,Interpolation,41.3034,0.7542099124251989
+Downstream,Interpolation,41.328,0.7125799627698208
+Downstream,Interpolation,41.3526,0.6500942641539299
+Downstream,Interpolation,41.3772,0.5654952638639901
+Downstream,Interpolation,41.4018,0.45932223127370125
+Downstream,Interpolation,41.4264,0.3338917032932193
+Downstream,Interpolation,41.451,0.1934859089307682
+Downstream,Interpolation,41.4756,0.04437732380185843
+Downstream,Interpolation,41.5002,-0.10584943533855401
+Downstream,Interpolation,41.5248,-0.24959061826194281
+Downstream,Interpolation,41.5494,-0.38035395201985733
+Downstream,Interpolation,41.574000000000005,-0.4933986613578196
+Downstream,Interpolation,41.598600000000005,-0.5859863872909533
+Downstream,Interpolation,41.623200000000004,-0.657364471847178
+Downstream,Interpolation,41.647800000000004,-0.708497475366939
+Downstream,Interpolation,41.6724,-0.7416445134589034
+Downstream,Interpolation,41.697,-0.7599001379673137
+Downstream,Interpolation,41.7216,-0.7668002007320235
+Downstream,Interpolation,41.7462,-0.7659871324359334
+Downstream,Interpolation,41.7708,-0.7608925263776669
+Downstream,Interpolation,41.7954,-0.754478234172738
+Downstream,Interpolation,41.82,-0.7490522722777805
+Downstream,Interpolation,41.8446,-0.7461616843686756
+Downstream,Interpolation,41.8692,-0.7465731974276966
+Downstream,Interpolation,41.8938,-0.7503468267277742
+Downstream,Interpolation,41.918400000000005,-0.7569728997781635
+Downstream,Interpolation,41.943000000000005,-0.7655306797554167
+Downstream,Interpolation,41.967600000000004,-0.7747655009841453
+Downstream,Interpolation,41.992200000000004,-0.7830552160809375
+Downstream,Interpolation,42.0168,-0.7882344026451299
+Downstream,Interpolation,42.0414,-0.7873196702427447
+Downstream,Interpolation,42.066,-0.7765025604633321
+Downstream,Interpolation,42.0906,-0.7515212726049708
+Downstream,Interpolation,42.1152,-0.7083650701956961
+Downstream,Interpolation,42.1398,-0.6442035329976914
+Downstream,Interpolation,42.1644,-0.5579166895314128
+Downstream,Interpolation,42.189,-0.45018090641340014
+Downstream,Interpolation,42.2136,-0.3234566417120361
+Downstream,Interpolation,42.2382,-0.1821742401385868
+Downstream,Interpolation,42.2628,-0.032753288557645026
+Downstream,Interpolation,42.287400000000005,0.11717549396691287
+Downstream,Interpolation,42.312000000000005,0.2600560144967794
+Downstream,Interpolation,42.336600000000004,0.38951870280587464
+Downstream,Interpolation,42.361200000000004,0.5009715539217362
+Downstream,Interpolation,42.3858,0.5918494720218532
+Downstream,Interpolation,42.4104,0.6615410873323538
+Downstream,Interpolation,42.435,0.7111303709437093
+Downstream,Interpolation,42.4596,0.7429639372150909
+Downstream,Interpolation,42.4842,0.7601875260487856
+Downstream,Interpolation,42.5088,0.766359795569218
+Downstream,Plain,36.211200000000005,0.050407477
+Downstream,Plain,36.235800000000005,0.051647462
+Downstream,Plain,36.260400000000004,0.052476473
+Downstream,Plain,36.285000000000004,0.052974112
+Downstream,Plain,36.3096,0.05320526
+Downstream,Plain,36.3342,0.053222664
+Downstream,Plain,36.3588,0.053069033
+Downstream,Plain,36.3834,0.052779026
+Downstream,Plain,36.408,0.05238027
+Downstream,Plain,36.4326,0.05189518
+Downstream,Plain,36.4572,0.0513416
+Downstream,Plain,36.4818,0.050733753
+Downstream,Plain,36.5064,0.050083257
+Downstream,Plain,36.531,0.049399443
+Downstream,Plain,36.5556,0.048689432
+Downstream,Plain,36.580200000000005,0.047959246
+Downstream,Plain,36.604800000000004,0.04721371
+Downstream,Plain,36.629400000000004,0.046456672
+Downstream,Plain,36.654,0.04569105
+Downstream,Plain,36.6786,0.04491932
+Downstream,Plain,36.7032,0.044143684
+Downstream,Plain,36.7278,0.043365844
+Downstream,Plain,36.7524,0.0425869
+Downstream,Plain,36.777,0.041808106
+Downstream,Plain,36.8016,0.041030176
+Downstream,Plain,36.8262,0.040254332
+Downstream,Plain,36.8508,0.039480694
+Downstream,Plain,36.8754,0.038710244
+Downstream,Plain,36.9,0.037942983
+Downstream,Plain,36.924600000000005,0.037179805
+Downstream,Plain,36.949200000000005,0.03642074
+Downstream,Plain,36.973800000000004,0.035666086
+Downstream,Plain,36.998400000000004,0.03491623
+Downstream,Plain,37.023,0.03417156
+Downstream,Plain,37.0476,0.033431955
+Downstream,Plain,37.0722,0.032697774
+Downstream,Plain,37.0968,0.031969197
+Downstream,Plain,37.1214,0.03124655
+Downstream,Plain,37.146,0.030529685
+Downstream,Plain,37.1706,0.0298189
+Downstream,Plain,37.1952,0.029114403
+Downstream,Plain,37.2198,0.028416283
+Downstream,Plain,37.2444,0.027724572
+Downstream,Plain,37.269,0.027039327
+Downstream,Plain,37.293600000000005,0.026360907
+Downstream,Plain,37.318200000000004,0.025689222
+Downstream,Plain,37.342800000000004,0.025024332
+Downstream,Plain,37.3674,0.024366505
+Downstream,Plain,37.392,0.023715712
+Downstream,Plain,37.4166,0.023072012
+Downstream,Plain,37.4412,0.022435434
+Downstream,Plain,37.4658,0.021806158
+Downstream,Plain,37.4904,0.021184303
+Downstream,Plain,37.515,0.02056969
+Downstream,Plain,37.5396,0.019962497
+Downstream,Plain,37.5642,0.019362904
+Downstream,Plain,37.5888,0.018770851
+Downstream,Plain,37.6134,0.018186308
+Downstream,Plain,37.638000000000005,0.017609365
+Downstream,Plain,37.662600000000005,0.017040111
+Downstream,Plain,37.687200000000004,0.016478635
+Downstream,Plain,37.711800000000004,0.0159247
+Downstream,Plain,37.7364,0.015378572
+Downstream,Plain,37.761,0.014840193
+Downstream,Plain,37.7856,0.014309622
+Downstream,Plain,37.8102,0.013786919
+Downstream,Plain,37.8348,0.013271816
+Downstream,Plain,37.8594,0.01276464
+Downstream,Plain,37.884,0.012265362
+Downstream,Plain,37.9086,0.011773802
+Downstream,Plain,37.9332,0.01129014
+Downstream,Plain,37.9578,0.010814346
+Downstream,Plain,37.9824,0.010346301
+Downstream,Plain,38.007000000000005,0.009886153
+Downstream,Plain,38.031600000000005,0.009433664
+Downstream,Plain,38.056200000000004,0.008989163
+Downstream,Plain,38.0808,0.00855235
+Downstream,Plain,38.1054,0.008123286
+Downstream,Plain,38.13,0.007701941
+Downstream,Plain,38.1546,0.0072884634
+Downstream,Plain,38.1792,0.006882645
+Downstream,Plain,38.2038,0.006484546
+Downstream,Plain,38.2284,0.006094016
+Downstream,Plain,38.253,0.005711265
+Downstream,Plain,38.2776,0.0053360537
+Downstream,Plain,38.3022,0.0049685016
+Downstream,Plain,38.3268,0.00460843
+Downstream,Plain,38.351400000000005,0.0042560473
+Downstream,Plain,38.376000000000005,0.003911026
+Downstream,Plain,38.400600000000004,0.003573455
+Downstream,Plain,38.425200000000004,0.0032433644
+Downstream,Plain,38.4498,0.0029207543
+Downstream,Plain,38.4744,0.002605386
+Downstream,Plain,38.499,0.0022974089
+Downstream,Plain,38.5236,0.0019967034
+Downstream,Plain,38.5482,0.0017033294
+Downstream,Plain,38.5728,0.0014170781
+Downstream,Plain,38.5974,0.0011379495
+Downstream,Plain,38.622,0.00086603314
+Downstream,Plain,38.6466,0.0006012395
+Downstream,Plain,38.6712,0.00034347922
+Downstream,Plain,38.6958,9.266287e-05
+Downstream,Plain,38.720400000000005,-0.00015126914
+Downstream,Plain,38.745000000000005,-0.0003880188
+Downstream,Plain,38.769600000000004,-0.0006181821
+Downstream,Plain,38.794200000000004,-0.0008413121
+Downstream,Plain,38.8188,-0.0010577366
+Downstream,Plain,38.8434,-0.0012673661
+Downstream,Plain,38.868,-0.0014703795
+Downstream,Plain,38.8926,-0.0016666576
+Downstream,Plain,38.9172,-0.0018564984
+Downstream,Plain,38.9418,-0.002039604
+Downstream,Plain,38.9664,-0.0022163019
+Downstream,Plain,38.991,-0.0023864433
+Downstream,Plain,39.0156,-0.0025502667
+Downstream,Plain,39.0402,-0.0027077422
+Downstream,Plain,39.064800000000005,-0.00285884
+Downstream,Plain,39.089400000000005,-0.0030036196
+Downstream,Plain,39.114000000000004,-0.0031422898
+Downstream,Plain,39.138600000000004,-0.003274791
+Downstream,Plain,39.1632,-0.003401123
+Downstream,Plain,39.1878,-0.0035213754
+Downstream,Plain,39.2124,-0.0036356375
+Downstream,Plain,39.237,-0.00374382
+Downstream,Plain,39.2616,-0.0038462505
+Downstream,Plain,39.2862,-0.003942631
+Downstream,Plain,39.3108,-0.00403326
+Downstream,Plain,39.3354,-0.0041181967
+Downstream,Plain,39.36,-0.004197322
+Downstream,Plain,39.3846,-0.004270725
+Downstream,Plain,39.4092,-0.004338585
+Downstream,Plain,39.433800000000005,-0.0044008717
+Downstream,Plain,39.458400000000005,-0.004457645
+Downstream,Plain,39.483000000000004,-0.004508935
+Downstream,Plain,39.507600000000004,-0.0045548305
+Downstream,Plain,39.5322,-0.004595302
+Downstream,Plain,39.5568,-0.0046305284
+Downstream,Plain,39.5814,-0.0046605095
+Downstream,Plain,39.606,-0.0046852157
+Downstream,Plain,39.6306,-0.0047048554
+Downstream,Plain,39.6552,-0.004719369
+Downstream,Plain,39.6798,-0.0047288463
+Downstream,Plain,39.7044,-0.004733287
+Downstream,Plain,39.729,-0.0047328994
+Downstream,Plain,39.7536,-0.0047275648
+Downstream,Plain,39.778200000000005,-0.0047174618
+Downstream,Plain,39.802800000000005,-0.0047025904
+Downstream,Plain,39.827400000000004,-0.00468304
+Downstream,Plain,39.852000000000004,-0.0046588704
+Downstream,Plain,39.8766,-0.0046300814
+Downstream,Plain,39.9012,-0.0045967624
+Downstream,Plain,39.9258,-0.004558943
+Downstream,Plain,39.9504,-0.004516773
+Downstream,Plain,39.975,-0.004470311
+Downstream,Plain,39.9996,-0.004419498
+Downstream,Plain,40.0242,-0.004364483
+Downstream,Plain,40.0488,-0.0043053254
+Downstream,Plain,40.0734,-0.004242055
+Downstream,Plain,40.098,-0.004174851
+Downstream,Plain,40.1226,-0.0041036233
+Downstream,Plain,40.147200000000005,-0.0040285215
+Downstream,Plain,40.171800000000005,-0.003949575
+Downstream,Plain,40.196400000000004,-0.003866963
+Downstream,Plain,40.221000000000004,-0.0037805662
+Downstream,Plain,40.2456,-0.0036905035
+Downstream,Plain,40.2702,-0.0035970137
+Downstream,Plain,40.2948,-0.0035000667
+Downstream,Plain,40.3194,-0.0033996627
+Downstream,Plain,40.344,-0.0032958612
+Downstream,Plain,40.3686,-0.0031889006
+Downstream,Plain,40.3932,-0.0030787215
+Downstream,Plain,40.4178,-0.0029654726
+Downstream,Plain,40.4424,-0.0028491244
+Downstream,Plain,40.467,-0.0027298555
+Downstream,Plain,40.491600000000005,-0.0026076958
+Downstream,Plain,40.516200000000005,-0.0024827644
+Downstream,Plain,40.540800000000004,-0.0023550913
+Downstream,Plain,40.565400000000004,-0.0022247657
+Downstream,Plain,40.59,-0.0020918474
+Downstream,Plain,40.6146,-0.001956515
+Downstream,Plain,40.6392,-0.0018188283
+Downstream,Plain,40.6638,-0.001678668
+Downstream,Plain,40.6884,-0.0015362725
+Downstream,Plain,40.713,-0.0013917908
+Downstream,Plain,40.7376,-0.0012453124
+Downstream,Plain,40.7622,-0.0010967478
+Downstream,Plain,40.7868,-0.0009463057
+Downstream,Plain,40.8114,-0.000793986
+Downstream,Plain,40.836,-0.00064008683
+Downstream,Plain,40.860600000000005,-0.0004844293
+Downstream,Plain,40.885200000000005,-0.00032719225
+Downstream,Plain,40.909800000000004,-0.00016852468
+Downstream,Plain,40.934400000000004,-8.367002e-06
+Downstream,Plain,40.959,0.00015301257
+Downstream,Plain,40.9836,0.00031567365
+Downstream,Plain,41.0082,0.0004794374
+Downstream,Plain,41.0328,0.00064421445
+Downstream,Plain,41.0574,0.00080991536
+Downstream,Plain,41.082,0.0009766296
+Downstream,Plain,41.1066,0.0011441186
+Downstream,Plain,41.1312,0.0013122335
+Downstream,Plain,41.1558,0.0014810339
+Downstream,Plain,41.1804,0.0016503409
+Downstream,Plain,41.205000000000005,0.0018202737
+Downstream,Plain,41.229600000000005,0.0019903854
+Downstream,Plain,41.254200000000004,0.0021608248
+Downstream,Plain,41.278800000000004,0.0023315027
+Downstream,Plain,41.3034,0.0025023296
+Downstream,Plain,41.328,0.0026732162
+Downstream,Plain,41.3526,0.0028441027
+Downstream,Plain,41.3772,0.0030148104
+Downstream,Plain,41.4018,0.0031853989
+Downstream,Plain,41.4264,0.0033556595
+Downstream,Plain,41.451,0.003525652
+Downstream,Plain,41.4756,0.0036953166
+Downstream,Plain,41.5002,0.0038643852
+Downstream,Plain,41.5248,0.0040329173
+Downstream,Plain,41.5494,0.0042008534
+Downstream,Plain,41.574000000000005,0.004368104
+Downstream,Plain,41.598600000000005,0.004534669
+Downstream,Plain,41.623200000000004,0.0047002807
+Downstream,Plain,41.647800000000004,0.0048650578
+Downstream,Plain,41.6724,0.005028911
+Downstream,Plain,41.697,0.005191751
+Downstream,Plain,41.7216,0.005353488
+Downstream,Plain,41.7462,0.0055141523
+Downstream,Plain,41.7708,0.005673565
+Downstream,Plain,41.7954,0.005831726
+Downstream,Plain,41.82,0.0059886947
+Downstream,Plain,41.8446,0.006144233
+Downstream,Plain,41.8692,0.00629846
+Downstream,Plain,41.8938,0.006451167
+Downstream,Plain,41.918400000000005,0.006602384
+Downstream,Plain,41.943000000000005,0.006752111
+Downstream,Plain,41.967600000000004,0.0069001988
+Downstream,Plain,41.992200000000004,0.0070466176
+Downstream,Plain,42.0168,0.0071915165
+Downstream,Plain,42.0414,0.007334627
+Downstream,Plain,42.066,0.0074759796
+Downstream,Plain,42.0906,0.0076155737
+Downstream,Plain,42.1152,0.00775335
+Downstream,Plain,42.1398,0.007889427
+Downstream,Plain,42.1644,0.008023448
+Downstream,Plain,42.189,0.008155741
+Downstream,Plain,42.2136,0.008285947
+Downstream,Plain,42.2382,0.008414306
+Downstream,Plain,42.2628,0.008540638
+Downstream,Plain,42.287400000000005,0.008665033
+Downstream,Plain,42.312000000000005,0.008787461
+Downstream,Plain,42.336600000000004,0.008907832
+Downstream,Plain,42.361200000000004,0.009026058
+Downstream,Plain,42.3858,0.0091422275
+Downstream,Plain,42.4104,0.00925649
+Downstream,Plain,42.435,0.009368576
+Downstream,Plain,42.4596,0.0094785765
+Downstream,Plain,42.4842,0.009586431
+Downstream,Plain,42.5088,0.009692229
+Downstream,Segmented,36.211200000000005,0.93286353
+Downstream,Segmented,36.235800000000005,0.952483
+Downstream,Segmented,36.260400000000004,0.96608675
+Downstream,Segmented,36.285000000000004,0.9739601
+Downstream,Segmented,36.3096,0.9762338
+Downstream,Segmented,36.3342,0.97287744
+Downstream,Segmented,36.3588,0.9636808
+Downstream,Segmented,36.3834,0.9482359
+Downstream,Segmented,36.408,0.92593604
+Downstream,Segmented,36.4326,0.8959754
+Downstream,Segmented,36.4572,0.8573491
+Downstream,Segmented,36.4818,0.8089282
+Downstream,Segmented,36.5064,0.74954814
+Downstream,Segmented,36.531,0.6781917
+Downstream,Segmented,36.5556,0.5942016
+Downstream,Segmented,36.580200000000005,0.49765503
+Downstream,Segmented,36.604800000000004,0.3896174
+Downstream,Segmented,36.629400000000004,0.2723307
+Downstream,Segmented,36.654,0.14901298
+Downstream,Segmented,36.6786,0.023546632
+Downstream,Segmented,36.7032,-0.100219995
+Downstream,Segmented,36.7278,-0.21900922
+Downstream,Segmented,36.7524,-0.33050883
+Downstream,Segmented,36.777,-0.43328372
+Downstream,Segmented,36.8016,-0.5266656
+Downstream,Segmented,36.8262,-0.61050063
+Downstream,Segmented,36.8508,-0.68500704
+Downstream,Segmented,36.8754,-0.75057155
+Downstream,Segmented,36.9,-0.8077181
+Downstream,Segmented,36.924600000000005,-0.85701793
+Downstream,Segmented,36.949200000000005,-0.89906204
+Downstream,Segmented,36.973800000000004,-0.9343601
+Downstream,Segmented,36.998400000000004,-0.96333593
+Downstream,Segmented,37.023,-0.9862897
+Downstream,Segmented,37.0476,-1.0033925
+Downstream,Segmented,37.0722,-1.0146567
+Downstream,Segmented,37.0968,-1.0199455
+Downstream,Segmented,37.1214,-1.0189649
+Downstream,Segmented,37.146,-1.0112605
+Downstream,Segmented,37.1706,-0.99622136
+Downstream,Segmented,37.1952,-0.97309166
+Downstream,Segmented,37.2198,-0.9410041
+Downstream,Segmented,37.2444,-0.8990098
+Downstream,Segmented,37.269,-0.8461878
+Downstream,Segmented,37.293600000000005,-0.78173965
+Downstream,Segmented,37.318200000000004,-0.7050782
+Downstream,Segmented,37.342800000000004,-0.6160076
+Downstream,Segmented,37.3674,-0.5147909
+Downstream,Segmented,37.392,-0.40225124
+Downstream,Segmented,37.4166,-0.2797619
+Downstream,Segmented,37.4412,-0.1494029
+Downstream,Segmented,37.4658,-0.013913933
+Downstream,Segmented,37.4904,0.123315156
+Downstream,Segmented,37.515,0.25855094
+Downstream,Segmented,37.5396,0.3879691
+Downstream,Segmented,37.5642,0.50821537
+Downstream,Segmented,37.5888,0.61676896
+Downstream,Segmented,37.6134,0.71221906
+Downstream,Segmented,37.638000000000005,0.7941286
+Downstream,Segmented,37.662600000000005,0.86289614
+Downstream,Segmented,37.687200000000004,0.9194529
+Downstream,Segmented,37.711800000000004,0.965023
+Downstream,Segmented,37.7364,1.0008644
+Downstream,Segmented,37.761,1.0281612
+Downstream,Segmented,37.7856,0.9721098
+Downstream,Segmented,37.8102,0.9810959
+Downstream,Segmented,37.8348,0.9861264
+Downstream,Segmented,37.8594,0.9875484
+Downstream,Segmented,37.884,0.98554623
+Downstream,Segmented,37.9086,0.9801509
+Downstream,Segmented,37.9332,0.9712354
+Downstream,Segmented,37.9578,0.9584929
+Downstream,Segmented,37.9824,0.9413984
+Downstream,Segmented,38.007000000000005,0.9191339
+Downstream,Segmented,38.031600000000005,0.8905119
+Downstream,Segmented,38.056200000000004,0.85386324
+Downstream,Segmented,38.0808,0.80690503
+Downstream,Segmented,38.1054,0.7467224
+Downstream,Segmented,38.13,0.6698705
+Downstream,Segmented,38.1546,0.57287943
+Downstream,Segmented,38.1792,0.45324033
+Downstream,Segmented,38.2038,0.3110808
+Downstream,Segmented,38.2284,0.15067314
+Downstream,Segmented,38.253,-0.019191578
+Downstream,Segmented,38.2776,-0.18713386
+Downstream,Segmented,38.3022,-0.3424611
+Downstream,Segmented,38.3268,-0.4782331
+Downstream,Segmented,38.351400000000005,-0.59212345
+Downstream,Segmented,38.376000000000005,-0.6854316
+Downstream,Segmented,38.400600000000004,-0.7612234
+Downstream,Segmented,38.425200000000004,-0.82296044
+Downstream,Segmented,38.4498,-0.873685
+Downstream,Segmented,38.4744,-0.9157823
+Downstream,Segmented,38.499,-0.9509616
+Downstream,Segmented,38.5236,-0.9804201
+Downstream,Segmented,38.5482,-1.0049667
+Downstream,Segmented,38.5728,-1.0251474
+Downstream,Segmented,38.5974,-1.0412865
+Downstream,Segmented,38.622,-1.0535439
+Downstream,Segmented,38.6466,-1.0619216
+Downstream,Segmented,38.6712,-1.0662655
+Downstream,Segmented,38.6958,-1.0662413
+Downstream,Segmented,38.720400000000005,-1.0613182
+Downstream,Segmented,38.745000000000005,-1.0507402
+Downstream,Segmented,38.769600000000004,-1.0334866
+Downstream,Segmented,38.794200000000004,-1.0082564
+Downstream,Segmented,38.8188,-0.97345066
+Downstream,Segmented,38.8434,-0.9272051
+Downstream,Segmented,38.868,-0.8674422
+Downstream,Segmented,38.8926,-0.7921038
+Downstream,Segmented,38.9172,-0.6994653
+Downstream,Segmented,38.9418,-0.58856213
+Downstream,Segmented,38.9664,-0.45984805
+Downstream,Segmented,38.991,-0.31563133
+Downstream,Segmented,39.0156,-0.16026446
+Downstream,Segmented,39.0402,0.00033435225
+Downstream,Segmented,39.064800000000005,0.15943342
+Downstream,Segmented,39.089400000000005,0.31070226
+Downstream,Segmented,39.114000000000004,0.44911456
+Downstream,Segmented,39.138600000000004,0.5715523
+Downstream,Segmented,39.1632,0.6767049
+Downstream,Segmented,39.1878,0.76483536
+Downstream,Segmented,39.2124,0.83725345
+Downstream,Segmented,39.237,0.89586794
+Downstream,Segmented,39.2616,0.9427317
+Downstream,Segmented,39.2862,0.9798326
+Downstream,Segmented,39.3108,1.0089294
+Downstream,Segmented,39.3354,1.0315113
+Downstream,Segmented,39.36,0.97377366
+Downstream,Segmented,39.3846,0.98144907
+Downstream,Segmented,39.4092,0.9864303
+Downstream,Segmented,39.433800000000005,0.98911726
+Downstream,Segmented,39.458400000000005,0.98966324
+Downstream,Segmented,39.483000000000004,0.9879825
+Downstream,Segmented,39.507600000000004,0.98374397
+Downstream,Segmented,39.5322,0.9763433
+Downstream,Segmented,39.5568,0.9648691
+Downstream,Segmented,39.5814,0.9480474
+Downstream,Segmented,39.606,0.9241834
+Downstream,Segmented,39.6306,0.8910786
+Downstream,Segmented,39.6552,0.8460014
+Downstream,Segmented,39.6798,0.78569174
+Downstream,Segmented,39.7044,0.7064753
+Downstream,Segmented,39.729,0.6047599
+Downstream,Segmented,39.7536,0.47793704
+Downstream,Segmented,39.778200000000005,0.3259746
+Downstream,Segmented,39.802800000000005,0.1531618
+Downstream,Segmented,39.827400000000004,-0.030831166
+Downstream,Segmented,39.852000000000004,-0.21269706
+Downstream,Segmented,39.8766,-0.37963244
+Downstream,Segmented,39.9012,-0.5234723
+Downstream,Segmented,39.9258,-0.64167804
+Downstream,Segmented,39.9504,-0.7358797
+Downstream,Segmented,39.975,-0.80957806
+Downstream,Segmented,39.9996,-0.8666135
+Downstream,Segmented,40.0242,-0.91039383
+Downstream,Segmented,40.0488,-0.94375896
+Downstream,Segmented,40.0734,-0.9689888
+Downstream,Segmented,40.098,-0.9878911
+Downstream,Segmented,40.1226,-1.001854
+Downstream,Segmented,40.147200000000005,-1.0119184
+Downstream,Segmented,40.171800000000005,-1.0188242
+Downstream,Segmented,40.196400000000004,-1.0230509
+Downstream,Segmented,40.221000000000004,-1.0248405
+Downstream,Segmented,40.2456,-1.024223
+Downstream,Segmented,40.2702,-1.0210234
+Downstream,Segmented,40.2948,-1.0148598
+Downstream,Segmented,40.3194,-1.0051283
+Downstream,Segmented,40.344,-0.9909717
+Downstream,Segmented,40.3686,-0.97123337
+Downstream,Segmented,40.3932,-0.9443706
+Downstream,Segmented,40.4178,-0.9083782
+Downstream,Segmented,40.4424,-0.8606735
+Downstream,Segmented,40.467,-0.7980396
+Downstream,Segmented,40.491600000000005,-0.7166594
+Downstream,Segmented,40.516200000000005,-0.61259484
+Downstream,Segmented,40.540800000000004,-0.4828481
+Downstream,Segmented,40.565400000000004,-0.32719252
+Downstream,Segmented,40.59,-0.15053147
+Downstream,Segmented,40.6146,0.036403768
+Downstream,Segmented,40.6392,0.21958432
+Downstream,Segmented,40.6638,0.38674378
+Downstream,Segmented,40.6884,0.5308321
+Downstream,Segmented,40.713,0.65030426
+Downstream,Segmented,40.7376,0.7471
+Downstream,Segmented,40.7622,0.8246111
+Downstream,Segmented,40.7868,0.88632315
+Downstream,Segmented,40.8114,0.9353314
+Downstream,Segmented,40.836,0.974177
+Downstream,Segmented,40.860600000000005,1.0048951
+Downstream,Segmented,40.885200000000005,1.0290544
+Downstream,Segmented,40.909800000000004,1.04786
+Downstream,Segmented,40.934400000000004,0.98047066
+Downstream,Segmented,40.959,0.98956025
+Downstream,Segmented,40.9836,0.9960501
+Downstream,Segmented,41.0082,1.0001423
+Downstream,Segmented,41.0328,1.0018443
+Downstream,Segmented,41.0574,1.000967
+Downstream,Segmented,41.082,0.9971055
+Downstream,Segmented,41.1066,0.98960316
+Downstream,Segmented,41.1312,0.977502
+Downstream,Segmented,41.1558,0.95946014
+Downstream,Segmented,41.1804,0.933671
+Downstream,Segmented,41.205000000000005,0.89776075
+Downstream,Segmented,41.229600000000005,0.8487263
+Downstream,Segmented,41.254200000000004,0.78294146
+Downstream,Segmented,41.278800000000004,0.69649184
+Downstream,Segmented,41.3034,0.58593047
+Downstream,Segmented,41.328,0.44959077
+Downstream,Segmented,41.3526,0.28945273
+Downstream,Segmented,41.3772,0.11228818
+Downstream,Segmented,41.4018,-0.07091564
+Downstream,Segmented,41.4264,-0.24778703
+Downstream,Segmented,41.451,-0.40785107
+Downstream,Segmented,41.4756,-0.54486954
+Downstream,Segmented,41.5002,-0.65703773
+Downstream,Segmented,41.5248,-0.7458885
+Downstream,Segmented,41.5494,-0.8146491
+Downstream,Segmented,41.574000000000005,-0.8670944
+Downstream,Segmented,41.598600000000005,-0.9067875
+Downstream,Segmented,41.623200000000004,-0.9367837
+Downstream,Segmented,41.647800000000004,-0.95951533
+Downstream,Segmented,41.6724,-0.9768597
+Downstream,Segmented,41.697,-0.9902123
+Downstream,Segmented,41.7216,-1.000576
+Downstream,Segmented,41.7462,-1.008613
+Downstream,Segmented,41.7708,-1.0146993
+Downstream,Segmented,41.7954,-1.0189458
+Downstream,Segmented,41.82,-1.021205
+Downstream,Segmented,41.8446,-1.0210594
+Downstream,Segmented,41.8692,-1.0178097
+Downstream,Segmented,41.8938,-1.0104486
+Downstream,Segmented,41.918400000000005,-0.99763834
+Downstream,Segmented,41.943000000000005,-0.9777013
+Downstream,Segmented,41.967600000000004,-0.9486164
+Downstream,Segmented,41.992200000000004,-0.9080548
+Downstream,Segmented,42.0168,-0.8534204
+Downstream,Segmented,42.0414,-0.782027
+Downstream,Segmented,42.066,-0.6913396
+Downstream,Segmented,42.0906,-0.5794475
+Downstream,Segmented,42.1152,-0.445681
+Downstream,Segmented,42.1398,-0.29160017
+Downstream,Segmented,42.1644,-0.121778816
+Downstream,Segmented,42.189,0.056082815
+Downstream,Segmented,42.2136,0.23197863
+Downstream,Segmented,42.2382,0.3958834
+Downstream,Segmented,42.2628,0.54018104
+Downstream,Segmented,42.287400000000005,0.6612029
+Downstream,Segmented,42.312000000000005,0.7589681
+Downstream,Segmented,42.336600000000004,0.836022
+Downstream,Segmented,42.361200000000004,0.89593637
+Downstream,Segmented,42.3858,0.94226253
+Downstream,Segmented,42.4104,0.97794104
+Downstream,Segmented,42.435,1.0052068
+Downstream,Segmented,42.4596,1.0256498
+Downstream,Segmented,42.4842,1.0403571
+Downstream,Segmented,42.5088,1.0500181

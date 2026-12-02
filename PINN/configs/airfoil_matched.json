@@ -1,0 +1,12 @@
+{
+  "label": "300_1pt0 matched optimizer budget",
+  "seed": 42,
+  "width": 64,
+  "lr": 0.001,
+  "batch": 512,
+  "collocation": 512,
+  "physics_weight": 1.0,
+  "total_steps": 40000,
+  "segments": 4,
+  "checkpoint_every": 250
+}

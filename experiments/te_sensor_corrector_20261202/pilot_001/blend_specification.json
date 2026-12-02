@@ -1,0 +1,14 @@
+{
+  "rule": "base + g*(linear_sensor_interpolation-base)",
+  "gate": {
+    "left": 0.25,
+    "right": 0.8,
+    "height": 0.3,
+    "taper": 0.1,
+    "moving": true
+  },
+  "out_of_hull": "nearest sensor",
+  "same_frame_sensors": 64,
+  "parameters_retuned": false,
+  "description": "New fixed comparator, not Chat A segmented-PINN blend; reuses specialist cycle-three-selected gate"
+}

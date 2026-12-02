@@ -1,0 +1,12 @@
+[
+  {
+    "seed": 20261202,
+    "passed": false,
+    "wake_v_improvement_pct": -5.423627059073666,
+    "near_body_u_pct": 7.259220697432278,
+    "near_body_v_pct": 7.022413803537408,
+    "transition_u_pct": -6.530137590465235,
+    "transition_v_pct": -4.748604782059784,
+    "parallel_seconds": 1746.0706546000438
+  }
+]

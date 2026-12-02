@@ -1,0 +1,2240 @@
+
+PAGE 1
+arXiv:2306.13395v1  [physics.flu-dyn]  23 Jun 2023
+Physics-informed neural networks modeling for systems
+with moving immersed boundaries: application to an
+unsteady ﬂow past a plunging foil
+Rahul Sundara, Dipanjan Majumdara, Didier Lucorb, Sunetra Sarkara
+aDepartment of aerospace engineering, Indian Institute of Technology
+Madras, , Chennai, 600036, Tamil Nadu, India
+bLaboratoire Interdisciplinaire des Sciences du Num´erique
+LISN-CNRS, , Orsay, 91403, , France
+Abstract
+Recently, physics informed neural networks (PINNs) have been explored ex-
+tensively for solving various forward and inverse problems and facilitating
+querying applications in ﬂuid mechanics applications.
+However, work on
+PINNs for unsteady ﬂows past moving bodies, such as ﬂapping wings is
+scarce. Earlier studies mostly relied on transferring to a body attached frame
+of reference which is restrictive towards handling multiple moving bodies or
+deforming structures. Hence, in the present work, coupling the beneﬁts of
+using a ﬁxed Eulerian frame of reference and the capabilities of PINNs, an
+immersed boundary aware framework has been explored for developing sur-
+rogate models for unsteady ﬂows past moving bodies. Speciﬁcally, simultane-
+ous pressure recovery and velocity reconstruction from Immersed boundary
+method (IBM) simulation data has been investigated. While, eﬃcacy of ve-
+locity reconstruction has been tested against the ﬁne resolution IBM data,
+as a step further, the pressure recovered was compared with that of an ar-
+bitrary Lagrange Eulerian (ALE) based solver. Under this framework, two
+PINN variants, (i) a moving-boundary-enabled standard Navier-Stokes based
+PINN (MB-PINN), and, (ii) a moving-boundary-enabled IBM based PINN
+(MB-IBM-PINN) have been formulated. Relaxation of physics constraints in
+both the models is identiﬁed to be a useful strategy in improving the predic-
+tions. A ﬂuid-solid partitioning of the physics losses in MB-IBM-PINN has
+been allowed, in order to investigate the eﬀects of solid body points while
+training. This strategy enables MB-IBM-PINN to match with the perfor-
+mance of MB-PINN under certain loss weighting conditions. Interestingly,
+Preprint submitted to Elsevier
+June 26, 2023
+
+PAGE 2
+MB-PINN is found to be superior to MB-IBM-PINN when a priori knowl-
+edge of the solid body position and velocity are available. To improve the
+data eﬃciency of MB-PINN, a physics based data sampling technique has
+also been investigated. It is observed that a suitable combination of physics
+constraint relaxation and physics based sampling can achieve a model per-
+formance comparable to the case of using all the data points, under a ﬁxed
+training budget.
+Keywords:
+Unsteady ﬂows, Physics informed neural networks, Surrogate
+modeling, Moving immersed boundaries, Flapping foil
+1. Introduction
+Unsteady ﬂows past ﬂapping wings involving complex ﬂow dynamics [1,
+2, 3] are studied extensively to understand the underlying mechanisms of
+ﬂight in natural ﬂyers, and enable design of eﬀective bio-mimetic propul-
+sive [4] and energy harvesting devices [5]. With the advancements in high
+performance computing, this has become possible through high ﬁdelity com-
+putational ﬂuid dynamics (CFD) simulations. In the context of simulating
+unsteady ﬂows past moving bodies, broadly, two classes of methods exist to
+spatially discretise the computational domain, body conformal, and, body
+non-conformal mesh approaches. Arbitrary Lagrange Eulerian (ALE) frame-
+work [6, 7] falls under the ﬁrst category, where, the mesh deforms in conjunc-
+tion with the body motion. An example of the latter is Immersed Boundary
+Method (IBM) [8, 9, 10], in which a ﬁxed Eulerian grid is used to discretise the
+domain where the solid boundary (described by a set of Lagrangian marker
+points), is immersed. Overall, IBM enables handling complex geometries and
+multiple moving bodies more easily by alleviating the need for mesh motion,
+re-meshing and the associated mesh quality constraints otherwise required
+in ALE. As a result, IBM incurs comparatively lesser computational and
+memory costs. Despite that, high ﬁdelity simulations still involve signiﬁcant
+computational burdens and are memory intensive for parametric exploration
+or real time query. These requirements are frequently encountered in solving
+ill-posed problems where boundary conditions are unknown, or, while solving
+inverse problems such as parameter estimation, system identiﬁcation, opti-
+misation [11], as well as for hidden physics recovery [12, 13]. Hence, cost
+eﬀective alternatives or surrogates to minimise the associated computational
+2
+
+PAGE 3
+and memory costs for solving such class of problems in the domain of un-
+steady ﬂows past moving bodies are necessary.
+Instantaneous pressure ﬁeld for ﬂow around moving bodies such as natu-
+ral swimmers or ﬂyers is important due to the complex interactions between
+pressure associated with the acceleration of the body and the vortices in the
+ﬂow [14]. In experiments, either ﬂow visualisation data of a passive scalar
+such as the concentration of contrast agents/smoke/dye is available [1], or,
+planar velocity data is available through particle image velocimetry (PIV)
+measurements [15]. These quantities are much easier to measure than the
+pressure-ﬁeld. Hence, recovering instantaneous pressure non-invasively from
+the ﬂow visualisation/PIV velocity data would be extremely useful in under-
+standing the underlying mechanisms and also for estimating the loads on a
+moving test specimen [16, 15, 17]. In the case of numerical simulations too,
+near-ﬁeld pressure recovery from velocity data is desirable. In some variants
+of IBM [18, 19], a mathematical artiﬁce is used to enable the computation
+of the aero-/hydro-dynamic loads from the total time derivative of velocity
+and the momentum forcing terms in the momentum conservation equation.
+In such cases, the pressure data are not even stored. Therefore, an accurate
+physics consistent near-ﬁeld pressure recovery and simultaneous velocity re-
+construction from the coarse/sparse velocity data would be highly desirable.
+This also adds to the eﬀort towards further reducing the high memory costs,
+often incurred in storing high-ﬁdelity simulation data. Indeed, it would be
+convenient to query both velocity and pressure once recovered at a speciﬁc
+spatio-temporal coordinate within the region of interest, with minimal eﬀorts.
+Nevertheless, surrogate modeling based on simulation data obtained from
+IBM poses several challenges [20]. Speciﬁcally, as a result of employing a ﬁxed
+Eulerian background grid, the region of the grid bounded by the Lagrangian
+markers contains ﬁctitious ﬂow-ﬁeld values which are necessary to the IBM
+computation.
+Thus, at any time instant, the Eulerian grid points falling
+within the range of the solid body motion could either lie in the ﬁctitious
+ﬂow domain (that shall be called the solid domain from now on) or the
+ﬂuid domain.
+Moreover, enforcing the no-slip boundary condition on the
+solid boundary becomes diﬃcult as the Lagrangian markers are disjoint from
+the underlying Eulerian grid points. Thus, while handling moving bodies
+or complex geometries becomes easier with IBM [21], obtaining a surrogate
+capable of both recovering pressure and reconstructing the velocity accurately
+becomes challenging.
+Recently, machine learning (ML) methods have gained particular interest
+3
+
+PAGE 4
+in the ﬂuid mechanics community towards developing surrogate models as
+ML is eﬀective in solving complex inverse and ill posed problems while also
+suitable for real time query applications [11, 22, 23, 24].
+There are two
+paradigms in ML based approaches, (i) data driven [22], and, (ii) physics
+informed [11, 25, 26, 27]. Data driven approaches are well developed but
+require large amount of data to capture the essential dynamics of complex
+physical systems. For some cases, the combination of reduced-order modeling
+and machine learning allows to distill and exploit the underlying patterns
+and correlations within large-scale data sets, leading to enhanced predictive
+capabilities and streamlined simulations, ultimately accelerating the design
+and optimization processes [28, 29].
+But while data driven methods are physics agnostic, other methods embed
+partial/complete information of the underlying physics (in some manner).
+The present work focuses on the latter, speciﬁcally, the physics informed
+neural networks (PINNs) [30] which is a class of deep neural networks [31].
+Formulated as an optimisation problem, PINNs embed prior knowledge of
+the governing physics through the objective/loss function [30]. The added
+physics loss component regularises learning on the available data and also
+enables solving diﬀerent forward/inverse problems with minimal change in
+the architecture [30]. In the context of inverse/ill-posed problems, PINNs
+are commonly used for, data-driven discovery of PDEs [30], data assimila-
+tion [32], and, hidden physics discovery [33]. Recent surveys have presented
+the diverse set of domains in which PINNs have been applied [26, 27]. Once
+trained on a given spatio-temporal domain, the model allows for query at
+any temporal/ spatial location within the given domain. Moreover, PINNs
+are memory eﬃcient; once trained, the model parameters alone are suﬃ-
+cient to be saved to carry out the querying.
+Other advantages are, they
+are automatically diﬀerentiable by obtaining a continuous function of input
+variables, and extremely ﬂexible to implement using the well developed deep
+learning [31] software platforms capable of automatic diﬀerentiation [34] such
+as Tensorﬂow [35], PyTorch [36] and Jax [37].
+Standard collocation PINNs [30] are sometimes diﬃcult to train for for-
+ward problems due to underlying failure modes, broadly classiﬁed under:
+competing optimization objectives, and, propagation failures as discussed in
+[38, 39]. Various strategies have been proposed lately– such as, loss com-
+ponent balancing [38, 40], modiﬁed backbone architectures [38], adaptive
+sampling [41], domain decomposition [42] and sequential learning [39, 43]
+– to tackle these problems. A more detailed list of scalable algorithms to
+4
+
+PAGE 5
+train PINNs eﬃciently can be found in [44, 43]. When no solution data is
+available, it has been shown that PINNs are relatively easier to train [45]
+if sparse/coarse simulation results or partially observed experimental data
+are at one’s disposal. It has also been shown that when simulation data is
+available, the expressivity of PINNs can be improved by appropriately re-
+laxing the physics loss components, without the need for any architectural
+modiﬁcations [46]. In light of this, with simulation data being available in
+the present study, it is also of particular interest to investigate strategies
+that improve the predictive capability of PINNs under a ﬁxed computational
+budget without the need for architectural changes.
+PINNs based approaches have also been recently tested for problems in-
+volving moving boundaries/interfaces.
+A PINN was proposed [47] with a
+two-network architecture to solve simple benchmark problems on free/moving
+interfaces (known as Stefan problems), in both forward and inverse settings.
+One network predicts/learns the previously unknown/known moving inter-
+face position, and the other learns the complete solution of the underlying
+PDEs with appropriate constraints at the interface, enforced through the
+loss function.
+A two-phase incompressible ﬂow problem with moving in-
+terface was solved in both forward and inverse settings [48], using PINNs
+with a volume of ﬂuid formulation. Hidden physics recovery was performed
+using the volume fraction as training variables, where the velocity and pres-
+sure ﬁelds were recovered as hidden variables. Motivated by the ﬁctitious
+domain method (FDM), Yang et al. [49] proposed a FDM-PINN approach
+and demonstrated its capability in solving forward problems with stationary
+and moving bodies involving linear elliptic/parabolic PDEs. A few studies
+in the area of vortex induced vibrations of a bluﬀ-body have also been re-
+ported [32, 50, 51, 50]. These studies considered a body attached frame of ref-
+erence to model the ﬂow around the body. Note that transferring CFD data
+from an Eulerian frame of reference to a body attached frame of reference is
+not feasible in the case of multiple moving bodies or deforming structures. In
+such situations, a ﬁxed Eulerian frame of reference (as used in IBM) is ben-
+eﬁcial and eﬀective. To combine the advantages of IBM and PINNs, Huang
+et al.[52] proposed a direct forcing based IB-PINNs approach and applied it
+on a steady ﬂow problem past a stationary cylinder for Reynolds numbers
+Re < 40. The physics losses were minimised in the entire domain considering
+the solid and ﬂuid regions together. However, it is not clear if in the IB-PINN
+formulation, including the solid region in the physics loss calculation is neces-
+sary when the body position and velocity are known a priori. More recently,
+5
+
+PAGE 6
+in another application on moving body [53], a standard Navier-Stokes (N-S)
+formulation based PINN considering a non body-attached (inertial) frame
+of reference was used. PIV data was used and the near-ﬁeld pressure data
+around the moving body was recovered eﬀectively in this approach. It would
+thus be interesting to test the eﬃcacy of IB-PINN [52] in comparison with
+the standard collocation based PINN in an inertial frame of reference, where
+the solid region is discarded. Such a comparison has not been undertaken in
+the literature, to the best of the authors’ knowledge. The role of the solid
+region grid points in an IBM setting on the overall performance of the PINN
+is also yet to be understood. These are some of the pertinent issues that need
+to be addressed in light of the above discussion, in the context of handling
+ﬂow past moving bodies especially in a non body-attached frame of reference.
+The key objectives and contributions of the present study are identiﬁed
+in the following.
+The application is in the area of unsteady incompress-
+ible ﬂows past ﬂapping wings and to the best of the authors’ knowledge,
+this is the ﬁrst time PINNs’ performance have been analysed in this con-
+text in a body non-conformal setting. Note that PINNs based modeling of
+the ﬂow in a body attached frame of reference could be restrictive and is
+not amenable for multiple moving bodies or deforming structures. A body
+non-conformal surrogate modeling framework using PINNs is developed here
+for pressure recovery from the velocity data. A ﬁxed Eulerian background
+computational grid and a Lagrangian description of the solid boundary are
+considered. Given the generality of the approach, it is capable of handling
+multiple moving bodies/deforming structures, however, a single moving body
+has been considered in the present case for demonstrating the framework, for
+the sake of simplicity. Under this framework, two variants of PINN are in-
+vestigated, one based on the standard N-S equations considering the ﬂuid
+region alone, and the other involving the IBM based modiﬁed N-S equations,
+where both ﬂuid and solid regions are considered for physics loss compu-
+tation. The models are trained on coarsened velocity data and tested on
+high resolution data generated using an in-house IBM based unsteady ﬂow
+solver [19]. As discussed earlier in this section, the pressure data are not
+usually available/stored in the IBM approach when alternative mathemati-
+cal formulation for load calculation are used [19, 9]. Hence, demonstration
+of the pressure recovery is an important part of the present investigation.
+To establish conﬁdence, the pressure recovered using the PINN models are
+validated against that obtained using an ALE solver. This serves as a rigor-
+ous test of the surrogate model’s capability to learn the underlying physics.
+6
+
+PAGE 7
+To improve the model performance under a ﬁxed computational budget, the
+eﬃcacy of physics residual loss relaxation is also investigated. A residual
+loss formulation allowing relative ﬂuid-solid relaxation is explored here, in
+order to resolve the role of the solid region in the performance of the second
+variant, when the position and the velocity of solid body are known a priori.
+To train the PINN models in a data eﬃcient manner while maintaining good
+accuracy, a physics based training data sampling strategy is explored.
+The rest of the paper is organised as follows. In section 2, the immersed
+boundary aware PINNs based surrogate modeling framework is discussed in
+the context of pressure recovery and velocity reconstruction. The pre setup
+considerations for the PINNs including training-testing database generation
+and hyperparameter tuning are discussed in section 3.
+Sections 4 and 5
+demonstrate the eﬀects of physics constraint relaxation and a physics based
+vorticity cut oﬀsampling strategy. Finally, the key conclusions and further
+works are outlined in section 6.
+2. PINNs for unsteady ﬂows past a moving body
+Often in ﬂow problems involving a moving body, the solid body is al-
+lowed to move either based on a prescribed kinematics or as dictated by the
+structural dynamical equations coupled with the ﬂow solver. The present
+study deals with the former scenario. One of the main aims of the present
+surrogate modelling framework is to recover the near-ﬁeld pressure as a hid-
+den variable, and reconstruct velocity data at any spatio-temporal coordinate
+within a domain of interest while enabling real time query. The present study
+proposes to achieve this by training a PINN in a body non-conformal man-
+ner. As in the IBM, where the ﬂow is investigated in an Eulerian grid and
+the solid is represented in a Lagrangian fashion, a similar strategy is pro-
+posed here and hence can also be called an immersed boundary aware (IBA)
+approach. This prevents the need for mapping the computational domain
+to a body-attached frame of reference to tackle a moving boundary prob-
+lem as was done in earlier studies [32, 50]. Under the proposed framework,
+two formulations, namely, (i) a moving-boundary-enabled standard Navier-
+Stokes based PINN (MB-PINN), and, (ii) moving-boundary-enabled IBM
+based PINN (MB-IBM-PINN), are studied.
+The details of the problem setup, unsteady ﬂow modeling, the MB-PINN
+and MB-IBM-PINN architectures with their respective loss formulation and
+training methodology are presented in the following subsections.
+7
+
+PAGE 8
+2.1. The ﬂapping foil system
+Two-dimensional unsteady incompressible ﬂow past a plunging rigid el-
+liptic airfoil at a low Reynolds number is considered. The foil follows a har-
+monic kinematics and is considered to be of unit chord length (c = 1) with a
+thickness to chord ratio of 0.125. It is subjected to uniform free-stream; see
+ﬁgure 1 for a schematic of the problem. The plunging kinematics is given by,
+y(t) = ha cos(2πfht), and
+(1)
+˙y(t) = −2πfhha sin(2πfht).
+(2)
+Here, t is dimensional time; ha and fh are the plunging amplitude and
+frequency, respectively.
+Aligning with earlier literature [54, 55], the non-
+dimensional amplitude h = ha/c and reduced frequency k = 2πfhc/U∞are
+deﬁned, where, U∞is the free stream velocity. Further description of the
+ﬂapping motion will be made in the terms of k and h.
+Figure 1: Schematics of the problem setup: computational domain Ωis chosen for the
+IBM solver, and the truncated domain Ωr is chosen for the surrogate model. Ωf and
+Ωr
+f are the ﬂuid regions excluding the solid boundary ΓIB and solid region Ωs at any
+given time instant. Γr
+inlet, Γr
+outlet, Γr
+upper and Γr
+lower are the inlet, outlet, upper and lower
+boundaries of the truncated domain Ωr, respectively.
+8
+
+PAGE 9
+2.2. Modeling the unsteady ﬂow
+The ﬂow around the ﬂapping foil is assumed to be governed by the incom-
+pressible Navier-Stokes (N-S) equations given in its non-dimensional form by
+∂u
+∂t + ∇.(uu) = −∇p + 1
+Re∇2u,
+(3)
+∇.u = 0.
+(4)
+Here, u represents the non-dimensional velocity vector in the x-y space with
+u and v being the x and y components of u, respectively, and p is the non-
+dimensional pressure.
+Re = U∞c
+ν
+indicates the Reynolds number with ν
+being the kinematic viscosity.
+A discrete forcing IBM based in-house ﬂow solver [19] has been employed
+here to solve Eqs. (3) and (4) for generating the training and testing data
+for the velocity ﬁelds. In IBM approach, the immersed solid boundary ΓIB is
+represented by a set of Lagrangian markers (ﬁgure 2(a)) which do not conform
+exactly with the Eulerian ﬂuid grid. Importantly, at the solid boundary ΓIB,
+a no-slip boundary condition is to be satisﬁed such that u(x = ΓIB, t) = ˙y(t).
+Since this cannot be directly enforced on ΓIB in the IBM, a momentum
+forcing term f with fx and fy as the respective x and y components must be
+added in Eq. (3). f is evaluated such that the no-slip boundary condition
+is satisﬁed on ΓIB using appropriate mapping and interpolation between the
+Eulerian and Lagrangian points. Additionally, a source/sink term q is added
+in Eq. (4) to strictly satisfy the continuity equation. Notably f and q are
+non-zero only inside Ωs and in the vicinity of ΓIB, they are zero elsewhere
+in Ωf as depicted by the ﬁlled/unﬁlled markers and colour coded arrows in
+ﬁgure 2(b). The governing equations in the current IBM approach takes the
+form as below,
+∂u
+∂t + ∇.(uu) = −∇p + 1
+Re∇2u + f,
+(5)
+∇.u −q = 0.
+(6)
+For more details on the IBM solver, please refer to [19, 56].
+In the current IBM solver [19], the pressure-ﬁeld was not required for
+computing the aerodynamic loads and hence this data was not stored. For a
+rigorous testing of the pressure recovery capability of the PINN models, an
+ALE-based ﬂow solver has been used to generate and test the pressure data.
+9
+
+PAGE 10
+Figure 2: Schematics of (a) a representative computational domain Ω= Ωf ∪Ωs used in
+the immersed boundary method. Here Ωs is the shaded area representing the solid region
+bounded by the solid boundary ΓIB, and (b) the mesh grid representing the staggered
+primitive variable arrangement and ﬂuid-solid grid point classiﬁcations.
+In the ALE technique, the governing equations are solved as it is without the
+need for any additional forcing or mass source/sink terms in the equations.
+The ALE based simulations were performed using foam-Extend’s icoDyM-
+Foam solver [57]. Details of computational domain, boundary conditions and
+mesh, and a thorough validation of the above IBM and ALE solvers for the
+low past a ﬂapping foil can be found in the supplementary material.
+2.3. Network architecture
+Among the two formulations of PINNs for moving boundaries being pre-
+sented here, the MB-PINN is formulated only in the ﬂuid region (discarding
+the solid region) while training; the MB-IBM-PINN is formulated in both the
+ﬂuid and the solid body regions. The objective is to ﬁt velocity bulk data
+obtained from IBM simulations and recover pressure as a hidden variable us-
+ing both MB-PINN and MB-IBM-PINN while investigating their associated
+eﬃcacy.
+For the standard collocation PINN [30], a deep feed forward Neural net-
+work (FNN) is chosen as the backbone. Typically, for ﬂow problems, a FNN is
+formulated to approximate the ﬂow-ﬁeld variables as outputs, given a spatio-
+temporal input [58]. The outputs are expressed as a composition of nonlinear
+activation functions acting on the spatio-temporal inputs and a network of
+10
+
+PAGE 11
+fully connected hidden layers. Mathematically, this can be expressed as
+h0 = (x, t)
+(7)
+zl = Wlhl−1 + bl,
+(8)
+hl = φ(Wlhl−1 + bl), with l = 1, 2, · · ·L, and
+(9)
+o = WL+1hL + bL+1,
+(10)
+where, (x, t) ∈Rnx+1 is the spatio-temporal input with h0 ∈Rnx+1 being the
+input layer and nx being the spatial dimension. Here, zl ∈Rnl and hl ∈Rnl
+are the pre-activation and activation units of the neural network with L hid-
+den layers and nl hidden neurons for 1 < l < L, respectively, with φ(.) being
+a non-linear activation function. The quantities Wl ∈Rnl−1×nl and bl ∈Rnl
+for 1 < l < L + 1, represented by θ as a whole, are the weights and biases of
+the neural network to be optimised, respectively. Under the IBA framework,
+for the MB-PINN (see schematic ﬁgure 3(a)), the outputs o are the ﬂow-ﬁeld
+variables {u, p}. Whereas, in MB-IBM-PINN (see schematic ﬁgure 3(b)),
+the outputs o are the ﬂow-ﬁeld variables and additionally, the body forcing
+and mass source/sink terms such that o = {u, p, f, q}. A FNN is often
+trained by optimizing the network parameters θ with a large but potentially
+sparse or corrupt set of training data consisting of inputs and their corre-
+sponding target labels/outputs represented by {(xi, ti), ˆoi}Ntrain
+i=1
+consisting of
+Ntrain input-output samples with ˆo representing the true outputs to be ﬁtted
+by the network. The optimization is carried out by minimising a loss/cost
+function, L, to obtain an optimal set of network parameters, θ, such that
+θoptimal = arg min
+θ
+(L).
+(11)
+Numerically, the loss minimisation to obtain the optimal network parame-
+ters is often performed by ﬁrst randomly initialising θ and then iteratively
+updating it using a variant of a stochastic gradient descent (SGD) based
+algorithm. Here, the gradients of L with respect to θ given by ∇θL are to
+be calculated. These gradients can be computed using back propagation and
+automatic diﬀerentiation (AD) [34] which is an accurate and eﬃcient way of
+computing derivatives in a computational graph following the chain rule of
+diﬀerentiation. AD is implemented in most modern deep learning packages,
+such as Tensorﬂow [35] which is used in the present study. Generally, given
+KMB mini-batches (sub sets) of the training data containing NMB samples
+11
+
+PAGE 12
+to evaluate the loss and its gradients with respect to the parameters, the
+algorithm for the parameter updates based on SGD is given by
+θi+1 ←−θi −ηi
+1
+NMB
+(i+1)NMB
+X
+i′=iNMB+1
+∇Lθ(θ, (xi′, ti′)),
+i = 1, 2, · · ·KMB
+(12)
+where ηi is the learning rate corresponding to ith epoch where each epoch
+corresponds to KMB = Ntrain/NMB SGD iterations. Speciﬁcally, ADAM[59],
+a variant of SGD has been used in the literature [30] which will be followed
+in the present work as well. The detailed loss formulations of MB-PINN and
+MB-IBM-PINN are discussed in the following section.
+(a)
+(b)
+Figure 3: Schematic of (a) MB-PINN and (b) MB-IBM-PINN network architectures used
+under the present IBA framework
+12
+
+PAGE 13
+2.4. Loss formulation
+The loss function L of a PINN relying on both data and physical knowl-
+edge is represented as
+L := LData + LP hy,
+(13)
+where LData and LP hy correspond to the loss contributions from the data and
+physics components, respectively. Here, Ldata is an indicator of the misﬁt be-
+tween the true outputs ˆotrain and predicted network outputs o, respectively;
+LP hy uses AD to compute the gradients of o with respect to the input vari-
+ables (x, t) and compose them together to compute the governing equation
+residuals. This way, a PINN embeds the prior knowledge of the underlying
+physics in the training algorithm.
+The data and physics loss components can be further split into respective
+weighted contributions [60, 38, 61] from initial and boundary conditions,
+interior bulk data and governing equation residuals. The loss formulation in
+terms of the various components is as follows
+LData : = αLBulk + β(LBC + LIC) + γLIB
+(14)
+LP hy : = λ(LP DEmx + LP DEmy + LP DEc).
+(15)
+Here, LBulk, LBC, LIC and LIB are the loss components corresponding to
+the predicted interior bulk velocity data, velocity boundary conditions and
+initial condition on the Eulerian grid. The parameters α, β are the weight-
+ing coeﬃcients of the bulk data loss, initial and boundary condition loss
+components, respectively. Here, γ is the generic weighting coeﬃcient of the
+additional no-slip velocity boundary condition loss LIB. It is characteristic to
+the IBA framework which allows enforcing the no-slip boundary conditions
+directly on the Lagrangian points and similar to [52] instead of following a
+set of sequential steps and interpolation as in IBM [19].
+This is possible
+owing to the underlying ﬂexibility of PINNs in choosing collocation points
+anywhere in the domain to enforce appropriate constraints on them. Thus,
+both MB-PINN and MB-IBM-PINN allow ﬂexibility in providing both the
+Eulerian grid points describing the ﬂuid and Lagrangian points describing
+the solid boundary, respectively. λ is the weighting coeﬃcient of components
+of the physics informed loss LP hy, which is discussed later in this section,
+after presenting the data driven loss components.
+13
+
+PAGE 14
+The data driven loss components mentioned above are common to both
+MB-PINN and MB-IBM-PINN, which can be mathematically expressed as
+LBulk :=
+1
+NBulk
+NBulk
+X
+i=1
+∥u(xi
+Bulk, ti) −ˆu(xi
+Bulk, ti)∥2
+L2,
+(16)
+LBC := 1
+Nk
+Nk
+X
+k=1
+
+
+1
+NBCk
+NBCk
+X
+i=1
+∥u(xi
+BCk, ti) −ˆu(xi
+BCk, ti)∥2
+L2
+
+,
+(17)
+LIC :=
+1
+NIC
+NIC
+X
+i=1
+∥u(xi
+IC, t0) −ˆu(xi
+IC, t0)∥2
+L2, and
+(18)
+LIB :=
+1
+NIB
+NIC
+X
+i=1
+∥u(xi
+IB, t0) −ˆu(xi
+IB, t0)∥2
+L2,
+(19)
+where, ˆu is the true velocity data generated for training by the CFD simula-
+tion, whereas, u is the network predicted velocity ﬂow-ﬁeld data. The spatial
+and temporal points are represented by (x, t) with x ∈Ωr and t ∈[0, T],
+respectively.
+The subscripts shown in the loss expressions for the spatio-
+temporal points are to indicate independence in sampling the select points
+of the particular loss component (as depicted by diﬀerent markers in the
+schematic ﬁgure 4). Here, (xi
+Bulk, ti) for i = {1, · · ·NBulk} corresponds to
+the set of interior velocity data points excluding the solid region. The set
+of points (xi
+BCk, ti) for i = {1 · · ·NBCk} with k = {1, 2, 3} correspond to
+the Dirichlet boundary conditions collected at the inlet, Γr
+inlet , upper and
+lower boundaries, Γr
+upper and Γr
+lower, respectively (see ﬁgure 1), of the trun-
+cated domain Ωr considered. For simplicity, the inlet and the upper-lower
+boundary condition losses shall be referred to as Linlet and Lwalls, respec-
+tively. The set of points (xi
+IC, t0) for i = {1, · · · NIC} are collected at the
+initial time stamp. Here, (xi
+IB, ti) for i = {1, · · · NIB} correspond to the set
+of Lagrangian markers lying on the immersed solid boundary as represented
+in ﬁgure 4.
+In the case of MB-IBM-PINN, additional constraints are required for the
+momentum forcing term, f, and the mass source/sink term, q, which are also
+additional outputs in the network (see ﬁgure 3b). It is known that f and q
+have support only in the solid region bounded by ΓIB, and are zero in the
+ﬂuid region at any time instant. However, both f and q are not explicitly
+known inside the solid region as only velocity u data is stored.
+In [52],
+14
+
+PAGE 15
+in a similar IBM based PINN formulation, velocity penalties were enforced
+on the Lagrangian markers to satisfy the no-slip boundary condition on the
+immersed boundary. It was discussed that such an enforcement compensates
+for the unknown f and q terms in the solid region. Hence, inside the solid
+region, f and q are recovered as hidden variables given the velocity penalties
+are enforced on the immersed solid boundary. This is in contrast with the
+discrete forcing IBM formulation [19], where, f and q are computed in a set
+of sequential steps to satisfy the no-slip boundary condition. However, since
+f and q are known to be zero in the ﬂuid domain, an additional data driven
+constraint LIBvar is formulated based on [52], such that
+LIBvar := 1
+Nf
+NIBvar
+X
+i=1
+ ∥fx(xi
+IBvar, ti)∥2
+L2+∥fy(xi
+IBvar, ti)∥2
+L2+∥q(xi
+IBvar, ti)∥2
+L2
+
+,
+(20)
+where, (xi
+IBvar, ti) for i = {1, · · ·NIBvar} is the set of points from the inte-
+rior of the ﬂuid domain Ωr
+f where the forcing and source/sink terms loss is
+evaluated. Thus, the data-driven loss formulation of MB-IBM-PINN is as
+follows
+LData : = αLBulk + β(LBC + LIC) + γLIB + ξLIBvar,
+(21)
+with ξ being the weighting coeﬃcient of LIBvar.
+The physics informed loss components LP DEmx, and LP DEmy correspond
+to the x and y momentum residuals and LP DEc corresponds to the continuity
+residual, respectively, which are expressed as follows
+LP DEmx :=
+1
+NRes
+NRes
+X
+i=1
+∥rx
+m(xi
+Res, ti)∥2
+L2,
+(22)
+LP DEmy :=
+1
+NRes
+NRes
+X
+i=1
+∥ry
+m(xi
+Res, ti)∥2
+L2, and
+(23)
+LP DEc :=
+1
+NRes
+NRes
+X
+i=1
+∥ry
+c(xi
+Res, ti)∥2
+L2.
+(24)
+15
+
+PAGE 16
+For MB-PINN, the following forms of the residuals are used
+rx
+m(xi
+Res, ti) = ut + uux + vuy −px −1/Re(uxx + uyy),
+(25)
+ry
+m(xi
+Res, ti) = vt + uvx + vvy −py −1/Re(vxx + vyy), and
+(26)
+rc(xi
+Res, ti) = ux + vy.
+(27)
+In MB-IBM-PINN, the momentum and continuity residuals are expressed as
+rx
+m(xi
+Res, ti) = ut + uux + vuy −px −1/Re(uxx + uyy) −fx,
+(28)
+ry
+m(xi
+Res, ti) = vt + uvx + vvy −py −1/Re(vxx + vyy) −fy, and
+(29)
+rc(xi
+Res, ti) = ux + vy −q,
+(30)
+where, (xi
+Res, ti) for i = {1, · · ·NRes} is the set of points from the interior
+of the domain Ωr where the governing equation residuals are evaluated to
+compute the physics loss LP hy.
+In MB-PINN, solid points from Ωs at any given temporal snapshot are
+discarded while computing the bulk data and physics losses. This is achieved
+by classifying the ﬂuid-solid points based on the solid boundary location
+a priori as a data preprocessing step.
+Thus, the set of bulk data points
+(xi
+Bulk, ti)NBulk
+i=1
+and residual collocation points (xi
+Res, ti)
+Nfluid
+Res
+i=1
+, only from Ωr
+f
+are fed into the network while training for MB-PINN. It is to be noted that
+unless the solid boundary points are known a priori, it is not possible to
+classify the domain as solid or ﬂuid. MB-IBM-PINN involves a more general
+formulation based on the governing equations (equations 5 and 6), where
+the whole snapshot domain for the residual loss, including Ωs, is considered.
+For the pressure recovery problem, the boundary position and the velocity
+is known a priori. In such a scenario, it is of interest to understand the role
+of the solid region in the performance of MB-IBM-PINN and compare with
+MB-PINN.
+16
+
+PAGE 17
+Figure 4: A schematic representing sampling of residual, bulk and boundary data points
+at two diﬀerent time instants in (a) and (b). Although in the present work, bulk data
+points and ﬂuid region residual points are sampled from same Eulerian grid, the bulk data
+points and ﬂuid residual points are shown to be disjoint considering a more general case.
+The bulk data and residual collocation points in the IBA framework come
+from an underlying Eulerian grid. Here, due to solid body motion, the solid
+region Ωs and ﬂuid region Ωr
+f are expected to change in time such that
+Ωr = Ωr
+f ∪Ωs. Thus, the underlying Eulerian grid points in the region covered
+by the entire range of solid body motion, can either be found in Ωs or in Ωr
+f at
+any time instant as shown in 4(a) and 4(b). Earlier works, including [52, 53],
+do not discuss the role of solid region in the model performance. Thus, in
+order to determine the exact contribution from each region on the quality of
+predictions, a ﬂuid-solid residual weighting is proposed in the present study
+for the MB-IBM-PINN formulation. Here, the residual losses are individually
+evaluated on the ﬂuid and the solid regions at any time instant respectively
+with the corresponding loss weights.
+Thus, the LP hy for MB-IBM-PINN is decomposed as,
+LP hy =λfluid(Lfluid
+P DEmx + Lfluid
+P DEmy + Lfluid
+P DEc)
++λsolid(Lsolid
+P DEmx + Lsolid
+P DEmy + Lsolid
+P DEc),
+(31)
+where, λ#, L#
+P DEmx, L#
+P DEmy, and L#
+P DEc correspond to the residual loss
+weighting coeﬃcient, x and y momentum residuals and continuity residual
+evaluated in the respective # = {solid, ﬂuid} regions. Hence, in this case,
+17
+
+PAGE 18
+two sets of residual collocation points, one from Ωr
+f given by (xi
+Res, ti)
+Nfluid
+Res
+i=1
+,
+and one from region Ωs given by (xj
+Res, tj)
+Nsolid
+Res
+j=1
+, are needed for the evaluation
+of the physics losses. This allows one to sample diﬀerent proportions of col-
+location points from each region. Additionally, the relative weighting allows
+balancing of the relative contributions from the ﬂuid and the solid regions.
+This is keeping in mind that density of the points in a particular region is
+equivalent to weighting the loss locally in that region [41]. To make consis-
+tent comparison with the MB-IBM-PINN model and given that MB-PINN
+residuals are evaluated only in the ﬂuid region, its LP hy can be expressed in
+terms of # = ﬂuid region such that
+LP hy := λfluid(Lfluid
+P DEmx + Lfluid
+P DEmy + Lfluid
+P DEc).
+(32)
+In every mini batch of collocation points corresponding to LBulk and
+Lfluid
+P hy
+from the same ﬂuid region Ωr
+f are mostly disjoint from each other
+due to random sampling. However, there still exists some overlap since the
+underlying grid from which these points are sampled, is kept the same in
+this study. Notably, given that PINNs are essentially meshless and there is
+freedom to select points from anywhere in the domain for the physics losses,
+one could also sample from a diﬀerent grid than the Eulerian grid in order
+to keep the residual and the bulk data points truly disjoint [41]. This allows
+ﬁner control over the sampling methodology and sampling levels for each
+loss component individually. The proportion and reﬁnement levels for each
+loss component can also be varied for each individual component thereby
+implicitly weighting the loss components [41].
+Moreover, each individual
+component can be tracked and their weights can be updated adaptively, as
+reported in [38, 40, 41]. Adaptive methods have not been investigated in the
+present study to focus on understanding the eﬀect of systematic variations
+of loss weights and data sampling.
+Each loss component was monitored
+independently to understand how every component evolves with iterations.
+The details of database generation for training and testing the models
+and hyperparameter tuning are discussed in section 3. The numerical set-
+tings considered for MB-PINN and MB-IBM-PINN along with the baseline
+results, and computational strategies considered to further improve the base-
+line performance are discussed in sections 4 and 5.
+18
+
+PAGE 19
+3. Pre-setup considerations for PINN
+3.1. Training and testing database generation
+Training and testing data for the velocity-ﬁeld have been obtained from
+the IBM solver described in section 2.2.
+In this regard, the ﬂow around
+the plunging airfoil was simulated at Re = 500, k = 2π and h = 0.16
+corresponding to kh = 1.0.
+This resulted in a periodic ﬂow-ﬁled with a
+reverse K´arm´an vortex street in the wake of the ﬂapping foil. An ALE based
+OpenFOAM solver was employed to generate the test data set for pressure,
+as was mentioned in section 2.2.
+It is known that PINNs do suﬀer from
+the issue of propagation failures [42, 39], leading to training diﬃculties on
+large spatial/temporal domains. Moreove, earlier works [1, 62, 63, 64] have
+shown that the key ﬂow features that largely dictate the dynamics and the
+aerodynamic loads in ﬂapping problems are strongest in the vicinity of the
+body. For the considered ﬂapping kinematic parameters, the resulting ﬂow
+is periodic [55], making the vortex structures and their interactions repeat
+in time.
+Keeping these in mind, to setup the training and testing data
+bases, a truncated spatial domain (ﬁgure 1) is chosen such that (x, y) ∈
+[−1c, 3.5c] × [−1c, 1c] ensuring that at least two trailing-wake couples are
+contained in the truncated domain along with the ﬂapping foil. The time
+domain is restricted to two plunging cycles for t/T > 25.0 and normalised
+such that t/T ∈[0, 2] with a snapshot sampling interval of ∆t/T = 0.025.
+Here, the snapshot interval is chosen such that the formations of the leading-
+edge vortex (LEV) and the trailing-edge vortex (TEV) are captured smoothly
+within one time period of vortex shedding. Note that the transient eﬀects
+in the ﬂow-ﬁeld are over by t/T > 25.0 and the vortex shedding pattern is
+stabilised. The high resolution IBM velocity data from a non-uniform grid
+is interpolated onto a coarse uniform grid to bring down the quality of the
+training data. This serves as a rigorous test of the IBA surrogate since the
+coarse grid is neither embedded in the IBM nor the ALE grid.
+Thus, three benchmark data sets are generated from the CFD simula-
+tions, (i) reference IBM velocity data (Ref-IBM), (ii) reference ALE pressure
+data (Ref-ALE) and (iii) coarsened and interpolated (CI) velocity data. In
+the case of CI data set, the ﬂow-ﬁeld data from the IBM solution are inter-
+polated onto a coarse grid containing 270 × 120 spatial grid points with a
+uniform spatial resolution (ﬁgure 5(a)) approximately 5 times lower near the
+solid boundary than the original IBM grid. However, the resolution of CI
+grid is suﬃcient such that the key vortex structures are not lost. Secondly
+19
+
+PAGE 20
+for training, the time interval ∆t/T = 0.05 is chosen such that temporal
+resolution is two times coarser as compared to Ref-IBM. Diﬀerent spatial
+resolutions of CI, Ref-IBM, and Ref-ALE are shown in ﬁgures 5(b)-(d), re-
+spectively. The details of the spatio-temporal resolution of these data sets are
+summarized in table 1. These data sets correspond to the truncated spatio-
+temporal domain and not full entire domain considered for CFD simulations.
+The training of the models is performed solely based on the velocity data of
+CI. The velocity-ﬁeld reconstructions are compared with Ref-IBM, whereas
+the pressure recovered by the PINN models is compared with Ref-ALE.
+Among the total Nx × Ny × Nt = 1.3284e06 data points in CI, NBulk =
+1.2915e06 number of points were used to calculate LBulk for training after
+discarding the solid region. This NBulk is just SData = NBulk
+NRef
+× 100 = 4.89%
+of the NRef = Nx × Ny × Nt ﬂow-ﬁeld data points available in the Ref-
+IBM data set. Here, in CI data set, the boundary points resolution is such
+Figure 5: (a) Spatial grid of CI data set with the Lagrangian markers in blue, inlet and
+wall boundary points in magenta, and the solid region in red colours, respectively. Zoomed
+view of the spatial grid for (b) CI, (c) Ref-IBM and (d) Ref-ALE presents the comparative
+spatial resolution near the solid boundary.
+20
+
+PAGE 21
+Table 1: Training and testing data set resolution within the truncated domain considered
+in this study.
+Data sets
+Nx
+Ny
+Nt
+∆t/T
+(Nx × Ny × Nt)
+Ref-IBM
+651
+500
+81
+0.025
+2.6365e07
+Ref-ALE
+-
+-
+81
+0.025
+4.05e06
+CI
+270
+120
+41
+0.05
+1.3284e06
+that NIB = 1000, Nwall = 540, and Ninlet = 120. At the initial time stamp
+t/T = 0, NIC = 31500 ﬂow ﬁeld data points are sampled discarding the
+solid region. Here, the residual collocation points are sampled from the CI
+grid such that there are Nfluid
+res
+= 1.2915e06 and Nsolid
+res
+= 1.476e04 spatio-
+temporal points in the ﬂuid and solid region respectively. Throughout the
+study, the number of boundary points and the number of residual collocation
+points are not varied.
+By choosing the grid as in CI, there is a signiﬁcant reduction in the
+number of training data points that encompass the ﬂow-ﬁeld information.
+This is in fact similar to a super-resolution setup with reconstruction of the
+ﬂow-ﬁeld from a coarse data [65]. It is noted that data coarseness is often
+more pronounced in the super-resolution studies. In the current study, we
+attempt to train the proposed PINN models only based on velocity data from
+the coarse CI data set to predict the velocity and pressure to be validated
+against Ref-IBM and Ref-ALE data sets, respectively. In other words, a data
+reconstruction problem coupled with hidden variable recovery is at hand. It
+is worth noting that the pressure data is not used while training throughout
+the study and is only recovered as a hidden variable.
+To evaluate the model performance, diﬀerent error metrics such as root
+mean squared error (aRMSE), mean absolute error (aMAE), coeﬃcient of de-
+termination (aR2) and relative root mean squared error (arRMSE also called
+overall relative L2 error) are considered. These are computed over velocity re-
+construction and pressure recovery against the reference IBM and ALE data
+sets (Ref-IBM and Ref-ALE), respectively. Here, the preﬁx “a” for every
+error metric discussed here denotes averaging of the error metrics over u, v
+evaluated against Ref-IBM data and p evaluated against Ref-ALE data. In
+addition, snapshot wise relative root mean squared errors (rRMSE), and the
+contours of normalised point-wise normalised absolute errors are presented
+to determine the temporal and spatial error behaviour, respectively. Here,
+the point-wise absolute errors are normalised with respect to the maximum
+21
+
+PAGE 22
+absolute value of the corresponding ﬂow-ﬁeld component. Mathematical de-
+tails of the above mentioned error metrics can be found in the supplementary
+material. Moreover, the capability of the proposed surrogate models in ac-
+curately resolving the vorticity ﬁeld is investigated as well. This is crucial in
+the context of ﬂow past ﬂapping wings where the vortex structures play an
+important role in dictating the dynamics.
+3.2. Hyper parameter tuning
+To determine an appropriate number of hidden layers and hidden neurons,
+the underlying FNN backbone (now referred as MB-FNN) was considered.
+Here, MB-FNN was trained on the CI data set to reconstruct velocity ﬁelds
+alone in a purely data driven manner without considering the physics losses.
+The number of hidden layers and hidden neurons were chosen after a
+grid search on combinations of L = [6, 8, 10] layers and nl = [60, 80, 100]
+hidden neurons respectively.
+The resultant models were evaluated on the
+basis of velocity reconstruction alone on the Ref-IBM data set (accuracy
+details presented in table 2). It was observed that with the converged L = 10
+hidden layers and nl = 100 hidden neurons, remarkable relative RMSE of
+0.51% in x−component of velocity u and 1.31% in y−component of velocity
+v were obtained (see table 3). This shows that MB-FNN is quite expressive.
+Throughout the study, these hyper-parameters are kept the same for both
+MB-PINN and MB-IBM-PINN models as well.
+For the MB-PINN model with L = 10 layers and nl = 100 hidden neurons,
+θ = 9.1603e04 parameters need to be calibrated while training. Whereas, due
+to three additional outputs in MB-IBM-PINN, θ = 9.1906e04 parameters
+need to be calibrated while training. Unless speciﬁed, a maximum compu-
+tational budget of 5e05 iterations per training cycle in learning rate steps
+of [1e −03, 5e −04, 1e −04] has been considered with a mini batch size of
+1.5e03, throughout the study. Training of all the models were carried out on
+a single NVIDIA Tesla A100 GPU card with 40GB memory and 6912 CUDA
+cores. Whereas, testing was carried out on a desktop grade Quadro Pascal
+P2200 card with 5GB memory and 1280 CUDA cores. This is to investigate
+whether a comparable performance from MB-PINN and MB-IBM-PINN can
+be obtained with the same architecture and computational budget, for not
+only velocity reconstruction but also pressure recovery as a hidden variable.
+The multi-part physics loss weighting studies have been carried out to answer
+this question.
+22
+
+PAGE 23
+Table 2: Accuracy details for the MB-FNN models (without any physical constraints)
+for diﬀerent number of hidden layers L and hidden neurons per layer nl. The model is
+tested on the Ref-IBM data set.
+L
+nl
+Accuracy
+aRMSE
+aMAE
+aR2
+arRMSE
+6
+60
+1.74e-02
+7.9e-03
+9.9929e-01
+2.47
+80
+1.455e-02
+6.3e-03
+9.9947-01
+1.26
+100
+1.34e-02
+5.55e-03
+9.9956e-01
+1.16
+8
+60
+1.17e-02
+5.15e-03
+9.9967e-01
+1.67
+80
+7.9e-03
+3.25e-03
+9.9984e-01
+1.13
+100
+6.75e-03
+2.55e-03
+9.9987e-01
+0.98
+10
+60
+9.75e-05
+4.44e-03
+9.9976e-01
+1.4
+80
+7.01e-03
+2.8e-03
+9.9987e-01
+1.01
+100
+6.15e-03
+2.2e-03
+9.9989e-01
+0.91
+Table 3: Velocity component wise accuracy of the best MB-FNN model. The model is
+tested on the Ref-IBM data sets.
+Model
+Accuracy
+MB-FNN
+RMSE
+MAE
+R2
+rRMSE
+u
+5.8e-03
+2.1e-03
+9.9997e-01
+0.51
+v
+6.5e-03
+2.3e-03
+9.9981e-01
+1.31
+4. Role of multi-part physics loss weighting
+To obtain a good model performance under a ﬁxed computational budget,
+an eﬃcient strategy could be relaxing the physics loss components [48, 46], or
+inversely, weighting the data driven loss components higher than the physics
+counterpart [38, 66, 40]. The former approach has been considered in the
+present study, where the weights of all the data driven components are taken
+to be unity and only the physics loss components are relaxed by lowering their
+appropriate weighting coeﬃcients. Dynamic weighting strategies have been
+proposed in some of the recent studies [38, 40, 44, 60, 61]. In the present
+study, a manual tuning strategy of the residual loss weights is adopted to
+understand their contributions towards pressure recovery in a systematic
+manner.
+23
+
+PAGE 24
+To recall from section 2, data sets at the solid region are discarded for
+computing both LBulk and LP hy in MB-PINN, thus only λfluid is in consid-
+eration. In MB-IBM-PINN, LBulk computation is the same as in MB-PINN,
+i.e., only the ﬂuid region data points are considered. The solid region is taken
+into account in LP hy computation along with the ﬂuid region, with λsolid and
+λfluid as respective weights (see Eq. (31)). In the present study, a multi-part
+physics loss weighting strategy thus refers to the ﬂuid-solid partitioning of
+the physics loss and relative weighting between them as discussed in sec-
+tion 2. This choice of a ﬂuid-solid partitioning is done to better quantify the
+impact of the solid region residual losses. As a result, there is an extra hyper
+parameter, λsolid, to vary in MB-IBM-PINN.
+In the beginning, without any loss balancing (i.e. λfluid = λsolid = 1.0) it
+was observed that the predictions from both MB-PINN and MB-IBM-PINN
+were signiﬁcantly worse, with the snapshot wise relative errors being more
+than 20% for velocity reconstruction (ﬁgure 6(a)-(b)), and over 30% for pres-
+sure recovery (ﬁgure 6(c)). Thus, reasonable baseline models for MB-PINN
+and MB-IBM-PINN were ﬁrst obtained with an overall mean relative er-
+ror, given by rRMSE, below 10% for velocity reconstruction, and below 20%
+for pressure recovery.
+This was achieved in the case of λfluid = 0.1 for
+MB-PINN. To match the MB-PINN’s performance, for MB-IBM-PINN with
+the same λfluid = 0.1, a relatively lower λsolid = 0.001 was required, which
+suggests the need of undermining the solid region loss. In the further dis-
+cussions, the MB-PINN and MB-IBM-PINN models with λfluid = 0.1, and
+λsolid = 0.001, shall be referred to as the baseline cases. In the relative error
+plots (ﬁgure 6), the MB-PINN and MB-IBM-PINN curves almost overlap
+each other except at a few later time instances, where MB-IBM-PINN does
+slightly worse for the selected baseline λfluid and λsolid values. The equiv-
+alence of MB-PINN and MB-IBM-PINN is also conﬁrmed by the similar
+order of the convergence of the overall training and individual loss compo-
+nents LBulk, scaled LP hy, LIC, Linlet, and Lwall in ﬁgures 7(a) and 7(b),
+respectively.
+The true and predicted velocity and pressure contours are compared in
+ﬁgures 8(a) and 8(b). The corresponding maximum value normalised point-
+wise absolute error contours in the near-ﬁeld region are shown in ﬁgure 8(c)
+for a test time stamp t/T = 0.375, which is previously unseen during the
+training. At this time stamp, the velocity and pressure ﬁelds are queried on
+high resolution Ref-IBM and Ref-ALE data sets test grids, respectively. It
+can be seen in ﬁgure 8(c) that the errors are highly pronounced in the region
+24
+
+PAGE 25
+where there is an LEV. This is expected as strong gradients of velocity and
+pressure exist in such regions of strong vorticity. The issue of diﬃculty of
+PINN in capturing strong/sharp gradient has also been reported in the earlier
+literature [38]. For the test time t/T = 0.375, a characteristic strong LEV
+on the upper surface of the foil followed by a secondary vortex structure
+in the mid-region of the upper surface is observed (see ﬁgure 9(a)). The
+baseline models are able to resolve the primary vortex structures very well,
+while the secondary structure is still blurred in the predictions as seen in
+ﬁgures 9(b) and 9(c). With regard to the pressure recovery, although the
+baseline results seem promising, the errors are still high. In order to see
+if larger training iterations (Niter) per cycle could improve the results, in
+another set of experiments with λfluid = 0.1 and λsolid = 0.001 (see table 4
+for accuracy details), it is seen that the improvements are not too signiﬁcant
+considering the increased computational budget. It remains to be seen if
+further relaxation of the residual losses can improve the pressure recovery
+and the overall model performance.
+Table 4: Accuracy details of the MB-PINN and MB-IBM-PINN models under the eﬀect
+of larger Niter.
+Model
+Niter
+Accuracy
+MB-PINN
+(λfluid = 0.1)
+aRMSE
+aMAE
+aR2
+arRMSE
+7.5e05
+5.64e-02
+3.02e-02
+9.95e-01
+5.39
+1e06
+5.24e-02
+2.79e-02
+9.96e-01
+5.01
+MB-IBM-PINN
+(λfluid = 0.1,
+λsolid = 0.001)
+7.5e05
+8.79e-02
+4.87e-02
+9.87e-01
+8.32
+1e06
+8.19e-02
+4.54e-02
+9.89e-01
+7.74
+The detailed error measures for the relaxation studies are presented in
+table 5. In the case of MB-PINN, there is a signiﬁcant decrease in the overall
+error measures as λfluid is decreased from 1 to 0.1. However, beyond λfluid =
+0.001, the pressure recovery breaks down as seen in table 5. It is observed
+that at λfluid = 0.0001 the snapshot-wise relative errors (see ﬁgure 10) are
+either as good as the baseline case or even worse in certain situations. Thus
+the most optimal results have been obtained for λfluid = 0.001 in the case
+of MB-PINN, with arRMSE = 3.22% which can be considered as the best
+performing MB-PINN model within the present set of experiments.
+25
+
+PAGE 26
+00.5
+1.0
+1.5
+2.0
+0
+0.2
+0.4
+0.6
+0.8
+1
+Figure 6: Relative errors (rRMSE) in time for (a, b) x and y velocity components with
+respect to Ref-IBM data set, and (c) for recovered pressure with respect to Ref-ALE data
+set. Here, MB-PINN (represented as MB) and MB-IBM-PINN (represented as MB-IBM)
+models are compared, considering λfluid = 1 and λfluid = 0.1.
+Figure 7: Smoothened individual loss component convergence shown for the baseline (a)
+MB-PINN with λfluid = 0.1 and (b) MB-IBM-PINN with λfluid = 0.1, λsolid = 0.001.
+For MB-IBM-PINN, even for a ﬁxed λfluid, the prediction accuracy im-
+proves overall when the λsolid is lowered. This is observed for diﬀerent λfluid
+values as shown in table 5. To obtain a reasonable accuracy in velocity re-
+26
+
+PAGE 27
+Figure 8: Comparison of true and predicted (a, b) velocity and (c) pressure snapshots
+queried on the Ref-IBM and Ref-ALE grids, respectively, for a test time stamp t/T =
+0.375. The inshot boxes A# for # = 1, 2, · · · 6 correspond to the near-ﬁeld region, where,
+the normalised point-wise absolute errors in the ﬂow-ﬁeld are prominent.
+Figure 9: Comparison of (a) IBM obtained vorticity snapshot with the predictions of (b)
+baseline MB-PINN (λfluid = 0.1) and (c) MB-IBM-PINN (λfluid = 0.1, λsolid = 0.001)
+for a test time stamp t/T = 0.375. The inshot boxes Z correspond to the near-ﬁeld region
+surrounding the LEV and the secondary vorticity structure.
+construction and pressure recovery, indicated by arRMSE, λsolid is expected
+to be at least one order lower than that of λfluid. This is true for the baseline
+λfluid = 0.1, with λsolid = 0.001 that is two orders lower, where the accuracy
+27
+
+PAGE 28
+Figure 10:
+Relative errors (rRMSE) in time for (a,b) x and y velocity components,
+and (c) pressure p predicted by MB-PINN (represented as just MB) and MB-IBM-PINN
+(represented as MB-IBM) models with diﬀerent λfluid and λsolid combinations depicting
+the eﬀect of further residual relaxation.
+Figure 11: Overall eﬀect of relaxation on loss convergence studied for MB-PINN and
+MB-IBM-PINN models, considering diﬀerent λfluid and λsolid values. The combined data
+driven losses LData are presented in comparison with the MB-FNN model in (a), and the
+scaled physics-informed losses LP hy in (b), respectively.
+28
+
+PAGE 29
+of the model almost matches MB-PINN model for same λfluid as shown in
+the relative error plots in ﬁgures 6(a)-(c). This requirement could be because
+relaxation is also implicitly related to choosing a relatively lower proportion
+of collocation points in the region [41]. This is not applicable in the case of
+MB-PINN since the solid region is not included in the formulation. By ﬁxing
+λfluid = 0.001 as in the optimal MB-PINN model, the percentage arRMSE
+blows up even at λsolid = 0.0001 and 0.00001. Given that a signiﬁcantly lower
+λsolid is indeed required to improve the accuracy further, the need for solid
+region losses in MB-IBM-PINN is hence investigated by choosing a limiting
+λsolid = 0 keeping λfluid = 0.001. In this case, the MB-IBM-PINN model gives
+the best performance, matching that of MB-PINN. The arRMSE drastically
+drops as seen in table 5.
+It can also be seen that for the optimal MB-PINN and MB-IBM-PINN
+models, LData (ﬁgure 11(a)) comes closer to that of purely data driven MB-
+FNN model. Whereas, the scaled LP hy are the lowest for both variants of
+PINN at the optimal values of relaxation (see ﬁgure 11(b)). The relative error
+Table 5: Accuracy of MB-PINN and MB-IBM-PINN for diﬀerent relaxation coeﬃcients.
+Best performing models are highlighted in bold-faced fonts.
+Model
+Accuracy
+MB-PINN
+λfluid
+λsolid
+aRMSE
+aMAE
+aR2
+arRMSE (in %)
+1
+-
+2.38e-01
+1.37e-01
+9.23e-01
+22.96
+0.1
+-
+7.64e-02
+4.09e-02
+9.91e-01
+7.27
+0.01
+-
+4.09e-02
+2.28e-02
+9.97e-01
+3.78
+0.001
+-
+3.58e-02
+2.07e-02
+9.98e-01
+3.22
+0.0001
+-
+7.59e-02
+4.87e-02
+9.91e-01
+6.56
+MB-IBM-PINN
+λfluid
+λsolid
+aRMSE
+aMAE
+aR2
+arRMSE (in %)
+1
+1
+0.3.61e-01
+2.22e-01
+8.24e-01
+34.11
+1
+0.1
+2.60e-01
+1.52e-01
+9.04e-01
+24.81
+1
+0.01
+2.25e-01
+1.32e-01
+9.28e-01
+21.56
+1
+0.001
+2.08e-01
+1.19e-01
+9.41e-01
+19.99
+0.1
+1
+2.83e-01
+1.71e-01
+8.85e-01
+25.76
+0.1
+0.1
+1.76e-01
+9.94e-02
+9.54e-01
+16.36
+0.1
+0.01
+1.35e-01
+7.60e-02
+9.73e-01
+12.66
+0.1
+0.001
+9.14e-02
+5.07e-02
+9.87e-01
+8.63
+0.001
+0.001
+4.15e-01
+2.69e-01
+7.27e-01
+32.41
+0.001
+0.0001
+3.27e-01
+2.078e-01
+8.22e-01
+25.91
+0.001
+0.00001
+2.71e-01
+1.719e-01
+8.76e-01
+21.02
+0.001
+0
+3.59e-02
+2.03e-02
+9.98e-01
+3.21
+29
+
+PAGE 30
+in time for velocity reconstruction and pressure recovery are plotted across
+diﬀerent selected levels of λfluid and λsolid for both PINN models in ﬁgures
+10(a)-(c). It is seen that for MB-IBM-PINN, the relative errors in velocity
+reconstruction and pressure recovery closely follow the optimal MB-PINN
+model at all time instants for λfluid = 0.001 and λsolid = 0.
+It is thus seen that MB-IBM-PINN can match the performance of MB-
+PINN under certain combinations of λfluid and λsolid, under the same training
+budget and network architecture. At optimal λfluid and for λsolid = 0, the
+solid region points can be eﬀectively discarded in MB-IBM-PINN, for an
+equivalent performance to MB-PINN. This is because the no-slip boundary
+condition in both the PINN variants is directly enforced through LIB, rather
+than satisﬁed indirectly as in IBM (see section 2.2), where the solid region
+points are required. This also suggests that MB-IBM-PINN might not be
+necessary when one is already aware of the solid body’s position and veloc-
+ity a priori. Moving forward, MB-PINN can be used eﬃciently for pressure
+recovery from velocity data even if obtained from an underlying IBM solver
+whenever the solid body position and velocity is known a priori. MB-PINN
+model is allowed here because the forcing terms and source/sink terms are
+zero in the ﬂuid region and non-zero in the solid region as enforced in LIBvar
+for MB-IBM-PINN. However, there might be scenarios where the solid body/
+moving boundary position and velocity data might not be available a priori.
+This is true for applications where inferring the ﬂow-ﬁeld and the body po-
+sition might be needed only from the wake data or for the prediction of an
+evolving moving boundary inside a closed duct/channel as in biomedical ap-
+plications [67]. In such situations, one might be able to use MB-IBM-PINN
+without a ﬂuid-solid splitting of residual losses, however, an overall physics
+loss relaxation would still need to be invoked.
+Note that the surrogate model in the present study is able to handle the
+immersed moving boundary using the Lagrangian markers and the ﬂuid using
+an Eulerian grid, respectively. The surrogate model with residual relaxation
+performs very well for queries on the high resolution grids and additionally
+recover pressure as a hidden variable. However, the number of data points
+used are still large even with the coarse CI data sets with about 1.328e06
+data points in total. Therefore, given the localised features of the ﬂow-ﬁeld,
+the possibility of a physics based sampling of the data points is explored in
+the next section.
+30
+
+PAGE 31
+5. Improving data eﬃciency through physics-based data sampling
+As mentioned earlier, capturing strong/sharp gradients may become chal-
+lenging in PINNs [38], and hence, physics constraint relaxation was explored
+in section 4. In the baseline MB-PINN model, the secondary vortex struc-
+ture was not resolved accurately while also smudging the LEV as shown in
+ﬁgure 9. This was also reﬂected in the locally high point-wise errors in ﬁg-
+ures 8 (marked in rectangular boxes). These errors were localised around the
+regions of strong LEVs and TEVs which were representative of strong ve-
+locity gradients in the ﬂow-ﬁeld. Many authors proposed adaptive sampling
+strategies to mitigate this [41, 66, 68, 69, 70]. It was noted that the sampling
+of spatial points based on a prior distribution is equivalent to point-wise
+weighting; [41] dealt with PDEs in three dimensions, while [70] proposed a
+deep adaptive sampling based PINNs (DAS-PINNs) for higher dimensional
+PDEs.
+However, the above approaches entail iterative sampling of newer residual
+collocation points (and not data points) to mitigate the training diﬃculty.
+Recently, it was shown in [45] how the loss landscape of PINN becomes
+smoother in the presence of very sparse/coarse simulation/experimental data
+in the bulk, as compared to no data, thereby making PINNs easier to train.
+In the present study, a data-driven approach was thus adopted.
+In fact,
+high number of data points were also used in the optimal MB-PINN model
+identiﬁed in the previous section.
+To improve data-eﬃciency and reduce
+associated data storage requirement, the possibility of using the underlying
+features of the ﬂow-ﬁeld data to train the network for MB-PINN is explored
+in this section.
+Table 6: Data sets generated through vorticity cutoﬀbased sampling.
+Data set
+Sωz
+SNF
+ωz
+NBulk
+Nres
+SData
+CI
+100
+100
+1.2915e06
+1.3062e06
+4.89
+CI-S50
+50
+7.5112e05
+2.85
+CI-S10
+10
+3.1885e05
+1.21
+CI-S5
+5
+2.6481e05
+1.00
+CI-S1
+1
+2.2158e05
+0.84
+CI-S0
+0
+2.1078e05
+0.79
+CI-S0-US10
+0
+10
+2.1074e04
+0.08
+31
+
+PAGE 32
+0
+0. 5
+1. 0
+1. 5
+2. 0
+0
+0. 02
+0. 04
+0. 06
+Figure 12: Vorticity cutoﬀbased undersampling strategy: (a) the selection of strong
+and weak vorticity regions is shown for a representative vorticity snapshot at t/T = 0.0,
+which is characterised by a LEV at the bottom surface, (b)-(h) vorticity cutoﬀbased
+undersampled data locations corresponding to the data sets in table 6, (i, j) relative errors
+in velocity reconstruction, and (k) relative error in recovered pressure.
+Vorticity magnitude levels are good indicators of strong velocity gradients
+and the current study proposes a data eﬃcient vorticity cutoﬀbased under-
+sampling approach. Here a vorticity cutoﬀω∗
+z is chosen such that the key
+features can be retained locally while the regions of low vorticity are under-
+sampled. The vorticity ﬁelds are computed from the velocity data using a sec-
+ond order central-diﬀerence scheme. Once the vorticity ﬁelds are obtained, a
+reasonable absolute vorticity cutoﬀvalue of |ω∗
+z| = 1.0 is chosen. For each vor-
+ticity snapshot, only those N|ωz|≥|ω∗z| ﬂuid points corresponding to |ωz|≥|ω∗
+z|
+are ﬁrst retained, which correspond to the regions of key primary and sec-
+ondary vortex structures (see ﬁgure 12(a)). Out of the remaining N|ωz|<|ω∗z|
+32
+
+PAGE 33
+Table 7: Accuracy details of MB-PINN models for diﬀerent levels of vorticity cutoﬀbased
+undersampling. If not mentioned speciﬁcally, λfluid is taken as λfluid = 0.1.
+Data base
+Sωz(in %)
+aRMSE
+aMAE
+aR2
+arRMSE (in %)
+CI
+100
+7.64e-02
+4.09e-02
+9.91e-01
+7.27
+CI-S50
+50
+7.02e-02
+3.93e-02
+9.92e-01
+6.55
+CI-S10
+10
+6.79e-02
+3.99e-02
+9.92e-01
+6.29
+CI-S5
+5
+5.01e-02
+2.99e-02
+9.96e-01
+4.82
+CI-S1
+1
+5.41e-02
+3.47e-02
+9.95e-01
+5.01
+CI-S0
+0
+5.11e-02
+3.30e-02
+9.96e-01
+4.83
+CI-S0-US10 (SNF
+ωz
+= 10%)
+0
+9.6e-02
+4.98e-02
+9.87e-01
+9.90
+CI-S5(λfluid = 0.01)
+5
+3.59e-02
+2.25e-02
+9.97e-01
+3.22
+CI-S5 (λfluid = 0.001)
+5
+4.78e-02
+2.67e-02
+9.96e-01
+4.77
+ﬂuid points corresponding to |ωz|< |ω∗
+z|, a randomly undersampled set of
+Nsample
+|ωz|<|ω∗z| points based on a percentage sampling ratio, Sωz =
+Nsample
+|ωz|<|ω∗z|
+N|ωz|<|ω∗z|
+×100
+is constructed and combined with the earlier retained data points.
+Note
+that |ω∗
+z| does not always need to be 1.0, this may take a diﬀerent value
+for a diﬀerent ﬂow problem and should be selected based on the ﬂow-ﬁeld
+vorticity levels of the speciﬁc problem of interest.
+In the present study,
+Sωz = 100%, 50%, 10%, 5%, 1% and 0% are considered. For the extreme case
+Sωz = 0%, strong vorticity points in the near-ﬁeld (NF) are further under-
+sampled with a sampling ratio deﬁned by, SNF
+ωz
+=
+Nsample
+|ωz|>|ω∗z|
+N|ωz|>|ω∗z|
+× 100, such that
+SNF
+ωz
+= 10%. The spatial resolutions of the undersampled data sets are pre-
+sented at a representative time stamp in ﬁgures 12(b)-(h). For each Sωz, the
+corresponding data sets are generated (see table 6) with the same number of
+temporal snapshots as in the CI data set. The resultant models are tested on
+Ref-ALE for pressure recovery and Ref-IBM for velocity reconstruction. For
+all the cases considered here, velocity data on the boundaries, Γr
+inlet, Γr
+upper
+and Γr
+lower (depicted by black marker points in ﬁgures 12(b)-(h)), are also
+used during the training step, along with the N|ωz|≥|ω∗z| and Nsample
+|ωz|<|ω∗z| points.
+To understand the eﬀectiveness of the vorticity based undersampling, the
+MB-PINN models are ﬁrst trained with the diﬀerent data sets mentioned in
+table 6 for λfluid = 0.1. Here, Sωz = 100% and λfluid = 0.1 corresponds
+to the baseline MB-PINN model discussed in section 4. The detailed error
+measures are presented in table 7. It is observed that, all the undersampled
+cases except the extreme case of CI-S0-US10, perform better in terms of
+33
+
+PAGE 34
+the arRMSE compared to the baseline MB-PINN. With λfluid = 0.1, the
+best results are obtained for Sωz = 5%, with an overall arRMSE of 4.82%
+which is slightly higher than the earlier reported best case of λfluid = 0.001
+(without vorticity cutoﬀbased undersampling) in table 5 with an arRMSE of
+3.217%. Next, keeping Sωz = 5% ﬁxed, as λfluid is reduced to 0.01, arRMSE
+again becomes comparable to that of λfluid = 0.001 in table 5, that too
+with only SData = 1.00% for the CI-S5 data set as opposed to 4.89% in the
+case of the CI data set. The results for λfluid = 0.001 are also reasonably
+good at Sωz = 5%. However, the MB-PINN model demonstrates the best
+performance for λfluid = 0.01 and Sωz = 5%.
+Even in the snapshot-wise rRMSE plots for velocity reconstruction (ﬁg-
+Figure 13: Loss convergence plots for select MB-PINN models considering diﬀerent levels
+of vorticity undersampling combined with residual relaxation: (a) Ldata with that of the
+best MB-FNN model, and (b) scaled LP hy. Unless otherwise speciﬁed, λfluid = 0.1 by
+default.
+Convergence of individual loss components for the optimal MB-PINN models
+with (c) λfluid = 0.001, Sωz = 100%, and (d) λfluid = 0.01, Sωz = 5%.
+34
+
+PAGE 35
+ures 12(i) and 12(j)) and pressure recovery (ﬁgure 12(k)), it is seen that
+λfluid = 0.01 and Sωz = 5% case performs the best overall. Interestingly,
+for the extreme case of Sωz = 0% and for SNF
+ωz
+= 10%, although the relative
+velocity reconstruction errors worsen (ﬁgures 12(i) and 12(j)), the relative
+pressure errors have not as much and are contained below 15% (ﬁgure 12(k)).
+This indicates that even with SData = 0.08% with respect to Ref-IBM, MB-
+PINN is still able to recover pressure with reasonable accuracy. Note that
+both physics loss weighting and vorticity cutoﬀbased sampling contribute
+towards relaxation of the physics constraints. When both are employed to-
+gether, a relatively higher value of λfluid = 0.01 is found to be suﬃcient to
+match the best model performance.
+Hence, it is possible to leverage the underlying ﬂow features to improve
+data eﬃciency, while maintaining the expressivity. This is also conﬁrmed
+by the loss convergence plots in ﬁgure 13. It can be clearly seen how the
+combined data-driven losses LData for Sωz = 5% with λfluid = 0.01, 0.001
+are closer to that of MB-FNN model in ﬁgure 13(a) and correspondingly the
+scaled LP hy are lowest in ﬁgure 13(b). The loss convergence of individual
+loss components for the best MB-PINN models in the relaxation and under-
+sampling experiments are presented in ﬁgures 13(c) and 13(d). Although the
+losses are slightly higher for the undersampled case, the order of convergence
+is still similar for both the optimal models considered.
+From the point of view of a ﬂuid dynamicist, the accuracy of the pre-
+diction of the key vortex structures are of interest. To this end, ﬂow-ﬁeld
+measures, such as the circulation of the LEV (ΓLEV ), self-induced velocity
+(Udipole) of the ﬁrst and the second dipoles in the wake are computed here.
+Errors in the predicted and derived quantities, ΓLEV and Udipole are good
+indicators of how well the primary vortex structures have been resolved by
+the surrogate models. Given a uniform grid of cell size dx = dy, and the vor-
+ticity ωz at any cell center, the calculation of LEV circulation ΓLEV within
+the bounding box surrounding the LEV is given by
+ΓLEV =
+NLEV
+X
+i=1
+ωi
+zdxdy,
+(33)
+where, NLEV corresponds to the number of grid points in a bounding box
+containing the LEV. Also, the self induced velocity of a dipole A-B can be
+35
+
+PAGE 36
+calculated as
+Udipole =
+Γavg
+2πξAB
+,
+where,
+(34)
+Γavg = 1
+2(|ΓA|+|ΓB|),
+and,
+(35)
+ξAB =
+p
+(xB −xA)2 + (yB −yA)2.
+(36)
+Here, A and B indicate successive vortex cores that together form a dipole in
+the trailing-wake, with corresponding circulations ΓA and ΓB, respectively.
+The dipoles are marked by the two rectangular boxes in the wake; see ﬁg-
+ure 14(a). ξAB is the distance between the centers of vortices A and B with
+Table 8: Accuracy of the best MB-PINN models in comparison with purely data driven
+MB-FNN model and the baseline MB-PINN model.
+Model
+Accuracy
+MB-FNN
+RMSE
+MAE
+R2
+rRMSE
+u
+5.8e-03
+2.1e-03
+9.999e-01
+0.51
+v
+6.5e-03
+2.3e-03
+9.998e-01
+1.31
+λfluid = 0.1 (Baseline)
+MB-PINN
+RMSE
+MAE
+R2
+rRMSE
+u
+2.7e-02
+1.1e-02
+9.994e-01
+2.41
+v
+3.0e-02
+1.2e-02
+9.961e-01
+6.01
+p
+1.7e-01
+1.0e-01
+9.781e-01
+13.41
+λfluid = 0.001
+MB-PINN
+RMSE
+MAE
+R2
+rRMSE
+u
+9.6e-03
+3.8e-03
+9.999e-01
+0.84
+v
+8.3e-03
+3.3e-03
+9.997e-01
+1.67
+p
+8.9e-02
+5.5e-01
+9.943e-01
+7.14
+λfluid = 0.01, Sωz = 5%
+MB-PINN
+RMSE
+MAE
+R2
+rRMSE
+u
+8.6e-03
+4.9e-03
+9.999e-01
+0.75
+v
+8.2e-03
+4.7e-03
+9.997e-01
+1.64
+p
+9.1e-02
+5.8e-02
+9.938e-01
+7.28
+36
+
+PAGE 37
+(xA, yA) and (xB, yB) being the respective center coordinates. For more de-
+tails on the calculation of the above measures, one can refer to our earlier
+study [64]. Here, the above ﬂow-ﬁeld measures are calculated at a typical
+test time instant, t/T = 0.375, which was unseen during the training. The
+results are presented qualitatively in ﬁgure 14 and quantitatively in table 9.
+It is observed that undersampling combined with relaxation (Sωz = 5%,
+λfluid = 0.01) improves the LEV resolution and captures the other vortex
+structures remarkably well.
+While this is achieved, the data eﬃciency as
+compared to the optimal MB-PINN model obtained in the relaxation study,
+is also maintained. Notably, all the models predicted the vortex centers ex-
+actly at the locations of the respective true data. The primary and secondary
+vortex structures and the shear layers are resolved better compared to the
+baseline model in ﬁgure 14(c), either when the residuals are just further re-
+Figure 14: Comparison of vorticity contours (a) obtained from IBM data with the pre-
+dictions of MB-PINN models in (b)-(l) for diﬀerent λfluid and Sωz at a typical test time
+stamp t/T = 0.375. The dotted boxes indicate the regions of strong LEV and vortex
+dipoles. The base line MB-PINN model prediction in (c) is highlighted by a blue bound-
+ing box, whereas, the best MB-PINN model predictions are highlighted by a red bounding
+box in (f), and (l), respectively.
+37
+
+PAGE 38
+Table 9: Percentage errors ǫ# in predicting LEV circulation ΓLEV , self induced dipole
+velocity Udipole for the ﬁrst two dipoles in the wake at a typical test time stamp t/T =
+0.375, for MB-PINN models. Here, # = ΓLEV , U 1, U 2. The true values of the derived
+quantities are ΓLEV = 1.450, U 1
+dipole = 0.394, and U 2
+dipole = 0.379.
+Model
+ǫΓLEV
+ǫU1
+ǫU2
+Relaxation study (diﬀerent λfluid)
+λfluid = 1
+41.006
+0.761
+0.264
+0.1
+7.994
+0.309
+0.248
+0.01
+1.033
+0.129
+0.051
+0.001
+0.258
+0.175
+0.047
+0.0001
+0.758
+0.132
+0.043
+Undersampling study (diﬀerent Sωzin %))
+Sωz = 50
+10.425
+0.397
+0.244
+10
+8.139
+0.585
+0.188
+5
+1.381
+0.013
+0.018
+1
+1.968
+0.105
+0.003
+0
+1.093
+0.016
+0.149
+0, SNF
+ωz
+= 10
+3.001
+0.399
+0.031
+5, λfluid = 0.01
+0.073
+0.009
+0.051
+5, 0.001
+0.149
+0.079
+0.024
+laxed (ﬁgure 14(f)) or when relaxed and combined with the selective vorticity
+based sampling strategy (ﬁgure 14(l)).
+On comparing the test predictions obtained from the optimal MB-PINN
+models (ﬁgures 15(a)-(c)), one can see that even the secondary structure has
+been captured accurately at time stamp previously unseen by the network
+during training. The point-wise normalised errors in pressure in the vicinity
+of the LEV (as seen in the boxes B1 in ﬁgures 15(b)-(c)) are slightly worse
+than that of λfluid = 0.001 and Sωz = 100% (as seen in the boxes B2 in
+ﬁgures 15(b)-(c)). In the velocity and pressure slices (see ﬁgures 16(a)-(c))
+taken at x/c = 0.0c, for the test time stamp t/T = 0.375, queried on the
+CI grid it is seen that the optimal models obtained in the relaxation and
+undersampling experiments are equivalent and closely match the true data.
+Moreover it can be seen in the insets near the boundary D1 in ﬁgure 16(a),
+and D4 in ﬁgure 16(b) that the no-slip velocity boundary condition is closely
+satisﬁed for the optimal MB-PINN models.
+As seen in ﬁgure 16(c), the
+optimal models are very close to that of the true data in pressure recovery
+38
+
+PAGE 39
+Figure 15: Comparison of (a) true IBM velocity and ALE pressure with the (b) predic-
+tions obtained from best MB-PINN models for a testing time stamp t/T = 0.375, and (c)
+corresponding maximum value normalised point wise absolute error contours. Here, the
+rectangular boxes in (b) and (c) representing the near-ﬁeld region in (a) marked by B1
+correspond to λfluid with Sωz = 100% while that of B2 correspond to λfluid = 0.01 with
+Sωz = 5%.
+while for λfluid = 0.0001, it breaks down away from the solid boundary. In
+the slices of velocity (inshots D11-D14 of ﬁgures 16(d) and 16(e)) taken at a
+far ﬁeld location x/c = 1.5c from the foil center, all the models are more or
+less similar in velocity reconstruction. Whereas, slight diﬀerences are seen
+in pressure recovery (as seen in insets D13 and D14 of ﬁgure 16(f)) across
+optimal and sub optimal cases though it still follows the overall trend of the
+true data. Stark diﬀerences are observed only in the near-ﬁeld region across
+parameters. However, it is still remarkable considering that the model was
+trained using an undersampling approach with about 20% of data points
+39
+
+PAGE 40
+Figure 16: Velocity and pressure slices for a test time stamp t/T = 0.375 queried on the
+CI grid for diﬀerent values of relaxation and vorticity undersampling. The obtained slices
+are compared with interpolated IBM velocity and ALE pressure data for a slice passing
+through, (a)-(c) the centre of the foil at x/c = 0.0c where the rectangular region marked
+by a gray patch represents the solid body and (d)-(f) with slices at a far ﬁeld location
+x/c = 1.5c. The zoomed inshots are presented using the correspondingly labeled close up
+shots D1-D14
+compared to the CI data set and about 1% to that of Ref-IBM, while still
+maintaining an equivalent level of performance.
+Owing to the localised nature of the strong velocity gradients in the ﬂow-
+ﬁeld, the vorticity cutoﬀbased data sampling leads to reasonable data eﬃ-
+ciency (requires a signiﬁcantly less number of data points for training), while
+maintaining the expressivity of the PINN model. There is almost a 5 times
+decrease in the data requirement for the optimal combination of λfluid = 0.01
+and Sωz = 5%. Even at Sωz < 5%, while reasonable accuracy level can still
+be obtained. It is also envisioned that, by training eﬃcient PINN models on
+reduced snapshot domains of interest which have data points stored in an
+undersampled manner when the solver writes the data, one could potentially
+obtain huge savings on the memory as well. For a typical example calculation
+for the present problem, we observed the memory requirement per snapshot
+40
+
+PAGE 41
+to go down by two orders of magnitude.
+6. Summary and conclusions
+An immersed boundary aware (body non conformal/ hybrid Lagrange-
+Eulerian) surrogate modeling framework has been proposed here for pressure
+recovery and velocity reconstruction in the unsteady ﬂow-ﬁeld past a ﬂap-
+ping body at low Reynolds number. Physics informed neural networks are
+chosen as the prospective candidates. Taking inspiration from the immersed
+boundary method, the present framework considers a background Eulerian
+grid with the moving body immersed in it . This framework removes the
+limitations of case speciﬁc computational domain transformations to body
+attached frame of reference. Under the IBA framework, two formulations
+of PINNs, MB-PINN and MB-IBM-PINN have been presented based on the
+standard Navier-Stokes equations and IBM based modiﬁed formulation of
+the Navier-Stokes equations, respectively. The present problem encompasses
+key characteristics of the ﬂows past moving bodies: strong vortices with lo-
+calised regions of strong gradients and time varying ﬂow behaviour.
+The
+above mentioned characteristics pose challenges while training for PINNs in
+general.
+In the present work, the MB-PINN and MB-IBM-PINN models are specif-
+ically evaluated for velocity reconstruction and pressure ﬁeld recovery as a
+hidden variable. To improve the model predictions under a ﬁxed budget, a
+multi-part physics loss weighting strategy has been adopted. It was discussed
+how, in the case where the solid body position and velocity is known a pri-
+ori, It has been observed that the MB-PINN approach is quite reliable where
+the solid body data points are discarded.
+However, MB-IBM-PINN with
+a suitable relative weighting of the solid region residuals, can also perform
+equally well in terms of the data-driven loss components. MB-PINN out-
+performs MB-IBM-PINN in terms of computational time per iteration due
+to a relatively larger computational graph in the case of the latter. Given a
+ﬁxed computational training budget, it has also been explored if the localised
+errors corresponding to the strong ﬂow-ﬁeld gradients in the vicinity of the
+solid body can be minimised and if the error minimisation is possible with
+fewer data points. Towards this, a physics-based vorticity cut-oﬀsampling
+strategy is adopted since the locations with strong vorticity levels are indi-
+cators of strong gradients. Despite the test data set being generated from a
+completely diﬀerent CFD solver, the best proposed MB-PINN and MB-IBM-
+41
+
+PAGE 42
+PINN models exhibit remarkable performance in pressure recovery. It is also
+observed that an accurate pressure recovery is obtained irrespective of the
+decrease in the overall bulk data points in the training data set. Hence, it
+is envisioned that when bulk data is available, a combination of loss compo-
+nents weighting with a physics based vorticity cut-oﬀundersampling should
+be employed.
+Although the strategies presented here require hand tuning, recent ad-
+vancements in the PINNs such as adaptive training, residual collocation sam-
+pling and loss balancing methodologies could be employed in conjunction.
+This would limit human intervention during training while also reducing the
+number of runs, making the surrogate framework scalable. It would also be
+of interest to consider ﬂow or kinematic parameters as additional network
+inputs and test the generalisability of the model on some unseen parametric
+instances enabling parametric diﬀerentiable surrogates.
+References
+[1] J. Lai, M. Platzer, Jet characteristics of a plunging airfoil, AIAA journal
+37 (12) (1999) 1529–1537.
+[2] D. D. Chin, D. Lentink, Flapping wing aerodynamics: from insects to
+vertebrates, Journal of Experimental Biology 219 (7) (2016) 920–932.
+[3] C. Bose, S. Gupta, S. Sarkar, Transition to chaos in the ﬂow-induced
+vibration of a pitching–plunging airfoil at low reynolds numbers: Ruelle–
+Takens–Newhouse scenario, International Journal of Non-Linear Me-
+chanics 109 (2019) 189–203.
+[4] C. Xie, N. Gao, Y. Meng, Y. Wu, C. Yang, A review of bird-like ﬂapping
+wing with high aspect ratio, Chinese Journal of Aeronautics (2022).
+[5] Q. Xiao, Q. Zhu, A review on ﬂow energy harvesters based on ﬂapping
+foils, Journal of ﬂuids and structures 46 (2014) 174–191.
+[6] J. Sarrate, A. Huerta, J. Donea, Arbitrary Lagrangian–Eulerian formu-
+lation for ﬂuid–rigid body interaction, Computer Methods in Applied
+Mechanics and Engineering 190 (24-25) (2001) 3171–3188.
+[7] C. Farhat, P. Geuzaine, C. Grandmont, The discrete geometric conser-
+vation law and the nonlinear stability of ALE schemes for the solution
+42
+
+PAGE 43
+of ﬂow problems on moving grids, Journal of Computational Physics
+174 (2) (2001) 669–694.
+[8] C. S. Peskin, The immersed boundary method, Acta numerica 11 (2002)
+479–517.
+[9] J. Kim, D. Kim, H. Choi, An immersed-boundary ﬁnite-volume method
+for simulations of ﬂow in complex geometries, Journal of computational
+physics 171 (1) (2001) 132–150.
+[10] R. Mittal, G. Iaccarino, Immersed boundary methods, Annu. Rev. Fluid
+Mech. 37 (2005) 239–261.
+[11] S. L. Brunton, B. R. Noack, P. Koumoutsakos, Machine learning for
+ﬂuid mechanics, Annual Review of Fluid Mechanics 52 (2020) 477–508.
+[12] M. Raissi, A. Yazdani, G. E. Karniadakis, Hidden ﬂuid mechanics: A
+Navier-Stokes informed deep learning framework for assimilating ﬂow
+visualization data, arXiv preprint arXiv:1808.04327 (2018).
+[13] S. Pawar, S. E. Ahmed, O. San, A. Rasheed, Data-driven recovery of
+hidden physics in reduced order modeling of ﬂuid ﬂows, Physics of Fluids
+32 (3) (2020) 036602.
+[14] T. L. Daniel, Unsteady aspects of aquatic locomotion, American Zoolo-
+gist 24 (1) (1984) 121–134.
+[15] J. O. Dabiri, S. Bose, B. J. Gemmell, S. P. Colin, J. H. Costello, An
+algorithm to estimate unsteady and quasi-steady pressure ﬁelds from
+velocity ﬁeld measurements, Journal of Experimental Biology 217 (3)
+(2014) 331–336.
+[16] X. Liu, J. Katz, Vortex-corner interactions in a cavity shear layer elu-
+cidated by time-resolved measurements of the pressure ﬁeld, Journal of
+Fluid Mechanics 728 (2013) 417–457.
+[17] A. Pirnia, J. McClure, S. Peterson, B. Helenbrook, B. Erath, Estimating
+pressure ﬁelds from planar velocity data around immersed bodies; a
+ﬁnite element approach, Experiments in Fluids 61 (2) (2020) 1–16.
+43
+
+PAGE 44
+[18] J. Lee, J. Kim, H. Choi, K.-S. Yang, Sources of spurious force oscillations
+from an immersed boundary method for moving-body problems, Journal
+of computational physics 230 (7) (2011) 2677–2695.
+[19] D. Majumdar, C. Bose, S. Sarkar, Capturing the dynamical transitions
+in the ﬂow-ﬁeld of a ﬂapping foil using immersed boundary method,
+Journal of Fluids and Structures 95 (2020) 102999.
+[20] M. Balajewicz, C. Farhat, Reduction of nonlinear embedded boundary
+models for problems with evolving interfaces, Journal of Computational
+Physics 274 (2014) 489–504.
+[21] W. Kim, H. Choi, Immersed boundary methods for ﬂuid-structure in-
+teraction: A review, International Journal of Heat and Fluid Flow 75
+(2019) 301–309.
+[22] R. Vinuesa, S. L. Brunton, Enhancing computational ﬂuid dynamics
+with machine learning, Nature Computational Science 2 (6) (2022) 358–
+366.
+[23] R. Vinuesa, S. Brunton, Emerging trends in machine learning for com-
+putational ﬂuid dynamics, arXiv preprint arXiv:2211.15145 (2022).
+[24] S. Cheng, C. Quilodran-Casas, S. Ouala, A. Farchi, C. Liu, P. Tandeo,
+R. Fablet, D. Lucor, B. Iooss, J. Brajard, D. Xiao, T. Janjic, W. Ding,
+Y. Guo, A. Carrassi, M. Bocquet, R. Arcucci, Machine learning with
+data assimilation and uncertainty quantiﬁcation for dynamical systems:
+a review, IEEE/CAA J. Autom. Sinica 10 (6) (2023).
+[25] J. Willard, X. Jia, S. Xu, M. Steinbach, V. Kumar, Integrating scien-
+tiﬁc knowledge with machine learning for engineering and environmental
+systems, ACM Computing Surveys 55 (4) (2022) 1–37.
+[26] G. E. Karniadakis, I. G. Kevrekidis, L. Lu, P. Perdikaris, S. Wang,
+L. Yang, Physics-informed machine learning, Nature Reviews Physics
+3 (6) (2021) 422–440.
+[27] S. Cuomo, V. S. Di Cola, F. Giampaolo, G. Rozza, M. Raissi, F. Piccialli,
+Scientiﬁc machine learning through physics–informed neural networks:
+where we are and what’s next, Journal of Scientiﬁc Computing 92 (3)
+(2022) 88.
+44
+
+PAGE 45
+[28] S. El Garroussi, S. Ricci, M. De Lozzo, N. Goutal, D. Lucor, Tackling
+random ﬁelds non-linearities with unsupervised clustering of polyno-
+mial chaos expansion in latent space: application to global sensitivity
+analysis of river ﬂooding, Stochastic Environmental Research and Risk
+Assessment 36 (3) (2022) 693–718.
+[29] B. X. Nony, M. C. Rochoux, T. Jaravel, D. Lucor, Reduced-order mod-
+eling for parameterized large-eddy simulations of atmospheric pollutant
+dispersion, Stochastic Environmental Research and Risk Assessment
+37 (6) (2023) 2117–2144.
+[30] M. Raissi, P. Perdikaris, G. E. Karniadakis, Physics-informed neural
+networks: A deep learning framework for solving forward and inverse
+problems involving nonlinear partial diﬀerential equations, Journal of
+Computational Physics 378 (2019) 686–707.
+[31] I. Goodfellow, Y. Bengio, A. Courville, Deep learning, MIT press, 2016.
+[32] M. Raissi, Z. Wang, M. S. Triantafyllou, G. E. Karniadakis, Deep learn-
+ing of vortex-induced vibrations, Journal of Fluid Mechanics 861 (2019)
+119–137.
+[33] M. Raissi, A. Yazdani, G. E. Karniadakis, Hidden ﬂuid mechanics:
+Learning velocity and pressure ﬁelds from ﬂow visualizations, Science
+367 (6481) (2020) 1026–1030.
+[34] A. G. Baydin, B. A. Pearlmutter, A. A. Radul, J. M. Siskind, Automatic
+diﬀerentiation in machine learning: a survey, The Journal of Machine
+Learning Research 18 (1) (2017) 5595–5637.
+[35] M. Abadi, P. Barham, J. Chen, Z. Chen, A. Davis, J. Dean, M. Devin,
+S. Ghemawat, G. Irving, M. Isard, et al., Tensorﬂow: A system for
+large-scale machine learning, 2016, pp. 265–283.
+[36] A. Paszke, S. Gross, F. Massa, A. Lerer, J. Bradbury, G. Chanan,
+T. Killeen, Z. Lin, N. Gimelshein, L. Antiga, et al., Pytorch: An imper-
+ative style, high-performance deep learning library, Advances in neural
+information processing systems 32 (2019).
+[37] J.
+Bradbury,
+R.
+Frostig,
+P.
+Hawkins,
+M.
+J.
+John-
+son,
+C.
+Leary,
+D.
+Maclaurin,
+G.
+Necula,
+A.
+Paszke,
+45
+
+PAGE 46
+J.
+VanderPlas,
+S.
+Wanderman-Milne,
+Q.
+Zhang,
+JAX: composable transformations of Python+NumPy programs
+(2018).
+URL http://github.com/google/jax
+[38] S. Wang, Y. Teng, P. Perdikaris, Understanding and mitigating gradient
+ﬂow pathologies in physics-informed neural networks, SIAM Journal on
+Scientiﬁc Computing 43 (5) (2021) A3055–A3081.
+[39] A. Krishnapriyan, A. Gholami, S. Zhe, R. Kirby, M. W. Mahoney, Char-
+acterizing possible failure modes in physics-informed neural networks,
+Advances in Neural Information Processing Systems 34 (2021) 26548–
+26560.
+[40] X. Jin, S. Cai, H. Li, G. E. Karniadakis, NSFnets (Navier-Stokes ﬂow
+nets): Physics-informed neural networks for the incompressible Navier-
+Stokes equations, Journal of Computational Physics 426 (2021) 109951.
+[41] C. Wu, M. Zhu, Q. Tan, Y. Kartha, L. Lu, A comprehensive study of
+non-adaptive and residual-based adaptive sampling for physics-informed
+neural networks, arXiv preprint arXiv:2207.10289 (2022).
+[42] A. D. Jagtap, E. Kharazmi, G. E. Karniadakis, Conservative physics-
+informed neural networks on discrete domains for conservation laws:
+Applications to forward and inverse problems, Computer Methods in
+Applied Mechanics and Engineering 365 (2020) 113028.
+[43] M. Penwarden, A. D. Jagtap, S. Zhe, G. E. Karniadakis, R. M. Kirby,
+A uniﬁed scalable framework for causal sweeping strategies for physics-
+informed neural networks (pinns) and their temporal decompositions,
+arXiv preprint arXiv:2302.14227 (2023).
+[44] K. Shukla, M. Xu, N. Trask, G. E. Karniadakis, Scalable algorithms for
+physics-informed neural and graph networks, Data-Centric Engineering
+3 (2022) e24.
+[45] V. Gopakumar, S. Pamela, D. Samaddar, Loss landscape engineering
+via data regulation on pinns, arXiv preprint arXiv:2205.07843 (2022).
+46
+
+PAGE 47
+[46] D. Lucor, A. Agrawal, A. Sergent, Simple computational strategies
+for more eﬀective physics-informed neural networks modeling of turbu-
+lent natural convection, Journal of Computational Physics 456 (2022)
+111022.
+[47] S. Wang, P. Perdikaris, Deep learning of free boundary and stefan prob-
+lems, Journal of Computational Physics 428 (2021) 109914.
+[48] A. B. Buhendwa, S. Adami, N. A. Adams, Inferring incompressible two-
+phase ﬂow ﬁelds from the interface motion using physics-informed neural
+networks, Machine Learning with Applications 4 (2021) 100029.
+[49] Q. Yang, Y. Yang, T. Cui, Q. He, FDM-PINN: Physics-informed neural
+network based on ﬁctitious domain method, International Journal of
+Computer Mathematics (just-accepted) (2021) 1.
+[50] X.-D. Bai, W. Zhang, Machine learning for vortex induced vibration in
+turbulent ﬂow, Computers & Fluids 235 (2022) 105266.
+[51] H. Tang, Y. Liao, H. Yang, L. Xie, A transfer learning-physics informed
+neural network (TL-PINN) for vortex-induced vibration, Ocean Engi-
+neering 266 (2022) 113101.
+[52] Y. Huang, Z. Zhang, X. Zhang, A direct-forcing immersed boundary
+method for incompressible ﬂows based on physics-informed neural net-
+work, Fluids 7 (2) (2022) 56.
+[53] M. A. Calicchia, R. Mittal, J.-H. Seo, R. Ni, Reconstructing the pressure
+ﬁeld around swimming ﬁsh using a physics-informed neural network,
+Journal of Experimental Biology 226 (8) (2023) jeb244983.
+[54] G. C. Lewin, H. Haj-Hariri, Modelling thrust generation of a two-
+dimensional heaving airfoil in a viscous ﬂow, Journal of Fluid Mechanics
+492 (2003) 339.
+[55] M. S. U. Khalid, I. Akhtar, H. Dong, N. Ahsan, X. Jiang, B. Wu, Bi-
+furcations and route to chaos for ﬂow over an oscillating airfoil, Journal
+of Fluids and Structures 80 (2018) 262–274.
+[56] C. L. Shah, D. Majumdar, S. Sarkar, Performance enhancement of an
+immersed boundary method based FSI solver using OpenMP, in: Annual
+CFD Symposium, NAL, Bangalore, 2019.
+47
+
+PAGE 48
+[57] H. Jasak, A. Jemcov, Z. Tukovic, et al., OpenFOAM: A c++ library
+for complex physics simulations, in: International workshop on coupled
+methods in numerical dynamics, Vol. 1000, IUC Dubrovnik Croatia,
+2007, pp. 1–20.
+[58] S. Cai, Z. Mao, Z. Wang, M. Yin, G. E. Karniadakis, Physics-informed
+neural networks (PINNs) for ﬂuid mechanics: A review, Acta Mechanica
+Sinica (2022) 1–12.
+[59] D. P. Kingma, J. Ba, ADAM: A method for stochastic optimization
+(2014). arXiv:1412.6980.
+[60] A. A. Heydari, C. A. Thompson, A. Mehmood, SoftAdapt: Techniques
+for adaptive loss weighting of neural networks with multi-part loss func-
+tions, arXiv preprint arXiv:1912.12355 (2019).
+[61] R. Bischof, M. Kraus, Multi-objective loss balancing for physics-
+informed deep learning, arXiv preprint arXiv:2110.09813 (2021).
+[62] M. F. Platzer, K. D. Jones, J. Young, J. C. Lai, Flapping wing aerody-
+namics: progress and challenges, AIAA journal 46 (9) (2008) 2136–2149.
+[63] C. Bose, S. Sarkar, Investigating chaotic wake dynamics past a ﬂapping
+airfoil and the role of vortex interactions behind the chaotic transition,
+Physics of ﬂuids 30 (4) (2018) 047101.
+[64] D. Majumdar, C. Bose, S. Sarkar, Transition boundaries and an order-
+to-chaos map for the ﬂow ﬁeld past a ﬂapping foil, Journal of Fluid
+Mechanics 942 (2022) A40.
+[65] K. Fukami, K. Fukagata, K. Taira, Super-resolution reconstruction of
+turbulent ﬂows with machine learning, Journal of Fluid Mechanics 870
+(2019) 106–120.
+[66] T. N. K. Nguyen, T. Dairay, R. Meunier, C. Millet, M. Mougeot,
+Fixed-budget online adaptive mesh learning for physics-informed neu-
+ral networks. towards parameterized problem inference, arXiv preprint
+arXiv:2212.11776 (2022).
+[67] F. F. Weller, A free boundary problem modeling thrombus growth:
+model development and numerical simulation using the level set method,
+Journal of mathematical biology 61 (2010) 805–818.
+48
+
+PAGE 49
+[68] Z. Gao, L. Yan, T. Zhou, Failure-informed adaptive sampling for pinns,
+arXiv preprint arXiv:2210.00279 (2022).
+[69] W. Peng, W. Zhou, X. Zhang, W. Yao, Z. Liu, RANG: A residual-based
+adaptive node generation method for physics-informed neural networks,
+arXiv preprint arXiv:2205.01051 (2022).
+[70] K. Tang, X. Wan, C. Yang, DAS-PINNs: A deep adaptive sampling
+method for solving high-dimensional partial diﬀerential equations, Jour-
+nal of Computational Physics 476 (2023) 111868.
+49

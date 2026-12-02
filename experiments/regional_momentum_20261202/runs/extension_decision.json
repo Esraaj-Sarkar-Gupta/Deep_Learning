@@ -1,0 +1,8 @@
+{
+  "extend": true,
+  "log_score_slopes": {
+    "uniform": -0.027590265050311476,
+    "wake_weighted": -0.0308649893246292
+  },
+  "test_access": false
+}

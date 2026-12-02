@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "visible_hidden_partition": true,
+  "split_disjoint": true,
+  "all_methods_same_points_per_comparison": true,
+  "weights_match_pre_scoring_locks": true,
+  "hidden_samples": 5120,
+  "nonsensor_samples": 96006400,
+  "ridge_full_field_not_claimed": true
+}

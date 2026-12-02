@@ -1,0 +1,9 @@
+{
+  "m0_beats_interpolation_v": false,
+  "m2_beats_interpolation_v": false,
+  "m2_beats_m0_v": true,
+  "primary": "vertical velocity on all withheld intermediate timestamps and common fluid scoring nodes",
+  "matched_total_updates": 1200,
+  "converged": false,
+  "pressure_reference_available": false
+}

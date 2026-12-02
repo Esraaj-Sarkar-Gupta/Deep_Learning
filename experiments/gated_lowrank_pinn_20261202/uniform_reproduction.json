@@ -1,0 +1,5 @@
+{
+  "segment0_state_exact": true,
+  "segment1_state_exact": true,
+  "batch_stream_hashes_equal_previous": true
+}

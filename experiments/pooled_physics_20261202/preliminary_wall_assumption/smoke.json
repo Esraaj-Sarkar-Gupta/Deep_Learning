@@ -1,0 +1,12 @@
+{
+  "permutation_max_delta": 7.450580596923828e-09,
+  "hidden_target_mutation_delta": 0.0,
+  "parameter_count": 2482,
+  "status": "passed",
+  "analytic_divergence_max": 0.0,
+  "wall_level_max_error": 4.76837158203125e-07,
+  "wall_velocity_fd_max_error": 4.231929779052734e-06,
+  "decoder_divergence_fd_max_error": 5.532172508537769e-05,
+  "physics_parameter_gradients": true,
+  "context_fixed_in_coordinate_derivative": true
+}

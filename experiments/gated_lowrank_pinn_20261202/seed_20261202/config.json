@@ -1,0 +1,47 @@
+{
+  "seed": 20261202,
+  "budget": 12000,
+  "updates_per_segment": 6000,
+  "rank": 16,
+  "decoder_width": 32,
+  "base_trainable": true,
+  "initialization": "matched fresh base; decoder temporal output zero",
+  "transfer": "all parameters from own preceding final checkpoint; new segment normalization buffers",
+  "observation_task": "five 4x-coarsened bulk fields, not the separate 64-sensor task",
+  "observation_frames": [
+    0,
+    32,
+    64,
+    96,
+    128
+  ],
+  "physics_loss_weight": 0.01,
+  "gauge_weight": 0.01,
+  "batch_sizes": {
+    "bulk": 256,
+    "inlet": 64,
+    "wall": 64,
+    "fluid": 64
+  },
+  "lr": [
+    0.001,
+    0.0005,
+    0.0001
+  ],
+  "lr_steps_per_segment": [
+    2000,
+    2000,
+    2000
+  ],
+  "checkpoint_selection": "final 6000-step weights per segment; no early stopping",
+  "guard": "wake v >=1% improvement; near_body and transition u AND v each <=2% degradation",
+  "gate": "S((x-.8)/.4) * [1-S((abs(y-.25*sin(4*t))-.6)/.3)], S clipped quintic",
+  "correction": "sum 16 body-relative spatial vector modes times local-time/phase coefficients / sqrt(16)",
+  "physics": "combined output; raw Eulerian derivatives through motion, normalization, gate, and both networks",
+  "observations_sha256": "9e080505614afc0c409e27c1d0def60bf2628c52183496a73f3d9eab9cda0ad9",
+  "validation_sha256": "b778a136a168e39db7542816774c59872b2fcc848aecb841ae690d4eb0a66a1f",
+  "device": "cpu",
+  "threads_per_model": 4,
+  "torch": "2.13.0+cpu",
+  "numpy": "2.5.2"
+}

@@ -1,0 +1,30 @@
+{
+  "M0": [
+    {
+      "segment": 0,
+      "steps": 1200,
+      "seconds": 75.16077420010697,
+      "transfer_max_delta": 0.0,
+      "parameters": 91603,
+      "process_peak_resident_bytes": 933765120
+    }
+  ],
+  "M2": [
+    {
+      "segment": 0,
+      "steps": 600,
+      "seconds": 27.2388912999304,
+      "transfer_max_delta": 0.0,
+      "parameters": 91603,
+      "process_peak_resident_bytes": 933765120
+    },
+    {
+      "segment": 1,
+      "steps": 600,
+      "seconds": 27.413439499912784,
+      "transfer_max_delta": 0.0,
+      "parameters": 91603,
+      "process_peak_resident_bytes": 933765120
+    }
+  ]
+}

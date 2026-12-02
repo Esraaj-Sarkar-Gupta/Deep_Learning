@@ -1,0 +1,38 @@
+{
+  "300_1pt0/convert_add_body_position.py": "67f3c1610bb6f479a444b1c038e419890acb1134bf62864e24b5faa97668bd31",
+  "300_1pt0/plot_three_timestamps.py": "624b3dbaa3bfcde2ad79c48b2a6293e505884cf5bdbe45f895a9763e2438044d",
+  "training_frame": "300_1pt0/Spatial_files/AllinOne181056.dat",
+  "time": 36.211200000000005,
+  "body_center_y": 0.08137439902729939,
+  "wall_velocity_v": 0.9455428678421374,
+  "raw_grid_shape": [
+    583,
+    895,
+    5
+  ],
+  "finite_difference_fluid_points": 311601,
+  "training_fluid_divergence_rms": 0.003936009288121682,
+  "training_fluid_divergence_abs_quantiles": [
+    0.0004820330868469114,
+    0.003636767633011573,
+    0.018167351864071257
+  ],
+  "interpretation": "Incompressibility is the common spatial constraint for the documented incompressible 2-D flow. Raw-field finite differences are a consistency diagnostic, not an exact solver residual or a dense fitting target. No viscosity/pressure assumptions are needed for divergence=0. No-slip wall condition and unsteady momentum are not enabled.",
+  "wall_check": {
+    "interior": {
+      "points": 5538,
+      "rmse_to_rigid_velocity": [
+        0.4871700617338569,
+        0.12366448101324276
+      ]
+    },
+    "surface_band": {
+      "points": 384,
+      "rmse_to_rigid_velocity": [
+        0.14081878832155836,
+        0.2223157861260929
+      ]
+    }
+  },
+  "wall_status": "Not verified: near-wall samples are not exact boundary nodes, so discrepancy cannot establish a boundary condition. Wall penalty disabled."
+}

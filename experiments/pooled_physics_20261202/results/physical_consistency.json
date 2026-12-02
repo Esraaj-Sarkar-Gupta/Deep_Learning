@@ -1,0 +1,20 @@
+{
+  "data_only": {
+    "divergence_rms": 3.473442316055298,
+    "prescribed_rigid_wall_mismatch_uv": [
+      1.1798278093338013,
+      0.7608931660652161
+    ],
+    "wall_interpretation": "diagnostic only; no-slip condition unverified and not trained",
+    "collocation_points": 10240
+  },
+  "physics": {
+    "divergence_rms": 0.5539588928222656,
+    "prescribed_rigid_wall_mismatch_uv": [
+      1.164110541343689,
+      0.6508188843727112
+    ],
+    "wall_interpretation": "diagnostic only; no-slip condition unverified and not trained",
+    "collocation_points": 10240
+  }
+}

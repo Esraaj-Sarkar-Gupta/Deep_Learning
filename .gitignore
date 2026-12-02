@@ -75,3 +75,12 @@ __pycache__/
 /300_1pt0.zip
 /300_1pt0/
 
+## Protect the data
+proprietary_data/*
+
+# Local checkouts and large prepared airfoil data
+/Deep_Learning-clone/
+/specialist-checkout/
+/PINN/results_airfoil_re300_19147/prepared.npz
+/PINN/runs/airfoil_local/prepared.npz
+

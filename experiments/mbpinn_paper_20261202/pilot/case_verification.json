@@ -1,0 +1,23 @@
+{
+  "reynolds": 300,
+  "reynolds_evidence": "explicit user-confirmed Re=300; prepared scalar agrees; raw archive itself omits Reynolds metadata",
+  "chord": 1,
+  "freestream": 1,
+  "viscosity": 0.0033333333333333335,
+  "units": "x/c,y/c,t Uinf/c; u/Uinf,v/Uinf; p/(rho Uinf^2)",
+  "unit_evidence": "archive geometry/motion, raw uniform inflow u=1,v=0, case reduced frequency k=4; consistent with standard nondimensional IBM convention; original solver input deck unavailable",
+  "geometry": {
+    "a": 0.5,
+    "b": 0.0625
+  },
+  "motion": "yb=.25*sin(4*t), xb=0",
+  "wall_velocity": "u=0, v=cos(4*t)",
+  "no_slip_evidence": "moving rigid no-slip surface in cited IBA formulation; enforce analytic markers; nearby IBM nodes are not exact wall measurements",
+  "inlet": "raw upstream boundary verified (1,0); truncated training inlet uses actual observed boundary velocities instead of assuming freestream",
+  "pressure": "unidentified fifth raw scalar discarded; no pressure-reference metric or solver pressure-sign assertion",
+  "implemented_pressure_sign": "+grad p in residual; physical pressure per governing Eq 3, not printed Eqs 11\u201312",
+  "archive_script_sha256": {
+    "convert_add_body_position.py": "67f3c1610bb6f479a444b1c038e419890acb1134bf62864e24b5faa97668bd31",
+    "plot_three_timestamps.py": "624b3dbaa3bfcde2ad79c48b2a6293e505884cf5bdbe45f895a9763e2438044d"
+  }
+}

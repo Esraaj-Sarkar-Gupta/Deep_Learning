@@ -1,0 +1,21 @@
+{
+  "base_sha256": "a0a9bcdb7be558ca02d85f32c0b892e150195c78c1f75366897141934b070d75",
+  "data_sha256": "d465109cf5da996266d6dc24bd7f02a32276d4ccf8e28053f909c48c84427431",
+  "encoder": "C:\\Users\\shikh\\OneDrive\\Desktop\\College shit\\Sem V\\DL\\proj\\PINN\\runs\\airfoil_local\\later_cycle\\frozen_encoder.pt",
+  "protocol": "C:\\Users\\shikh\\OneDrive\\Desktop\\College shit\\Sem V\\DL\\proj\\PINN\\runs\\airfoil_local\\later_cycle\\protocol.json",
+  "cycle_edges": [
+    36.211200000000005,
+    37.7819963267949,
+    39.3527926535898,
+    40.92358898038469,
+    42.49438530717959
+  ],
+  "base_training": "POD basis and coefficient targets from dense cycles one and two; epoch selected on dense cycle three",
+  "correction_training": "only 64 existing sensor velocities on cycles one and two",
+  "test_access": "same-frame 64 sensor velocities provided at cycle four; nonsensor cycle four only scored after checkpoint lock",
+  "instantaneous_trailing_edge": "(0.5, 0.25*sin(4*t))",
+  "normalization": "checkpoint observation_mean/observation_scale; POD coefficient_scale and field_mean; physical output velocities",
+  "fluid_mask": "unchanged prepared fixed-grid swept-body exclusion; xy used verbatim",
+  "temporal_joins": "not applicable: replacement encoder has no segmented temporal models",
+  "checkpoint_before_test_sha256": "7395929ae6fc4ae3859a7fd6630206c38dc8ec182cb74e4e4d300f47b70d84ba"
+}

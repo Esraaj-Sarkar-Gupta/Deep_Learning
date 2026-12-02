@@ -1,0 +1,6 @@
+{
+  "paper_M0_M2_interpolation": "matched five coarsened bulk snapshots; query time phase-folded from actual cycle three",
+  "legacy_segmented": "64 sensors at all saved times, including cycle three; descriptive reference, not unseen-time validation",
+  "dense_encoder": "dense cycles 1\u20132, dense cycle-three selection, 64 clean current sensors; privileged reference; no causal architecture inference",
+  "selection": "only the new matched pair and interpolation are eligible for variant/blend selection"
+}

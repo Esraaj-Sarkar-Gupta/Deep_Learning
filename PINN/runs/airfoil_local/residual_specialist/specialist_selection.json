@@ -1,0 +1,8 @@
+{
+  "region": "trailing_edge",
+  "width": 0.06,
+  "step": 360,
+  "cycle3_uv_sse_delta": -1193.800048828125,
+  "base_sha256": "a0a9bcdb7be558ca02d85f32c0b892e150195c78c1f75366897141934b070d75",
+  "data_sha256": "d465109cf5da996266d6dc24bd7f02a32276d4ccf8e28053f909c48c84427431"
+}

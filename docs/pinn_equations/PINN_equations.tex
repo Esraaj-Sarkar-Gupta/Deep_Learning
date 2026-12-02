@@ -1,0 +1,24 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[paperwidth=12in,paperheight=6in,margin=0.7in]{geometry}
+\pagestyle{empty}
+\newcommand{\eqpage}[2]{\begin{center}\Large\textbf{#1}\end{center}\vfill{\Large #2}\vfill\clearpage}
+\newcommand{\vel}{\mathbf{u}}
+\begin{document}
+\eqpage{Fluid-field reconstruction}{\[ (x,y,t)\xrightarrow{\;\mathcal N_\theta\;}(\hat u,\hat v) \]}
+\eqpage{Incompressible Navier--Stokes equations}{\[\underbrace{\frac{\partial\vel}{\partial t}}_{\text{Local acceleration}}+\underbrace{(\vel\cdot\nabla)\vel}_{\text{Convective acceleration}}=-\underbrace{\nabla p}_{\text{Pressure gradient}}+\underbrace{\frac{1}{Re}\nabla^2\vel}_{\text{Viscous effects}}\]\[\nabla\cdot\vel=0,\qquad \vel=(u,v)\]}
+\eqpage{Stationary and moving fluid domains}{\[\Omega_f=\Omega\setminus\overline{\Omega_s}\qquad\text{(stationary body)}\]\[\boxed{\Omega_f(t)=\Omega\setminus\overline{\Omega_s(t)}}\qquad\text{(moving body)}\]\[\Gamma_b(t)=\partial\Omega_s(t)\]}
+\eqpage{No-slip boundary conditions}{\[\boxed{\vel(\mathbf{x},t)=\mathbf{0},\quad \mathbf{x}\in\Gamma_b}\qquad\text{(stationary cylinder)}\]\[\boxed{\vel(\mathbf{x},t)=\mathbf{U}_b(\mathbf{x},t),\quad \mathbf{x}\in\Gamma_b(t)}\qquad\text{(moving body)}\]}
+\eqpage{Sinusoidally plunging airfoil}{\[ y_b(t)=A\cos(2\pi ft+\phi)\]\[\dot y_b(t)=-2\pi f A\sin(2\pi ft+\phi)\]\[\boxed{u|_{\Gamma_b(t)}=0,\qquad v|_{\Gamma_b(t)}=\dot y_b(t)}\]\begin{center}\normalsize Pure vertical translation; no rotation.\end{center}}
+\eqpage{Total PINN loss}{\[\boxed{\mathcal L=\lambda_d\mathcal L_{\mathrm{data}}+\lambda_p\mathcal L_{\mathrm{physics}}+\lambda_b\mathcal L_{\mathrm{boundary}}}\]}
+\eqpage{Data loss}{\[\boxed{\mathcal L_{\mathrm{data}}=\frac{1}{N_d}\sum_{i=1}^{N_d}\left[(\hat u_i-u_i^{\mathrm{obs}})^2+(\hat v_i-v_i^{\mathrm{obs}})^2\right]}\]}
+\eqpage{Momentum and continuity residuals}{\[\begin{aligned}r_x&=\hat u_t+\hat u\hat u_x+\hat v\hat u_y+\hat p_x-\frac{1}{Re}(\hat u_{xx}+\hat u_{yy}),\\r_y&=\hat v_t+\hat u\hat v_x+\hat v\hat v_y+\hat p_y-\frac{1}{Re}(\hat v_{xx}+\hat v_{yy}),\\r_c&=\hat u_x+\hat v_y.\end{aligned}\]}
+\eqpage{Physics loss: momentum formulation}{\[\boxed{\mathcal L_{\mathrm{physics}}=\frac{1}{N_f}\sum_{j=1}^{N_f}(r_{x,j}^2+r_{y,j}^2+r_{c,j}^2)}\]\[\mathbf{x}_j\in\Omega_f(t_j)\]\begin{center}\normalsize Requires a predicted pressure field; residuals evaluated only in the fluid.\end{center}}
+\eqpage{Pressure-free vorticity formulation}{\[\omega=v_x-u_y\]\[\boxed{\omega_t+u\omega_x+v\omega_y=\frac{1}{Re}(\omega_{xx}+\omega_{yy})}\]\[u_x+v_y=0\]}
+\eqpage{Physics loss: pressure-free velocity model}{\[\hat\omega=\hat v_x-\hat u_y\]\[r_\omega=\hat\omega_t+\hat u\hat\omega_x+\hat v\hat\omega_y-\frac{1}{Re}(\hat\omega_{xx}+\hat\omega_{yy})\]\[\boxed{\mathcal L_{\mathrm{physics}}=\frac{1}{N_f}\sum_{j=1}^{N_f}(r_{\omega,j}^2+r_{c,j}^2)}\]}
+\eqpage{Moving-boundary loss}{\[\boxed{\mathcal L_{\mathrm{boundary}}=\frac{1}{N_b}\sum_{k=1}^{N_b}\left\|\hat{\vel}(\mathbf{x}_{b,k},t_k)-\mathbf U_b(\mathbf{x}_{b,k},t_k)\right\|_2^2}\]\[\mathbf{x}_{b,k}\in\Gamma_b(t_k)\]}
+\eqpage{Boundary loss: cylinder versus plunging airfoil}{\[\mathcal L_{\mathrm{cylinder}}=\frac{1}{N_b}\sum_{k=1}^{N_b}(\hat u_k^2+\hat v_k^2)\]\[\mathcal L_{\mathrm{airfoil}}=\frac{1}{N_b}\sum_{k=1}^{N_b}\left[\hat u_k^2+(\hat v_k-\dot y_b(t_k))^2\right]\]}
+\eqpage{Reynolds number}{\[Re=\frac{U_\infty L}{\nu}\]}
+\eqpage{Temporal decomposition and transfer learning}{\[[0,T]=\bigcup_{k=1}^{K}[t_{k-1},t_k]\]\[\theta_{k+1}^{\mathrm{init}}=\theta_k^{\mathrm{trained}}\]}
+\eqpage{Relative $L_2$ reconstruction error}{\[\mathrm{Error}_u=\frac{\|\hat u-u\|_2}{\|u\|_2}\times100\%\]\[\mathrm{Error}_v=\frac{\|\hat v-v\|_2}{\|v\|_2}\times100\%\]}
+\end{document}

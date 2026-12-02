@@ -1,0 +1,17 @@
+{
+  "seed": 20261202,
+  "budgets": [
+    4800,
+    12000
+  ],
+  "momentum_strength": 3.0,
+  "normalization": "per batch arithmetic mean of raw weights; exactly mean 1",
+  "extension": "if either model has negative log-score slope exceeding 0.5% per validation check over its last three 4800-budget checks",
+  "variant_selection": "weighted wake-v RMSE at least 1% lower and near-body-u RMSE no more than 2% higher than uniform on final-budget validation",
+  "long_run": "fresh matched rerun at 12000 from original initialization; preserves valid transfer of final first-segment weights instead of continuing a stale second-segment lineage",
+  "device": "cpu",
+  "torch": "2.13.0+cpu",
+  "numpy": "2.5.2",
+  "observations_sha256": "9e080505614afc0c409e27c1d0def60bf2628c52183496a73f3d9eab9cda0ad9",
+  "validation_sha256": "ac07e90f9db6561c223344420de6d80ec057ee08ba3d7da45555bb0e22a5856e"
+}

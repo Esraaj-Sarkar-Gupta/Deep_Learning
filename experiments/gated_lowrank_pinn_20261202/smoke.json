@@ -1,0 +1,28 @@
+{
+  "zero_initial_prediction_exact": true,
+  "zero_outside_after_update_exact": true,
+  "first_base_gradient_max_difference": 0.0,
+  "manufactured_residual_max_error": 8.317512456557097e-08,
+  "actual_decoder_residual_fd_max_error": 3.5885913685085313e-10,
+  "gate_time_derivatives": [
+    1.6346001890608652,
+    0.0,
+    0.0,
+    -3.3851425627605343
+  ],
+  "gate_C2": true,
+  "finite_gradients": true,
+  "both_decoder_branches_learn": true,
+  "solid_exclusion": true,
+  "full_transfer": true,
+  "new_segment_bounds_preserved": true,
+  "endpoint_routes": [
+    0,
+    1,
+    1
+  ],
+  "reload_exact": true,
+  "gated_seconds_per_step": 0.13990488999988884,
+  "params_uniform": 91603,
+  "params_gated": 94467
+}

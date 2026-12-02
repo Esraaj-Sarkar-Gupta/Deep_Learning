@@ -1,0 +1,12 @@
+{
+  "uniform": {
+    "median_seconds": 1.139924550021533,
+    "nodes": 297229,
+    "chunk": 8192
+  },
+  "wake_weighted": {
+    "median_seconds": 1.1662818000186235,
+    "nodes": 297229,
+    "chunk": 8192
+  }
+}

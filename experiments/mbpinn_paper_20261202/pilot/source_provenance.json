@@ -1,0 +1,12 @@
+{
+  "source_sha256": {
+    "model.py": "0134cc1ce3831c37ceaeccf7efda6b94d42cadceb25a7337e944f69807f48666",
+    "experiment.py": "fa26b6f6235edb833095195db98f8cd03e05ac5b6bf44e64fc3be7fa4bd0e3fc",
+    "summarize.py": "a67335665044192c38a8ec0a3036dd1c090cdf186597f5cda5fda74ae6c9cfa7",
+    "train.slurm": "050df7de914aab5616d8c324c64fca5eb27d74689c25be0032464cd7dc7cfc54"
+  },
+  "prepared_sha256": "d465109cf5da996266d6dc24bd7f02a32276d4ccf8e28053f909c48c84427431",
+  "prepared_path": "C:\\Users\\shikh\\OneDrive\\Desktop\\College shit\\Sem V\\DL\\proj\\PINN\\runs\\airfoil_local\\prepared.npz",
+  "extended_verification": "verification_extended/smoke.json",
+  "training_logic": "unchanged after pilot; later additions are CLI portability, extra analytic/solid checks and figure masking"
+}

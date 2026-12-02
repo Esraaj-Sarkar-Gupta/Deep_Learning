@@ -1,0 +1,9 @@
+{
+  "best_hidden_baseline": "sensor_phase",
+  "best_field_baseline": "sensor_phase",
+  "pooled_joint_rmse_improvement_pct_hidden": -2807.747719561294,
+  "pooled_joint_rmse_improvement_pct_field": -31.127137259966343,
+  "wrong_to_correct_joint_rmse_hidden": 1.2180331398662487,
+  "wrong_to_correct_joint_rmse_field": 1.0034634820189137,
+  "recommendation": "prioritize a transient trajectory"
+}

@@ -1,0 +1,55 @@
+{
+  "divergence_reduction_percent": 84.05158795176473,
+  "control_identical_to_original": true,
+  "models": {
+    "data_only": {
+      "hidden": {
+        "rmse_uv": [
+          0.17271333621927962,
+          0.25678968677258435
+        ],
+        "relative_l2_percent_uv": [
+          15.890282606368142,
+          71.95192116645772
+        ],
+        "wrong_frame_joint_rmse_ratio": 1.218033139866249
+      },
+      "field": {
+        "rmse_uv": [
+          0.375909457609116,
+          0.555630395493261
+        ],
+        "relative_l2_percent_uv": [
+          33.14578132440064,
+          115.85070889427793
+        ],
+        "wrong_frame_joint_rmse_ratio": 1.0034634820189134
+      }
+    },
+    "physics": {
+      "hidden": {
+        "rmse_uv": [
+          0.17043744357181065,
+          0.29224537975862946
+        ],
+        "relative_l2_percent_uv": [
+          15.680891842796054,
+          81.88653052985218
+        ],
+        "wrong_frame_joint_rmse_ratio": 1.2143347221818843
+      },
+      "field": {
+        "rmse_uv": [
+          0.37848165490467706,
+          0.5002681201639562
+        ],
+        "relative_l2_percent_uv": [
+          33.372584580759614,
+          104.30749798479135
+        ],
+        "wrong_frame_joint_rmse_ratio": 1.0209304538652275
+      }
+    }
+  },
+  "decision": "Continuity improves spatial consistency and full-field v accuracy, but worsens hidden-sensor v and slightly worsens full-field u. Neither pooled variant beats the matched phase baseline. Treat this as a mixed accuracy result, not an overall denoising success."
+}

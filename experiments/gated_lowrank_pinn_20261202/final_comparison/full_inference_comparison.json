@@ -1,0 +1,20 @@
+{
+  "uniform": {
+    "median_seconds": 1.5284500000998378,
+    "nodes": 297229,
+    "chunk": 8192,
+    "repetitions": 3,
+    "warmups": 1,
+    "threads": 4,
+    "target_values_used": false
+  },
+  "gated": {
+    "median_seconds": 1.9605236999923363,
+    "nodes": 297229,
+    "chunk": 8192,
+    "repetitions": 3,
+    "warmups": 1,
+    "threads": 4,
+    "target_values_used": false
+  }
+}

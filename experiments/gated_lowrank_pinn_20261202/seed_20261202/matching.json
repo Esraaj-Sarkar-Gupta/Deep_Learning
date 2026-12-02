@@ -1,0 +1,15 @@
+{
+  "batch_hashes_identical": true,
+  "first_base_initialization_identical": true,
+  "seconds_parallel_pair": 1746.0706546000438,
+  "hashes": {
+    "uniform": [
+      "838a34339aaa22d41b265b610d5b89826e36a032f5c95a434e282d22fb628e4e",
+      "403a81c7ca27ac269540968caf528022dcb3a1068837d46f481cb8db1b57a69c"
+    ],
+    "gated": [
+      "838a34339aaa22d41b265b610d5b89826e36a032f5c95a434e282d22fb628e4e",
+      "403a81c7ca27ac269540968caf528022dcb3a1068837d46f481cb8db1b57a69c"
+    ]
+  }
+}

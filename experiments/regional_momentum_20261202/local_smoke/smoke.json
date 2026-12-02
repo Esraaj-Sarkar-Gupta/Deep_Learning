@@ -1,0 +1,9 @@
+{
+  "zero_weight_gradient_max_delta": 0.0,
+  "mean_weight": 0.9999998807907104,
+  "weight_min": 0.41118159890174866,
+  "weight_max": 1.6447263956069946,
+  "nonmomentum_losses_exactly_equal": true,
+  "solid_exclusion": true,
+  "finite_gradients": true
+}

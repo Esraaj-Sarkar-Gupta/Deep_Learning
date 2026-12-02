@@ -1,0 +1,22 @@
+[
+  {
+    "segment": 0,
+    "near_body_direct_correction_max": 0.0,
+    "near_body_base_change_rms": [
+      0.07782623622102135,
+      0.08967839117807731
+    ],
+    "support_fraction": 0.4195304749503968,
+    "transition_fraction": 0.20187910776289683
+  },
+  {
+    "segment": 1,
+    "near_body_direct_correction_max": 0.0,
+    "near_body_base_change_rms": [
+      0.07255745331210016,
+      0.08481004916843181
+    ],
+    "support_fraction": 0.4194897848462302,
+    "transition_fraction": 0.20183841765873015
+  }
+]

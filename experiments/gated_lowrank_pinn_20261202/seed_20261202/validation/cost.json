@@ -1,0 +1,18 @@
+{
+  "uniform": {
+    "params_per_segment": 91603,
+    "total_parameters": 183206,
+    "float32_parameter_bytes": 732824,
+    "checkpoint_bytes": 751606,
+    "median_seconds_8192_nodes": 0.03705469996202737,
+    "threads": 4
+  },
+  "gated": {
+    "params_per_segment": 94467,
+    "total_parameters": 188934,
+    "float32_parameter_bytes": 755736,
+    "checkpoint_bytes": 781646,
+    "median_seconds_8192_nodes": 0.05005780002102256,
+    "threads": 4
+  }
+}

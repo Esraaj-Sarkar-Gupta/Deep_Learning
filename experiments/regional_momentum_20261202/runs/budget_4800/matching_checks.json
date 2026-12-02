@@ -1,0 +1,5 @@
+{
+  "batch_hashes_identical": true,
+  "first_initialization_identical": true,
+  "later_initialization": "each model inherits its own preceding final weights; forcing identical later weights would break TD+TL"
+}

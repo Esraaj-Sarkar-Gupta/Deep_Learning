@@ -1,0 +1,37 @@
+{
+  "seed": 20261202,
+  "steps": 3000,
+  "batch_size": 32,
+  "lr": 0.002,
+  "weight_decay": 0.0001,
+  "visible": 48,
+  "hidden": 16,
+  "noise_fraction": 0.05,
+  "train_draws": 16,
+  "dev_draws": 4,
+  "test_draws": 5,
+  "train_mask_seed": 481,
+  "train_noise_seed": 482,
+  "dev_mask_seed": 483,
+  "dev_noise_seed": 484,
+  "test_mask_seed": 485,
+  "test_noise_seed": 486,
+  "batch_seed": 487,
+  "threads": 4,
+  "selection_every": 100,
+  "phase_harmonics": [
+    2,
+    4,
+    8,
+    12,
+    16
+  ],
+  "ridge_alphas": [
+    0.001,
+    0.1,
+    10.0
+  ],
+  "period": 1.5707963267948966,
+  "wrong_frame_shift": 16,
+  "field_chunk": 16384
+}

@@ -1,0 +1,4 @@
+method,encoder_parameters,decoder_coefficients,total_encoder_and_decoder_scalars,float32_encoder_decoder_bytes,checkpoint_bytes
+global16,9296,10202856,10212152,40848608,40854261
+global22,9686,13803864,13813550,55254200,55259733
+local16_plus6,11462,10814940,10826402,43305608,44129661

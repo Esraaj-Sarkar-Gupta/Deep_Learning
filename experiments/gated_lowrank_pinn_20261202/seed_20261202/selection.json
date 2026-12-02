@@ -1,0 +1,17 @@
+{
+  "passed": false,
+  "selected": "uniform",
+  "wake_v_improvement": -0.05423627059073666,
+  "relative_guard_changes": {
+    "near_body_u": 0.07259220697432278,
+    "near_body_v": 0.07022413803537408,
+    "transition_u": -0.06530137590465235,
+    "transition_v": -0.04748604782059784
+  },
+  "checkpoint_sha256": {
+    "uniform/segment0.pt": "3e15796c92465bcac9dd958d176c1a79f57b25a704dc89b31f31d45296247278",
+    "uniform/segment1.pt": "02bee4669ae7e668667247d4d9d9ee353bc8af0fb31d004934e247ef80e56633",
+    "gated/segment0.pt": "76fe9491d81473cb715e4ca1391d6c276239c183b0b10839ad8af4b6a8dd857e",
+    "gated/segment1.pt": "b2ebb7a5f4225e3d4baef5344b98feb72f014ff6f38f34459f762603acc3814d"
+  }
+}

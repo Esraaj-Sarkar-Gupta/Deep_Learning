@@ -1,0 +1,7 @@
+{
+  "seconds": 9.735900299972855,
+  "selected_step": 3000,
+  "dev_noisy_masked_mse": 0.04606764763593674,
+  "parameters": 2482,
+  "rule": "minimum physical noisy masked-sensor MSE on frozen cycle-three cases, checked every 100 steps; earliest minimum including step zero"
+}

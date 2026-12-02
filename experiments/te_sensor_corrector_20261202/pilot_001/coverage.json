@@ -1,0 +1,117 @@
+{
+  "phase_samples": 4096,
+  "distinct_sensor_ids": [
+    143860
+  ],
+  "sensor_xy": [
+    [
+      0.5220000147819519,
+      -0.051999300718307495
+    ]
+  ],
+  "no_coverage_fraction": 0.0,
+  "bins": [
+    {
+      "start_phase_rad": 0.0,
+      "end_phase_rad": 0.39269908169872414,
+      "distinct_sensors": 1,
+      "uncovered_fraction": 0.0
+    },
+    {
+      "start_phase_rad": 0.39269908169872414,
+      "end_phase_rad": 0.7853981633974483,
+      "distinct_sensors": 1,
+      "uncovered_fraction": 0.0
+    },
+    {
+      "start_phase_rad": 0.7853981633974483,
+      "end_phase_rad": 1.1780972450961724,
+      "distinct_sensors": 1,
+      "uncovered_fraction": 0.0
+    },
+    {
+      "start_phase_rad": 1.1780972450961724,
+      "end_phase_rad": 1.5707963267948966,
+      "distinct_sensors": 1,
+      "uncovered_fraction": 0.0
+    },
+    {
+      "start_phase_rad": 1.5707963267948966,
+      "end_phase_rad": 1.9634954084936207,
+      "distinct_sensors": 1,
+      "uncovered_fraction": 0.0
+    },
+    {
+      "start_phase_rad": 1.9634954084936207,
+      "end_phase_rad": 2.356194490192345,
+      "distinct_sensors": 1,
+      "uncovered_fraction": 0.0
+    },
+    {
+      "start_phase_rad": 2.356194490192345,
+      "end_phase_rad": 2.748893571891069,
+      "distinct_sensors": 1,
+      "uncovered_fraction": 0.0
+    },
+    {
+      "start_phase_rad": 2.748893571891069,
+      "end_phase_rad": 3.141592653589793,
+      "distinct_sensors": 1,
+      "uncovered_fraction": 0.0
+    },
+    {
+      "start_phase_rad": 3.141592653589793,
+      "end_phase_rad": 3.5342917352885173,
+      "distinct_sensors": 1,
+      "uncovered_fraction": 0.0
+    },
+    {
+      "start_phase_rad": 3.5342917352885173,
+      "end_phase_rad": 3.9269908169872414,
+      "distinct_sensors": 1,
+      "uncovered_fraction": 0.0
+    },
+    {
+      "start_phase_rad": 3.9269908169872414,
+      "end_phase_rad": 4.319689898685965,
+      "distinct_sensors": 1,
+      "uncovered_fraction": 0.0
+    },
+    {
+      "start_phase_rad": 4.319689898685965,
+      "end_phase_rad": 4.71238898038469,
+      "distinct_sensors": 1,
+      "uncovered_fraction": 0.0
+    },
+    {
+      "start_phase_rad": 4.71238898038469,
+      "end_phase_rad": 5.105088062083414,
+      "distinct_sensors": 1,
+      "uncovered_fraction": 0.0
+    },
+    {
+      "start_phase_rad": 5.105088062083414,
+      "end_phase_rad": 5.497787143782138,
+      "distinct_sensors": 1,
+      "uncovered_fraction": 0.0
+    },
+    {
+      "start_phase_rad": 5.497787143782138,
+      "end_phase_rad": 5.890486225480862,
+      "distinct_sensors": 1,
+      "uncovered_fraction": 0.0
+    },
+    {
+      "start_phase_rad": 5.890486225480862,
+      "end_phase_rad": 6.283185307179586,
+      "distinct_sensors": 1,
+      "uncovered_fraction": 0.0
+    }
+  ],
+  "gate_weight_min_max": [
+    0.9999224613632175,
+    1.0
+  ],
+  "physics_loss": false,
+  "limitation": "Only one spatial observation location; spatial correction is not identifiable from sensors alone."
+}

@@ -1,0 +1,9 @@
+{
+  "common_hull_nodes": 297229,
+  "prepared_fluid_nodes": 300084,
+  "coverage": 0.9904859972541021,
+  "withheld_frames": 124,
+  "pressure_reference_available": false,
+  "pressure_gauge": "p(6,1.5,t)=0 soft constraint; no reference pressure alignment metric",
+  "rRMSE": "snapshot relative RMS equals snapshot relative L2; both global ratio and arithmetic snapshot mean reported"
+}

@@ -1,0 +1,42 @@
+{
+  "seed": 20261202,
+  "preset": "pilot",
+  "width": 100,
+  "hidden_layers": 10,
+  "activation": "tanh",
+  "inputs": [
+    "x",
+    "y",
+    "t"
+  ],
+  "outputs": [
+    "u",
+    "v",
+    "p"
+  ],
+  "updates_per_network": {
+    "M0": 1200,
+    "M2": 600
+  },
+  "learning_rates": [
+    0.001,
+    0.0005,
+    0.0001
+  ],
+  "stages": "equal thirds per network; Adam reset each segment",
+  "bulk_batch": 256,
+  "physics_batch": 64,
+  "wall_batch": 64,
+  "inlet_batch": 64,
+  "wall_weight": 1.0,
+  "fluid_weight": 0.01,
+  "gauge_weight": 0.01,
+  "solid_buffer": 0.01,
+  "log_every": 100,
+  "checkpoint_selection": "final weights only; no withheld validation",
+  "device": "cpu",
+  "threads": 4,
+  "python": "3.14.7",
+  "torch": "2.13.0+cpu",
+  "numpy": "2.5.2"
+}

@@ -1,0 +1,14 @@
+{
+  "budget": 12000,
+  "selected": "uniform",
+  "seed": 20261202,
+  "wake_v_relative_improvement": 0.23385485513291104,
+  "near_body_u_relative_change": 0.06110824107574753,
+  "validation_only": true,
+  "checkpoint_sha256": {
+    "uniform/segment0.pt": "394cb8fc16ed79d138628c3e0910fdf8cc17b7b2c973f6c5b35f4850d25e75b4",
+    "uniform/segment1.pt": "625e0495d0124a8d5fdcdbf47017bc861a10c234a569c9655bc109b254161921",
+    "wake_weighted/segment0.pt": "a391c4421ddec689d4c51f9adf764036c548aeb93301c4fa3876e3edf66ace53",
+    "wake_weighted/segment1.pt": "cc8d807086d570d5ebda71f5a7b330b63c858ec3fe2c620d5aeea9613b34dc5a"
+  }
+}

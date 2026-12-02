@@ -1,0 +1,32 @@
+{
+  "source": "cycle_three_only",
+  "rule": "largest summed u+v squared error among three predeclared neighborhoods",
+  "selected": "trailing_edge",
+  "sse": {
+    "trailing_edge": 2771.878223409446,
+    "near_wake": 1045.3617707852716,
+    "downstream": 31.763306648178347
+  },
+  "counts": {
+    "trailing_edge": 843848,
+    "near_wake": 3974144,
+    "downstream": 2518848
+  },
+  "regions": {
+    "trailing_edge": [
+      0.25,
+      0.8,
+      0.3
+    ],
+    "near_wake": [
+      0.8,
+      2.5,
+      0.6
+    ],
+    "downstream": [
+      2.5,
+      6.0,
+      0.75
+    ]
+  }
+}

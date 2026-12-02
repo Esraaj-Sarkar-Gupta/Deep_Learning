@@ -1,0 +1,11 @@
+{
+  "training_wall_seconds": 7.442918000044301,
+  "hardware": "CPU",
+  "threads": 4,
+  "candidates": 2,
+  "optimizer_steps_per_candidate": 360,
+  "train_frames": 128,
+  "parameters": 2166,
+  "residual_rank": 6,
+  "support_nodes": 51007
+}

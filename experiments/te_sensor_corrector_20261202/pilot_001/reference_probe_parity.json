@@ -1,0 +1,24 @@
+{
+  "max_abs_uv_prediction_delta": 0.0,
+  "frames": 257,
+  "probe_node_ids": [
+    149904,
+    150093,
+    150227
+  ],
+  "probe_xy": [
+    [
+      0.5699999928474426,
+      6.912740104780823e-07
+    ],
+    [
+      1.5000300407409668,
+      6.912740104780823e-07
+    ],
+    [
+      4.0144500732421875,
+      6.912740104780823e-07
+    ]
+  ],
+  "reference_loader": "PINN/airfoil_residual_specialist.py:FrozenEncoder"
+}

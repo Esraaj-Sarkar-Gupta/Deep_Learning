@@ -1,0 +1,20 @@
+{
+  "parameters": 2482,
+  "checkpoint_bytes": 14701,
+  "cpu_threads": 4,
+  "single_frame_full_field_median_ms": 77.6765999617055,
+  "single_frame_repeats_ms": [
+    89.34449998196214,
+    77.6765999617055,
+    109.64740009512752,
+    90.39480006322265,
+    73.81159998476505,
+    76.89749996643513,
+    63.75169998500496
+  ],
+  "test_cached_encoding_ms_per_case": 0.02520125017326791,
+  "test_cached_decoding_ms_per_case": 90.41756562546652,
+  "nodes": 300020,
+  "chunk": 16384,
+  "timing": "resident model; include one frame encoding and chunked full-field decoding; exclude data loading/metrics"
+}

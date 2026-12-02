@@ -1,0 +1,8 @@
+{
+  "code_sha256": {
+    "experiment.py": "8a55f33259a2b08a9b4447f583cd0ff21b9e19893bb9c5c5c6bc9dd5a76f7f37",
+    "model.py": "29460e75af222983ee1dc6cbe2e749ffa6e3b9af7844afccc7391de561daa4d3",
+    "summarize.py": "6fc510200e8269f9bacc886fb252073dbaca4a9028342f80d330bb7b6dca2865"
+  },
+  "weights_unchanged_after_final_scoring": true
+}

@@ -1,0 +1,17 @@
+{
+  "local6_published_score_reproduction": "passed (0.0001 percentage-point tolerance)",
+  "base16_published_score_reproduction": "passed (0.0001 percentage-point tolerance)",
+  "outside_gate_max_prediction_delta": 0.0,
+  "test_frames": 64,
+  "nonsensor_nodes": 300020,
+  "global22_mlp_parameters": 9686,
+  "local_total_mlp_parameters": 11462,
+  "global22_parameters_optimized": 9686,
+  "local_residual_parameters_optimized": 2166,
+  "reference_code_sha256": {
+    "airfoil.py": "82077088ef77eb79c3c49d61b0c9743c834a46e4d2a6f4cf39130eaf421728f1",
+    "airfoil_later_cycle.py": "138ad118f032c7ba1625a5502bdeeed589666101590a1e8719b1e06f4ebc0a73",
+    "airfoil_residual_specialist.py": "3f30a2b2872b922a222f233447689e79e7893edde5f2f61a73a183d036bb296f",
+    "train.py": "384dbca0602b5a027896735e3fed5eb86cb09081540907316970720545ab3d0c"
+  }
+}

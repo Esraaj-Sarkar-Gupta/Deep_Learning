@@ -1,0 +1,19 @@
+{
+  "budget": 12000,
+  "selected_variant": "uniform",
+  "upstream_blend_trigger": false,
+  "upstream_blend_enabled": false,
+  "upstream_interpolation_win_fraction": {
+    "u": 0.746031746031746,
+    "v": 0.6111111111111112
+  },
+  "checkpoints": {
+    "uniform/segment0.pt": "394cb8fc16ed79d138628c3e0910fdf8cc17b7b2c973f6c5b35f4850d25e75b4",
+    "uniform/segment1.pt": "625e0495d0124a8d5fdcdbf47017bc861a10c234a569c9655bc109b254161921",
+    "wake_weighted/segment0.pt": "a391c4421ddec689d4c51f9adf764036c548aeb93301c4fa3876e3edf66ace53",
+    "wake_weighted/segment1.pt": "cc8d807086d570d5ebda71f5a7b330b63c858ec3fe2c620d5aeea9613b34dc5a"
+  },
+  "selection_source": "63 cycle-three actual frames, two phase-folded views, 8192 fixed nodes; no reserved 124-frame access",
+  "checkpoint_selection": "final states at selected fixed budget",
+  "test_previously_seen": "these 124 frames were scored in the earlier project pilot; reserved for this ablation, not an untouched external test"
+}

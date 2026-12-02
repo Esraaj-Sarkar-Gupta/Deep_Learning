@@ -1,0 +1,13 @@
+cycle,region,component,samples,worsened_pct,max_absolute_error_increase
+cycle3,gate_inner_taper,u,330588,40.85084758067443,0.10058832
+cycle3,gate_inner_taper,v,330588,40.088266966738054,0.059275925
+cycle3,gate_outer_taper,u,421208,30.63284647964901,0.03611666
+cycle3,gate_outer_taper,v,421208,29.858169835330763,0.026777565
+cycle3,gate_just_outside,u,523660,0.0,0.0
+cycle3,gate_just_outside,v,523660,0.0,0.0
+cycle4,gate_inner_taper,u,330475,41.53687873515395,0.101881385
+cycle4,gate_inner_taper,v,330475,40.72834556320448,0.0654223
+cycle4,gate_outer_taper,u,421222,30.73320007027173,0.036707222
+cycle4,gate_outer_taper,v,421222,30.177910935326263,0.025186539
+cycle4,gate_just_outside,u,523782,0.0,0.0
+cycle4,gate_just_outside,v,523782,0.0,0.0

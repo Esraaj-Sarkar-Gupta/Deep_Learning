@@ -1,0 +1,18 @@
+{
+  "data_only": {
+    "divergence_rms": 3.473442316055298,
+    "wall_rmse_uv": [
+      1.1798278093338013,
+      0.7608931660652161
+    ],
+    "collocation_points": 10240
+  },
+  "physics": {
+    "divergence_rms": 0.6050866842269897,
+    "wall_rmse_uv": [
+      0.7472833395004272,
+      0.5706908106803894
+    ],
+    "collocation_points": 10240
+  }
+}

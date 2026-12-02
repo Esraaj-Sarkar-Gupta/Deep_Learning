@@ -1,0 +1,22 @@
+{
+  "token_mlp": [
+    4,
+    32,
+    16
+  ],
+  "latent": 16,
+  "pool": "mean",
+  "decoder": [
+    20,
+    32,
+    32,
+    2
+  ],
+  "activation": "tanh",
+  "query_features": "x/6, y/1.5, sin(4t), cos(4t), cached latent",
+  "fit_loss": "physical u,v MSE on 16 noisy hidden targets only",
+  "ridge_hidden_target_mutation_max_feature_delta": 0.0,
+  "training_sensor_reading_draws_per_frame": 16,
+  "checkpoint_selection": "only frozen noisy hidden targets from cycle three",
+  "selection_excludes_clean_targets_and_dense_fields": true
+}

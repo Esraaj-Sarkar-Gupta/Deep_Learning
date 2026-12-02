@@ -1,0 +1,62 @@
+{
+  "reference_win_fractions": {
+    "paper_M0_1200": {
+      "upstream": {
+        "u": 0.0,
+        "v": 0.06349206349206349
+      },
+      "near_body": {
+        "u": 0.0,
+        "v": 0.0
+      },
+      "wake": {
+        "u": 0.0,
+        "v": 0.0
+      }
+    },
+    "paper_M2_1200": {
+      "upstream": {
+        "u": 0.0,
+        "v": 0.0
+      },
+      "near_body": {
+        "u": 0.0,
+        "v": 0.0
+      },
+      "wake": {
+        "u": 0.0,
+        "v": 0.0
+      }
+    },
+    "legacy_segmented_40k_reference": {
+      "upstream": {
+        "u": 0.0,
+        "v": 0.07936507936507936
+      },
+      "near_body": {
+        "u": 0.031746031746031744,
+        "v": 0.2222222222222222
+      },
+      "wake": {
+        "u": 0.20634920634920634,
+        "v": 0.40476190476190477
+      }
+    },
+    "dense_encoder_reference": {
+      "upstream": {
+        "u": 1.0,
+        "v": 1.0
+      },
+      "near_body": {
+        "u": 1.0,
+        "v": 1.0
+      },
+      "wake": {
+        "u": 1.0,
+        "v": 1.0
+      }
+    }
+  },
+  "choice": "spatial low-rank decoder as a separate matched-supervision ablation; do not insert the existing rank-16 dense-trained weights",
+  "confound": "legacy model fitted cycle-three sensors; encoder used dense history, dense cycle-three selection and current sensors; comparisons are descriptive"
+}

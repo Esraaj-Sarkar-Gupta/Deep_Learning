@@ -1,0 +1,139 @@
+{
+  "seed": 20261202,
+  "cylinder": {
+    "path": "Data/prepared/cylinder_crop.npz",
+    "bytes": 97499746,
+    "shapes": {
+      "xy": [
+        43855,
+        2
+      ],
+      "times": [
+        201
+      ],
+      "fields": [
+        201,
+        43855,
+        3
+      ],
+      "re": []
+    },
+    "time": [
+      400.0,
+      420.0
+    ],
+    "dt_median": 0.10000000000002274,
+    "coordinate_bounds": [
+      [
+        -1.4993349313735962,
+        -1.9999656677246094
+      ],
+      [
+        7.9992852210998535,
+        1.999630331993103
+      ]
+    ],
+    "period": 6.066398974870424,
+    "sampled_nodes": 4096,
+    "sample_seed": 20261202,
+    "recurrence_frames": 140,
+    "recurrence_rmse": [
+      0.00024481624904276365,
+      0.00042073275994383724
+    ],
+    "recurrence_relative_l2_percent": [
+      0.03172813458145601,
+      0.16358820788743628
+    ],
+    "probe_coordinates": [
+      [
+        0.9978231191635132,
+        -0.009420699439942837
+      ],
+      [
+        3.9964964389801025,
+        -0.009305941872298717
+      ]
+    ]
+  },
+  "airfoil": {
+    "path": "PINN/runs/airfoil_local/prepared.npz",
+    "bytes": 619378718,
+    "shapes": {
+      "xy": [
+        300084,
+        2
+      ],
+      "fields": [
+        257,
+        300084,
+        2
+      ],
+      "times": [
+        257
+      ],
+      "steps": [
+        257
+      ],
+      "re": []
+    },
+    "time": [
+      36.211200000000005,
+      42.5088
+    ],
+    "dt_median": 0.02459999999999951,
+    "coordinate_bounds": [
+      [
+        -1.4861600399017334,
+        -1.4822900295257568
+      ],
+      [
+        5.996399879455566,
+        1.4822900295257568
+      ]
+    ],
+    "period": 1.5707963267948966,
+    "sampled_nodes": 4096,
+    "sample_seed": 20261202,
+    "recurrence_frames": 193,
+    "recurrence_rmse": [
+      0.0013913269956308035,
+      0.001455092944555236
+    ],
+    "recurrence_relative_l2_percent": [
+      0.12332350243671047,
+      0.3117410340739478
+    ],
+    "probe_coordinates": [
+      [
+        0.5699999928474426,
+        6.912740104780823e-07
+      ],
+      [
+        1.5000300407409668,
+        6.912740104780823e-07
+      ]
+    ]
+  },
+  "force_histories": {
+    "cylinder": {
+      "rows": 4222,
+      "time": [
+        0.0001,
+        500.03315
+      ]
+    },
+    "airfoil": {
+      "rows": 260000,
+      "time": [
+        0.0002,
+        52.0
+      ]
+    }
+  },
+  "airfoil_archive": {
+    "original_fields": 257,
+    "body_augmented_copies": 257
+  },
+  "interpretation": "Startup loads exist but startup dense fields were not found. Available fields are late periodic windows; recurrence is descriptive and does not prove exact periodicity."
+}

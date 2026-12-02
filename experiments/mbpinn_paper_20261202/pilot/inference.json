@@ -1,0 +1,14 @@
+{
+  "M0": {
+    "median_seconds": 0.9966438499395736,
+    "frames": 124,
+    "nodes": 300084,
+    "chunk": 8192
+  },
+  "M2": {
+    "median_seconds": 1.0072958499658853,
+    "frames": 124,
+    "nodes": 300084,
+    "chunk": 8192
+  }
+}
