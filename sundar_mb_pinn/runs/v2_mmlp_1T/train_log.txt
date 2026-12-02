@@ -1,0 +1,90 @@
+Job ID: 19235
+Compute node: cn02
+Started at: Wednesday 02 December 2026 04:22:54 AM IST
+Config: sundar_mb_pinn/configs/v2_mmlp_1T.json
+Run dir: sundar_mb_pinn/runs/v2_mmlp_1T
+Airfoil data: proprietary_data/300_1pt0/300_1pt0
+Python: /tmp/pinn_gautam.ganesh.ug24_d9uAoU/bin/python
+PyTorch: 2.7.1+cu128 CUDA: True NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb
+[sundar2025_v2_mmlp_1T_pvs] Variant=M2_TD+TLLR | Backbone=mmlp | BodyRelFeat=True | Device=cuda | RunDir=sundar_mb_pinn/runs/v2_mmlp_1T
+Loaded structured snapshot 1/257: AllinOne181056.dat
+Loaded structured snapshot 32/257: AllinOne184869.dat
+Loaded structured snapshot 64/257: AllinOne188805.dat
+Loaded structured snapshot 96/257: AllinOne192741.dat
+Loaded structured snapshot 128/257: AllinOne196677.dat
+Loaded structured snapshot 160/257: AllinOne200613.dat
+Loaded structured snapshot 192/257: AllinOne204549.dat
+Loaded structured snapshot 224/257: AllinOne208485.dat
+Loaded structured snapshot 256/257: AllinOne212421.dat
+Loaded structured snapshot 257/257: AllinOne212544.dat
+Structured crop: Nx=661, Ny=491, T_frames=257, t=[36.2112, 42.5088] (4.01 plunging periods, T=1.5708), amp=0.2500, omega=4.0000
+
+=== Segment 1/4: frames [0, 65) | t in [36.2112, 37.7856] (1.00T) ===
+  Sampling (PVS): N_Bulk=77,569 (NF=78.7%), N_Inlet=10,660, N_IB=16,640, N_Phy=260,000, Unseen eval frames=56
+  MB-PINN (mmlp 100x10): 93,303 trainable params
+  Seg 1 Step       1/25000 | lr=1.0e-03 | 280.04 ms/it | Bulk=8.138e-01 IB=4.064e-01 Phy=1.179e+00 OV=0.00e+00 | Unseen rRMSE u=78.49% v=123.80% (R2_v=-0.5325) *BEST* | 0.3s
+  Seg 1 Step    2500/25000 | lr=9.8e-04 | 51.10 ms/it | Bulk=7.087e-03 IB=1.577e-01 Phy=5.872e-01 OV=0.00e+00 | Unseen rRMSE u= 6.10% v=14.18% (R2_v=0.9799) *BEST* | 128.0s
+  Seg 1 Step    5000/25000 | lr=9.1e-04 | 52.92 ms/it | Bulk=2.336e-03 IB=1.434e-01 Phy=2.765e-01 OV=0.00e+00 | Unseen rRMSE u= 4.20% v=10.05% (R2_v=0.9899) *BEST* | 260.3s
+  Seg 1 Step    7500/25000 | lr=8.0e-04 | 54.81 ms/it | Bulk=2.414e-03 IB=1.323e-01 Phy=3.130e-01 OV=0.00e+00 | Unseen rRMSE u= 3.41% v= 8.42% (R2_v=0.9929) *BEST* | 397.3s
+  Seg 1 Step   10000/25000 | lr=6.6e-04 | 54.28 ms/it | Bulk=4.308e-03 IB=8.813e-02 Phy=4.075e-01 OV=0.00e+00 | Unseen rRMSE u= 3.53% v= 8.95% (R2_v=0.9920) | 533.0s
+  Seg 1 Step   12500/25000 | lr=5.1e-04 | 53.89 ms/it | Bulk=1.475e-03 IB=7.974e-02 Phy=2.055e-01 OV=0.00e+00 | Unseen rRMSE u= 2.65% v= 6.26% (R2_v=0.9961) *BEST* | 667.7s
+  Seg 1 Step   15000/25000 | lr=3.6e-04 | 53.63 ms/it | Bulk=7.819e-04 IB=1.254e-01 Phy=9.335e-02 OV=0.00e+00 | Unseen rRMSE u= 2.29% v= 5.48% (R2_v=0.9970) *BEST* | 801.8s
+  Seg 1 Step   17500/25000 | lr=2.2e-04 | 53.68 ms/it | Bulk=5.983e-04 IB=7.955e-02 Phy=3.378e-01 OV=0.00e+00 | Unseen rRMSE u= 2.13% v= 5.20% (R2_v=0.9973) *BEST* | 936.0s
+  Seg 1 Step   20000/25000 | lr=1.1e-04 | 54.47 ms/it | Bulk=6.440e-04 IB=7.725e-02 Phy=7.826e-02 OV=0.00e+00 | Unseen rRMSE u= 1.98% v= 4.71% (R2_v=0.9978) *BEST* | 1072.2s
+  Seg 1 Step   22500/25000 | lr=4.4e-05 | 53.62 ms/it | Bulk=4.836e-04 IB=4.969e-02 Phy=6.837e-02 OV=0.00e+00 | Unseen rRMSE u= 1.88% v= 4.49% (R2_v=0.9980) *BEST* | 1206.2s
+  Seg 1 Step   25000/25000 | lr=2.0e-05 | 53.77 ms/it | Bulk=3.341e-04 IB=6.046e-02 Phy=4.906e-02 OV=0.00e+00 | Unseen rRMSE u= 1.84% v= 4.34% (R2_v=0.9981) *BEST* | 1340.7s
+  Loaded best Adam checkpoint (step 25000, unseen v rRMSE=4.34%)
+  Running L-BFGS polish (250 max_iter)...
+  L-BFGS ACCEPTED (15.4s): unseen u 1.84% -> 1.83%, v 4.34% -> 4.15%
+  >> Segment 1 DONE in 1357.5s | Unseen u: rRMSE=1.84%, RMSE=0.0208, R2=0.9974 | Unseen v: rRMSE=4.12%, RMSE=0.0202, R2=0.9983
+
+=== Segment 2/4: frames [62, 129) | t in [37.7364, 39.3600] (1.03T) ===
+  Sampling (PVS): N_Bulk=77,847 (NF=78.3%), N_Inlet=10,988, N_IB=17,152, N_Phy=268,000, Unseen eval frames=58
+  Transferred weights from Segment 1 (M2_TD+TLLR)
+  Overlap interface pool: 106,706 fluid points across frames [62, 65)
+  Seg 2 Step       1/15000 | lr=3.0e-04 | 65.02 ms/it | Bulk=6.470e-03 IB=6.620e-02 Phy=8.880e-01 OV=4.42e-03 | Unseen rRMSE u= 3.67% v= 8.47% (R2_v=0.9928) *BEST* | 0.1s
+  Seg 2 Step    2500/15000 | lr=2.8e-04 | 56.15 ms/it | Bulk=7.959e-04 IB=7.398e-02 Phy=7.547e-02 OV=1.91e-04 | Unseen rRMSE u= 1.86% v= 4.45% (R2_v=0.9980) *BEST* | 140.4s
+  Seg 2 Step    5000/15000 | lr=2.3e-04 | 56.74 ms/it | Bulk=4.866e-04 IB=6.244e-02 Phy=1.063e-01 OV=2.46e-04 | Unseen rRMSE u= 1.83% v= 4.16% (R2_v=0.9983) *BEST* | 282.2s
+  Seg 2 Step    7500/15000 | lr=1.6e-04 | 56.72 ms/it | Bulk=4.321e-04 IB=7.613e-02 Phy=1.743e-01 OV=9.60e-04 | Unseen rRMSE u= 1.68% v= 4.08% (R2_v=0.9983) *BEST* | 424.0s
+  Seg 2 Step   10000/15000 | lr=8.3e-05 | 56.37 ms/it | Bulk=5.997e-04 IB=4.358e-02 Phy=1.407e-01 OV=2.42e-04 | Unseen rRMSE u= 1.64% v= 3.78% (R2_v=0.9986) *BEST* | 565.0s
+  Seg 2 Step   12500/15000 | lr=2.9e-05 | 56.37 ms/it | Bulk=3.639e-04 IB=4.792e-02 Phy=4.134e-02 OV=1.26e-04 | Unseen rRMSE u= 1.56% v= 3.56% (R2_v=0.9987) *BEST* | 705.9s
+  Seg 2 Step   15000/15000 | lr=1.0e-05 | 56.35 ms/it | Bulk=3.834e-04 IB=4.049e-02 Phy=5.048e-02 OV=1.99e-04 | Unseen rRMSE u= 1.53% v= 3.50% (R2_v=0.9988) *BEST* | 846.8s
+  Loaded best Adam checkpoint (step 15000, unseen v rRMSE=3.50%)
+  Running L-BFGS polish (250 max_iter)...
+  L-BFGS ACCEPTED (16.1s): unseen u 1.53% -> 1.51%, v 3.50% -> 3.46%
+  >> Segment 2 DONE in 864.4s | Unseen u: rRMSE=1.50%, RMSE=0.0170, R2=0.9983 | Unseen v: rRMSE=3.46%, RMSE=0.0171, R2=0.9988
+
+=== Segment 3/4: frames [126, 193) | t in [39.3108, 40.9344] (1.03T) ===
+  Sampling (PVS): N_Bulk=77,745 (NF=78.3%), N_Inlet=10,988, N_IB=17,152, N_Phy=268,000, Unseen eval frames=58
+  Transferred weights from Segment 2 (M2_TD+TLLR)
+  Overlap interface pool: 106,660 fluid points across frames [126, 129)
+  Seg 3 Step       1/15000 | lr=3.0e-04 | 61.55 ms/it | Bulk=3.604e-04 IB=2.708e-02 Phy=5.008e-01 OV=8.99e-04 | Unseen rRMSE u= 2.42% v= 5.92% (R2_v=0.9965) *BEST* | 0.1s
+  Seg 3 Step    2500/15000 | lr=2.8e-04 | 57.05 ms/it | Bulk=6.763e-04 IB=5.464e-02 Phy=7.587e-02 OV=1.73e-04 | Unseen rRMSE u= 1.66% v= 3.72% (R2_v=0.9986) *BEST* | 142.6s
+  Seg 3 Step    5000/15000 | lr=2.3e-04 | 56.18 ms/it | Bulk=3.350e-04 IB=7.472e-02 Phy=5.124e-02 OV=1.70e-04 | Unseen rRMSE u= 1.67% v= 3.74% (R2_v=0.9986) | 283.1s
+  Seg 3 Step    7500/15000 | lr=1.6e-04 | 56.15 ms/it | Bulk=3.421e-04 IB=3.708e-02 Phy=7.269e-02 OV=1.80e-04 | Unseen rRMSE u= 1.50% v= 3.53% (R2_v=0.9988) *BEST* | 423.5s
+  Seg 3 Step   10000/15000 | lr=8.3e-05 | 56.16 ms/it | Bulk=2.313e-04 IB=3.334e-02 Phy=3.768e-02 OV=1.12e-04 | Unseen rRMSE u= 1.44% v= 3.19% (R2_v=0.9990) *BEST* | 563.9s
+  Seg 3 Step   12500/15000 | lr=2.9e-05 | 56.85 ms/it | Bulk=2.055e-04 IB=4.389e-02 Phy=5.013e-02 OV=7.79e-05 | Unseen rRMSE u= 1.44% v= 3.18% (R2_v=0.9990) *BEST* | 706.0s
+  Seg 3 Step   15000/15000 | lr=1.0e-05 | 56.31 ms/it | Bulk=1.848e-04 IB=4.992e-02 Phy=4.230e-02 OV=1.21e-04 | Unseen rRMSE u= 1.41% v= 3.13% (R2_v=0.9990) *BEST* | 846.8s
+  Loaded best Adam checkpoint (step 15000, unseen v rRMSE=3.13%)
+  Running L-BFGS polish (250 max_iter)...
+  L-BFGS REVERTED (16.1s): post v=3.19% > pre v=3.13%
+  >> Segment 3 DONE in 864.3s | Unseen u: rRMSE=1.41%, RMSE=0.0159, R2=0.9985 | Unseen v: rRMSE=3.12%, RMSE=0.0154, R2=0.9990
+
+=== Segment 4/4: frames [190, 257) | t in [40.8852, 42.5088] (1.03T) ===
+  Sampling (PVS): N_Bulk=77,787 (NF=78.3%), N_Inlet=10,988, N_IB=17,152, N_Phy=268,000, Unseen eval frames=58
+  Transferred weights from Segment 3 (M2_TD+TLLR)
+  Overlap interface pool: 106,696 fluid points across frames [190, 193)
+  Seg 4 Step       1/15000 | lr=3.0e-04 | 61.56 ms/it | Bulk=3.668e-04 IB=4.970e-02 Phy=5.290e-02 OV=1.30e-04 | Unseen rRMSE u= 2.57% v= 7.33% (R2_v=0.9946) *BEST* | 0.1s
+  Seg 4 Step    2500/15000 | lr=2.8e-04 | 56.09 ms/it | Bulk=7.513e-04 IB=7.731e-02 Phy=2.838e-01 OV=9.51e-05 | Unseen rRMSE u= 1.74% v= 4.03% (R2_v=0.9984) *BEST* | 140.2s
+  Seg 4 Step    5000/15000 | lr=2.3e-04 | 56.03 ms/it | Bulk=4.856e-04 IB=6.504e-02 Phy=5.908e-02 OV=7.83e-05 | Unseen rRMSE u= 1.54% v= 3.73% (R2_v=0.9986) *BEST* | 280.3s
+  Seg 4 Step    7500/15000 | lr=1.6e-04 | 56.62 ms/it | Bulk=3.893e-04 IB=3.846e-02 Phy=3.844e-02 OV=6.94e-05 | Unseen rRMSE u= 1.47% v= 3.29% (R2_v=0.9989) *BEST* | 421.9s
+  Seg 4 Step   10000/15000 | lr=8.3e-05 | 56.39 ms/it | Bulk=3.175e-04 IB=7.710e-02 Phy=3.746e-02 OV=5.25e-05 | Unseen rRMSE u= 1.45% v= 3.42% (R2_v=0.9988) | 562.8s
+  Seg 4 Step   12500/15000 | lr=2.9e-05 | 55.67 ms/it | Bulk=3.297e-04 IB=7.099e-02 Phy=4.145e-02 OV=8.18e-05 | Unseen rRMSE u= 1.38% v= 3.22% (R2_v=0.9990) *BEST* | 702.0s
+  Seg 4 Step   15000/15000 | lr=1.0e-05 | 55.53 ms/it | Bulk=2.100e-04 IB=6.064e-02 Phy=3.792e-02 OV=5.32e-05 | Unseen rRMSE u= 1.34% v= 3.01% (R2_v=0.9991) *BEST* | 840.8s
+  Loaded best Adam checkpoint (step 15000, unseen v rRMSE=3.01%)
+  Running L-BFGS polish (250 max_iter)...
+  L-BFGS ACCEPTED (16.1s): unseen u 1.34% -> 1.32%, v 3.01% -> 2.93%
+  >> Segment 4 DONE in 858.3s | Unseen u: rRMSE=1.31%, RMSE=0.0149, R2=0.9987 | Unseen v: rRMSE=2.91%, RMSE=0.0144, R2=0.9992
+
+All 4 segments complete in 3945.4s | Median speed: 56.12 ms/iter | Mean Unseen u rRMSE=1.51% (R2=0.9982), v rRMSE=3.40% (R2=0.9988)
+Finished at: Wednesday 02 December 2026 05:30:15 AM IST

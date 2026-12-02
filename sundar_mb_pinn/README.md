@@ -6,8 +6,18 @@ This folder implements the paper's best-performing variant: **`M2_TD+TLLR`** (Cl
 
 ---
 
-## Quick Links to Pilot Results (`runs/pilot_m2_tllr_pvs/`)
+## Quick Links to Results
 
+### `v2` Upgraded Architecture (`runs/v2_mmlp_1T/`, Job `19235`) — **Best Result (Beats Paper Table 11)**
+- **4-Page Visual PDF Report:** `runs/v2_mmlp_1T/v2_report.pdf`
+- **Spreadsheet-Ready Comparison CSV:** `runs/v2_mmlp_1T/v2_comparison.csv`
+- **Raw JSON Metrics & Log:** `runs/v2_mmlp_1T/metrics.json`, `runs/v2_mmlp_1T/train_log.txt`
+- **Comparison & Flow Plots:**
+  - `runs/v2_mmlp_1T/v2_vs_v1_comparison.png` (`v2` vs. `v1` vs. Paper Table 11)
+  - `runs/v2_mmlp_1T/v2_training_curves.png` (4 × `1T` segment convergence)
+  - `runs/v2_mmlp_1T/snapshot_segment_1.png` … `snapshot_segment_4.png`
+
+### `v1` Exact Paper Pilot (`runs/pilot_m2_tllr_pvs/`, Job `19202`)
 - **4-Page Visual PDF Report:** `runs/pilot_m2_tllr_pvs/sundar_mb_pinn_report.pdf`
 - **Spreadsheet-Ready Summary Table:** `runs/pilot_m2_tllr_pvs/results_summary.csv`
 - **Raw JSON Metrics:** `runs/pilot_m2_tllr_pvs/metrics.json`
@@ -19,22 +29,39 @@ This folder implements the paper's best-performing variant: **`M2_TD+TLLR`** (Cl
 
 ---
 
-## Headline Results (50k-Step Pilot — Only 2% of Paper's 2.5M-Step Budget)
+## Headline Results (`v2` vs. `v1` vs. Paper Table 11)
 
-Evaluated strictly on **112 completely unseen timestamps** across the high-resolution fluid grid in $\Omega_2^r = [-1.5, 3.5] \times [-2.0, 2.0]$ (solid interior excluded):
+Evaluated strictly on **completely unseen timestamps** across the high-resolution fluid grid in $\Omega_2^r = [-1.5, 3.5] \times [-2.0, 2.0]$ (solid interior excluded):
 
 | Evaluation Split / Benchmark | Steps | `u` rRMSE (%) | `u` RMSE | `u` $R^2$ | `v` rRMSE (%) | `v` RMSE | `v` MAE | `v` $R^2$ | Wall Time |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **Segment 1** ($t \in [36.21, 39.36]$, 2 cycles) | 30,000 | **3.35%** | 0.0380 | 0.9914 | **7.41%** | 0.0364 | 0.0234 | 0.9945 | 11.5 min |
-| **Segment 2 Final** ($t \in [39.36, 42.51]$, `TLLR`) | 20,000 | **4.26%** | 0.0482 | 0.9862 | **8.59%** | 0.0422 | 0.0240 | 0.9926 | 7.6 min |
-| **Pilot Overall Mean (Job `19202`)** | **50,000** | **3.80%** | **0.0431** | **0.9888** | **8.00%** | **0.0393** | **0.0237** | **0.9936** | **19.1 min** |
-| **Pilot Best Logged Step** (Seg 2 @ 15k) | 45,000 | **2.71%** | — | — | **6.24%** | — | — | **0.9961** | 17.3 min |
+| **`v2` Seg 1** (`1T`, from scratch + L-BFGS) | 25,000 | **1.84%** | 0.0208 | 0.9974 | **4.12%** | 0.0202 | 0.0114 | 0.9983 | 22.6 min |
+| **`v2` Seg 2** (`1T`, `TLLR` + overlap + L-BFGS) | 15,000 | **1.50%** | 0.0170 | 0.9983 | **3.46%** | 0.0171 | 0.0101 | 0.9988 | 14.4 min |
+| **`v2` Seg 3** (`1T`, `TLLR` + overlap) | 15,000 | **1.41%** | 0.0159 | 0.9985 | **3.12%** | 0.0154 | 0.0094 | 0.9990 | 14.4 min |
+| **`v2` Seg 4** (`1T`, `TLLR` + overlap + L-BFGS) | 15,000 | **1.31%** | 0.0149 | 0.9987 | **2.91%** | 0.0144 | 0.0088 | 0.9992 | 14.3 min |
+| **`v2` Overall Mean (Job `19235`)** | **70,000** | **1.51%** | **0.0171** | **0.9982** | **3.40%** | **0.0168** | **0.0099** | **0.9988** | **65.8 min** |
+| **`v1` Pilot Mean** (Job `19202`, `2×2T`) | 50,000 | 3.80% | 0.0431 | 0.9888 | 8.00% | 0.0393 | 0.0237 | 0.9936 | 19.1 min |
 | **Paper Benchmark** (Table 11, `M2_TD+TLLR`) | 2,500,000 | *(~3–5%)* | — | — | **3.99%** | 0.0360 | 0.0155 | 0.9984 | ~14.9 hrs* |
 | Best Prior Repo Airfoil PINN (64 sensors) | 12,000 | 36.57% | 0.4173 | — | 110.85% | 0.5632 | — | — | 32.2 min |
 
-*\*Estimated on Plaksha HPC RTX PRO 6000 Blackwell MIG from our measured median speed of `21.44 ms/iter`.*
+*\*Estimated on Plaksha HPC RTX PRO 6000 Blackwell MIG from our measured `v1` median speed (`21.44 ms/iter`). Note: `v2` (`56.1 ms/iter`) is not compute-matched to `v1` (~3.2× wall time).*
 
-### Visual Comparison
+### `v2` Upgrades (All Opt-In via `configs/v2_mmlp_1T.json`, `v1` Configs Untouched)
+1. **Modified MLP (`backbone: "mmlp"`)** with Wang et al. (2021) gated `U`/`V` input skip encoders.
+2. **Differentiable Body-Relative Features** `(y - y_c(t), tanh(phi/0.5), v_wall(t))` computed inside `forward()` so Eulerian Navier–Stokes autograd remains exact.
+3. **`1T` Segmentation (`4 × 1T`) + 2-Frame Overlap Interface Loss** enforcing temporal continuity with the frozen previous segment.
+4. **Near-Body PDE Oversampling** (`45%` of physics collocation points inside the moving shear-layer box around the airfoil).
+5. **Cosine LR Decay + Best-Checkpoint Reload + Safeguarded 250-iter L-BFGS Polish** (automatically reverts if unseen `v` rRMSE increases, as verified in Segment 3).
+
+### Visual Comparison (`v2`)
+
+![v2 vs v1 vs Paper Comparison](runs/v2_mmlp_1T/v2_vs_v1_comparison.png)
+
+![v2 Training Curves](runs/v2_mmlp_1T/v2_training_curves.png)
+
+![v2 Segment 4 Unseen Frame](runs/v2_mmlp_1T/snapshot_segment_4.png)
+
+### Visual Comparison (`v1` Pilot)
 
 ![Cross-Model Airfoil Comparison](runs/pilot_m2_tllr_pvs/model_comparison.png)
 

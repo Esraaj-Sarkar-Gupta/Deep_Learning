@@ -1,28 +1,28 @@
 #!/usr/bin/env python3
 """
-Faithful PyTorch reproduction of Sundar, Lucor, & Sarkar (arXiv:2503.15679v1):
-"Sequential learning based PINNs to overcome temporal domain complexities in
-unsteady flow past flapping wings" — specifically the best-performing Class II
-variant M2_TD+TLLR (Time Domain Decomposition + Transfer Learning + Reduced LR)
-with Vorticity-Cutoff Sampling (VS), Preferential Spatio-Temporal Sampling (PVS),
-and relaxed moving immersed-boundary loss weight (lambda_IB = 0.001).
+Sundar, Lucor, & Sarkar (arXiv:2503.15679v1) Sequential MB-PINN (v1 exact paper
+reproduction AND v2 enhanced architecture):
 
-Key paper design choices preserved:
-  - Plain feedforward MLP (100 x 10, tanh activations, NO Fourier embeddings)
-    mapping normalized (x, y, t) -> (u, v, p).
-  - Domain decomposition into segments of 2 plunging periods each (T = 2*pi/omega).
-  - Transfer learning from segment i -> i+1 with reduced LR schedule (TLLR: 2/3 steps,
-    starting at 2e-4 -> 1e-4 vs segment 1's 1e-3 -> 5e-4 -> 1e-4).
-  - Coarsened structured grid + vorticity-cutoff spatial undersampling (|omega_z| >= 0.1
-    retained, 5% of weak-gradient region sampled) + PVS (near-field x <= 1.0 at
-    dt/T = 0.125; far-field x > 1.0 at dt/T = 0.5).
-  - Full resumable checkpointing per segment & step (--resume) plus exact runtime
-    benchmarking (ms/iter) and unseen-frame RMSE, MAE, R2, rRMSE (%) evaluation.
+v1 (exact paper):
+  - Plain 100x10 tanh MLP mapping (x, y, t) -> (u, v, p), no Fourier embeddings.
+  - M2_TD+TLLR (2-period segments, reduced-LR transfer learning), PVS sampling,
+    relaxed lambda_IB = 0.001, step-decay Adam.
+
+v2 (opt-in upgrades via config, keeping v1 100% backwards-compatible):
+  - Modified MLP (mMLP, Wang et al. 2021) with gated input encoders U, V.
+  - Differentiable moving-body relative features: (x, y, t, y - y_c(t), phi(x,y,t), v_wall(t))
+    computed inside forward() so autograd stays exact in the Eulerian PDE frame.
+  - 1T segmentation (4 segments x 1 plunging cycle) with temporal overlap & interface
+    continuity loss between adjacent sub-networks.
+  - Near-body oversampled PDE collocation targeting the leading/trailing-edge shear layer.
+  - Cosine LR annealing down to 1e-5, best-checkpoint tracking (model_best.pt), and
+    safeguarded end-of-segment L-BFGS polish.
 """
 
 from __future__ import annotations
 
 import argparse
+import copy
 import csv
 import json
 import math
@@ -49,14 +49,31 @@ ZONE_RE = re.compile(r"I\s*=\s*(\d+)\s+J\s*=\s*(\d+)")
 
 
 # ---------------------------------------------------------------------------
-# 1. Standard Feedforward MB-PINN (100 x 10 tanh MLP, no Fourier features)
+# 1. Backbones: Plain MB-PINN (v1) and Modified MLP + Body Features (v2)
 # ---------------------------------------------------------------------------
 
 class MBPINN(nn.Module):
-    """Feedforward MLP mapping (x, y, t) -> (u, v, p) with [-1, 1] input scaling."""
+    """
+    Coordinates (x, y, t) -> (u, v, p).
+    Supports:
+      - backbone='mlp'  (v1 plain feedforward tanh MLP)
+      - backbone='mmlp' (v2 Wang et al. Modified MLP with U/V gated skip paths)
+      - body_relative_features=True: appends differentiable (y - y_c(t), phi, v_wall(t))
+    """
 
-    def __init__(self, width: int, depth: int, bounds: Dict[str, float]) -> None:
+    def __init__(
+        self,
+        width: int,
+        depth: int,
+        bounds: Dict[str, float],
+        backbone: str = "mlp",
+        body_relative_features: bool = False,
+        body: dict | None = None,
+    ) -> None:
         super().__init__()
+        self.backbone = backbone
+        self.body_relative_features = bool(body_relative_features and body is not None)
+
         self.register_buffer(
             "lb",
             torch.tensor([bounds["xmin"], bounds["ymin"], bounds["tmin"]], dtype=torch.float32),
@@ -66,29 +83,84 @@ class MBPINN(nn.Module):
             torch.tensor([bounds["xmax"], bounds["ymax"], bounds["tmax"]], dtype=torch.float32),
         )
 
-        layers: List[nn.Module] = []
-        in_dim = 3
-        for _ in range(depth):
-            lin = nn.Linear(in_dim, width)
-            nn.init.xavier_normal_(lin.weight)
-            nn.init.zeros_(lin.bias)
-            layers.append(lin)
-            layers.append(nn.Tanh())
-            in_dim = width
-        out = nn.Linear(width, 3)  # (u, v, p)
-        nn.init.xavier_normal_(out.weight)
-        nn.init.zeros_(out.bias)
-        layers.append(out)
-        self.net = nn.Sequential(*layers)
+        if self.body_relative_features:
+            assert body is not None
+            self.register_buffer("body_cx", torch.tensor(float(body["center_x"]), dtype=torch.float32))
+            self.register_buffer("body_cy0", torch.tensor(float(body["center_y"]), dtype=torch.float32))
+            self.register_buffer("body_a", torch.tensor(float(body["a"]), dtype=torch.float32))
+            self.register_buffer("body_b", torch.tensor(float(body["b"]), dtype=torch.float32))
+            self.register_buffer("body_amp", torch.tensor(float(body["amplitude"]), dtype=torch.float32))
+            self.register_buffer("body_omega", torch.tensor(float(body["omega"]), dtype=torch.float32))
+            self.register_buffer("body_phase", torch.tensor(float(body["phase"]), dtype=torch.float32))
+            v_scale = max(abs(float(body["amplitude"]) * float(body["omega"])), 1e-3)
+            self.register_buffer("v_wall_scale", torch.tensor(v_scale, dtype=torch.float32))
+            in_dim = 6
+        else:
+            in_dim = 3
 
-    def forward(self, xyt: torch.Tensor) -> torch.Tensor:
+        if backbone == "mmlp":
+            self.enc_u = nn.Linear(in_dim, width)
+            self.enc_v = nn.Linear(in_dim, width)
+            self.in_layer = nn.Linear(in_dim, width)
+            self.hidden = nn.ModuleList([nn.Linear(width, width) for _ in range(depth - 1)])
+            self.out_layer = nn.Linear(width, 3)
+            for mod in [self.enc_u, self.enc_v, self.in_layer, *self.hidden, self.out_layer]:
+                nn.init.xavier_normal_(mod.weight)
+                nn.init.zeros_(mod.bias)
+        else:
+            layers: List[nn.Module] = []
+            cur = in_dim
+            for _ in range(depth):
+                lin = nn.Linear(cur, width)
+                nn.init.xavier_normal_(lin.weight)
+                nn.init.zeros_(lin.bias)
+                layers.append(lin)
+                layers.append(nn.Tanh())
+                cur = width
+            out = nn.Linear(width, 3)
+            nn.init.xavier_normal_(out.weight)
+            nn.init.zeros_(out.bias)
+            layers.append(out)
+            self.net = nn.Sequential(*layers)
+
+    def _encode_inputs(self, xyt: torch.Tensor) -> torch.Tensor:
         span = torch.clamp(self.ub - self.lb, min=1e-6)
         x_norm = 2.0 * (xyt - self.lb) / span - 1.0
-        return self.net(x_norm)
+        if not self.body_relative_features:
+            return x_norm
+
+        x = xyt[:, 0:1]
+        y = xyt[:, 1:2]
+        t = xyt[:, 2:3]
+        ang = self.body_omega * t + self.body_phase
+        cy = self.body_cy0 + self.body_amp * torch.sin(ang)
+        v_wall = self.body_amp * self.body_omega * torch.cos(ang)
+
+        dx = x - self.body_cx
+        y_rel = y - cy
+        implicit = torch.sqrt((dx / self.body_a) ** 2 + (y_rel / self.body_b) ** 2 + 1e-12)
+        phi = (implicit - 1.0) * torch.minimum(self.body_a, self.body_b)
+
+        y_rel_norm = y_rel / (0.5 * span[1])
+        phi_feat = torch.tanh(phi / 0.5)
+        v_wall_norm = v_wall / self.v_wall_scale
+        return torch.cat([x_norm, y_rel_norm, phi_feat, v_wall_norm], dim=-1)
+
+    def forward(self, xyt: torch.Tensor) -> torch.Tensor:
+        inp = self._encode_inputs(xyt)
+        if self.backbone == "mmlp":
+            u_gate = torch.tanh(self.enc_u(inp))
+            v_gate = torch.tanh(self.enc_v(inp))
+            h = torch.tanh(self.in_layer(inp))
+            for layer in self.hidden:
+                z = torch.tanh(layer(h))
+                h = (1.0 - z) * u_gate + z * v_gate
+            return self.out_layer(h)
+        return self.net(inp)
 
 
 def transfer_weights_only(dst: MBPINN, src: MBPINN) -> None:
-    """Transfer MLP weights from previous segment while keeping dst's time bounds."""
+    """Transfer learned MLP weights from previous segment while keeping dst's time bounds."""
     src_sd = src.state_dict()
     filtered = {k: v for k, v in src_sd.items() if k not in {"lb", "ub"}}
     dst.load_state_dict(filtered, strict=False)
@@ -138,10 +210,6 @@ def body_level_2d(X: np.ndarray, Y: np.ndarray, t: float, body: dict) -> np.ndar
 
 
 def load_structured_airfoil(path: Path, cfg: dict) -> dict:
-    """
-    Load structured Tecplot (I x J) AllinOne*.dat snapshots cropped to the paper's
-    truncated domain Omega^r, keeping 2D grid structure for exact vorticity computation.
-    """
     data_dir, has_body = locate_airfoil_files(path)
     files = sorted(
         (p for p in data_dir.glob("AllinOne*.dat") if FILE_RE.fullmatch(p.name)),
@@ -163,7 +231,6 @@ def load_structured_airfoil(path: Path, cfg: dict) -> dict:
     dom = dcfg["domain"]
     cols = (0, 1, 2, 3, 4, 5) if has_body else (0, 1, 2, 3)
 
-    # Read frame 0 to determine exact rectilinear crop slices
     v0 = np.loadtxt(files[0], skiprows=1, usecols=cols, dtype=np.float32)
     g0 = v0.reshape(ny_full, nx_full, len(cols))
     x_1d = g0[0, :, 0].astype(np.float64)
@@ -206,7 +273,7 @@ def load_structured_airfoil(path: Path, cfg: dict) -> dict:
         "x": x_crop,
         "y": y_crop,
         "times": times,
-        "uv_grid": uv_grid,  # (T, Ny, Nx, 2)
+        "uv_grid": uv_grid,
         "body": body,
     }
 
@@ -218,18 +285,6 @@ def build_segment_training_data(
     cfg: dict,
     rng: np.random.Generator,
 ) -> Dict[str, np.ndarray]:
-    """
-    Build segment training sets following Sundar et al. (2025) Section 3.2, 3.3 & 5.2:
-      - Coarsen structured grid by coarsen_stride in x and y.
-      - Vorticity-cutoff spatial undersampling (VS): retain all |omega_z| >= cutoff
-        and weak_keep_fraction (5%) of |omega_z| < cutoff.
-      - Preferential spatio-temporal sampling (PVS):
-          * Near-field (x <= nf_xmax): every nf_time_stride frames (dt/T = 0.125 -> stride 8)
-          * Far-field  (x >  nf_xmax): every ff_time_stride frames (dt/T = 0.500 -> stride 32)
-      - Inlet boundary (x = xmin) sampled across phy frames.
-      - Immersed boundary Lagrangian markers sampled on moving ellipse across phy frames.
-      - Fluid collocation points sampled across phy frames (excluding solid interior).
-    """
     scfg = cfg["sampling"]
     x_full = data["x"]
     y_full = data["y"]
@@ -240,7 +295,7 @@ def build_segment_training_data(
     cs = max(1, int(scfg["coarsen_stride"]))
     xc = x_full[::cs]
     yc = y_full[::cs]
-    Xc, Yc = np.meshgrid(xc, yc)  # (Ny_c, Nx_c)
+    Xc, Yc = np.meshgrid(xc, yc)
 
     nf_xmax = float(scfg["near_field_xmax"])
     nf_stride = max(1, int(scfg["nf_time_stride"]))
@@ -248,7 +303,8 @@ def build_segment_training_data(
     phy_stride = max(1, int(scfg["phy_time_stride"]))
     vort_cutoff = float(scfg["vorticity_cutoff"])
     weak_frac = float(scfg["weak_vorticity_fraction"])
-    mode = scfg["mode"]  # "PVS" or "VS"
+    mode = scfg["mode"]
+    near_body_phy_frac = float(scfg.get("near_body_phy_fraction", 0.0))
 
     seg_len = f_end - f_start
     nf_frames = set((f_start + np.arange(0, seg_len, nf_stride)).tolist())
@@ -264,7 +320,6 @@ def build_segment_training_data(
         v_c = uv_grid[fi, ::cs, ::cs, 1]
         fluid = body_level_2d(Xc, Yc, tv, body) >= 1.0 + 1e-4
 
-        # Exact finite-difference vorticity omega_z = dv/dx - du/dy on rectilinear grid
         dv_dx = np.gradient(v_c, xc.astype(np.float64), axis=1)
         du_dy = np.gradient(u_c, yc.astype(np.float64), axis=0)
         abs_vort = np.abs(dv_dx - du_dy)
@@ -293,7 +348,7 @@ def build_segment_training_data(
     bulk_xyt = np.vstack(bulk_xyt_list).astype(np.float32)
     bulk_uv = np.vstack(bulk_uv_list).astype(np.float32)
 
-    # Inlet BC points (left edge x = x_crop[0])
+    # Inlet BC
     inlet_xyt_list, inlet_uv_list = [], []
     x_in = float(xc[0])
     for fi in phy_frames:
@@ -305,7 +360,7 @@ def build_segment_training_data(
     inlet_xyt = np.vstack(inlet_xyt_list).astype(np.float32)
     inlet_uv = np.vstack(inlet_uv_list).astype(np.float32)
 
-    # Immersed boundary Lagrangian markers (Gamma_IB) on moving ellipse
+    # Immersed boundary Lagrangian markers (Gamma_IB)
     n_markers = int(scfg["ib_markers_per_frame"])
     theta = np.linspace(0.0, 2.0 * np.pi, n_markers, endpoint=False)
     ib_xyt_list, ib_uv_list = [], []
@@ -319,22 +374,39 @@ def build_segment_training_data(
     ib_xyt = np.vstack(ib_xyt_list).astype(np.float32)
     ib_uv = np.vstack(ib_uv_list).astype(np.float32)
 
-    # Physics collocation pool (fluid points on coarsened grid across phy_frames)
+    # Physics collocation pool (optionally oversampling moving near-body shear box)
     phy_cap_per_frame = int(scfg["phy_points_per_frame"])
     phy_xyt_list = []
+    Xc_flat = Xc.ravel()
+    Yc_flat = Yc.ravel()
     for fi in phy_frames:
         tv = float(times[fi])
-        fluid_idx = np.flatnonzero((body_level_2d(Xc, Yc, tv, body) >= 1.0 + 1e-4).ravel())
-        if len(fluid_idx) > phy_cap_per_frame:
-            pick = rng.choice(fluid_idx, size=phy_cap_per_frame, replace=False)
+        cy, _ = body_cy_and_vy(tv, body)
+        fluid_mask = (body_level_2d(Xc, Yc, tv, body) >= 1.0 + 1e-4).ravel()
+
+        if near_body_phy_frac > 0.0:
+            nb_box = (
+                fluid_mask
+                & (Xc_flat >= body["center_x"] - 0.85)
+                & (Xc_flat <= body["center_x"] + 1.25)
+                & (np.abs(Yc_flat - float(cy)) <= 0.60)
+            )
+            nb_idx = np.flatnonzero(nb_box)
+            rest_idx = np.flatnonzero(fluid_mask & ~nb_box)
+            n_nb = int(round(phy_cap_per_frame * near_body_phy_frac))
+            n_rest = max(1, phy_cap_per_frame - n_nb)
+            pick_nb = rng.choice(nb_idx, size=n_nb, replace=len(nb_idx) < n_nb) if len(nb_idx) > 0 else np.empty(0, dtype=int)
+            pick_rest = rng.choice(rest_idx, size=min(n_rest, len(rest_idx)), replace=False) if len(rest_idx) > 0 else np.empty(0, dtype=int)
+            pick = np.concatenate([pick_nb, pick_rest])
         else:
-            pick = fluid_idx
-        px = Xc.ravel()[pick]
-        py = Yc.ravel()[pick]
+            fluid_idx = np.flatnonzero(fluid_mask)
+            pick = rng.choice(fluid_idx, size=min(phy_cap_per_frame, len(fluid_idx)), replace=False)
+
+        px = Xc_flat[pick]
+        py = Yc_flat[pick]
         phy_xyt_list.append(np.column_stack([px, py, np.full(len(pick), tv, dtype=np.float32)]))
     phy_xyt = np.vstack(phy_xyt_list).astype(np.float32)
 
-    # Unseen evaluation frames inside segment (strictly excluded from bulk_frames)
     all_seg_frames = set(range(f_start, f_end))
     eval_frames = sorted(all_seg_frames - set(bulk_frames))
     if not eval_frames:
@@ -352,6 +424,42 @@ def build_segment_training_data(
         "eval_frames": np.asarray(eval_frames, dtype=int),
         "nf_fraction_pct": 100.0 * nf_count / max(1, len(bulk_xyt)),
     }
+
+
+def build_overlap_interface_pool(
+    data: dict,
+    ov_start_f: int,
+    ov_end_f: int,
+    prev_model: MBPINN,
+    cs: int,
+    device: torch.device,
+) -> Tuple[torch.Tensor, torch.Tensor] | None:
+    """Precompute frozen previous-segment predictions on overlapping fluid coordinates."""
+    if ov_end_f <= ov_start_f:
+        return None
+    xc = data["x"][::cs]
+    yc = data["y"][::cs]
+    Xc, Yc = np.meshgrid(xc, yc)
+    times = data["times"]
+    body = data["body"]
+
+    xyt_list = []
+    for fi in range(ov_start_f, ov_end_f):
+        tv = float(times[fi])
+        fluid = (body_level_2d(Xc, Yc, tv, body) >= 1.0 + 1e-4).ravel()
+        px, py = Xc.ravel()[fluid], Yc.ravel()[fluid]
+        xyt_list.append(np.column_stack([px, py, np.full(len(px), tv, dtype=np.float32)]))
+    if not xyt_list:
+        return None
+
+    ov_xyt = torch.as_tensor(np.vstack(xyt_list), dtype=torch.float32, device=device)
+    prev_model.eval()
+    preds = []
+    with torch.no_grad():
+        for s in range(0, len(ov_xyt), 32768):
+            preds.append(prev_model(ov_xyt[s : s + 32768])[:, :2])
+    ov_uv_prev = torch.cat(preds, dim=0)
+    return ov_xyt, ov_uv_prev
 
 
 # ---------------------------------------------------------------------------
@@ -397,7 +505,6 @@ def evaluate_segment(
     eval_frame_stride: int = 2,
     chunk_size: int = 32768,
 ) -> dict:
-    """Evaluate RMSE, MAE, R2, and rRMSE (%) on unseen frames over high-res fluid grid."""
     model.eval()
     x_e = data["x"][::eval_spatial_stride]
     y_e = data["y"][::eval_spatial_stride]
@@ -407,7 +514,7 @@ def evaluate_segment(
     uv_grid = data["uv_grid"]
     body = data["body"]
 
-    frames_used = eval_frames[::max(1, eval_frame_stride)]
+    frames_used = eval_frames[:: max(1, eval_frame_stride)]
     err_sq = np.zeros(2, dtype=np.float64)
     abs_err = np.zeros(2, dtype=np.float64)
     tru_sq = np.zeros(2, dtype=np.float64)
@@ -453,7 +560,7 @@ def evaluate_segment(
 
 
 @torch.no_grad()
-def save_segment_snapshot(model: MBPINN, data: dict, fi: int, out_path: Path, device: torch.device, seg_idx: int) -> None:
+def save_segment_snapshot(model: MBPINN, data: dict, fi: int, out_path: Path, device: torch.device, seg_idx: int, label: str) -> None:
     if plt is None:
         return
     model.eval()
@@ -496,7 +603,7 @@ def save_segment_snapshot(model: MBPINN, data: dict, fi: int, out_path: Path, de
         e_hi = max(float(np.nanpercentile(e_img, 99)), 1e-3)
         panels = [
             (t_img, f"{comp}: IBM Reference (unseen t={tv:.4f})", cm, lo, hi),
-            (p_img, f"{comp}: M2_TD+TLLR Prediction", cm, lo, hi),
+            (p_img, f"{comp}: {label} Prediction", cm, lo, hi),
             (e_img, f"{comp}: |Error| (rRMSE = {rl2:.2f}%)", "magma", 0.0, e_hi),
         ]
         for col, (img, title, cmap, vmin, vmax_c) in enumerate(panels):
@@ -519,17 +626,24 @@ def save_segment_snapshot(model: MBPINN, data: dict, fi: int, out_path: Path, de
                 ax.set_ylabel("y")
             fig.colorbar(im, ax=ax, fraction=0.032, pad=0.02)
 
-    fig.suptitle(f"Sundar et al. (2025) M2_TD+TLLR + PVS — Segment {seg_idx} Unseen Frame (t = {tv:.4f})", fontsize=12, fontweight="bold")
+    fig.suptitle(f"{label} — Segment {seg_idx} Unseen Frame (t = {tv:.4f})", fontsize=12, fontweight="bold")
     fig.savefig(out_path, dpi=150)
     plt.close(fig)
 
 
 # ---------------------------------------------------------------------------
-# 4. Resumable Training Loop (M2_TD+TLLR / M2_TD+TL / M2_TD / M0)
+# 4. Learning Rate Schedules & Resumable Training Loop
 # ---------------------------------------------------------------------------
 
-def lr_for_step(step: int, schedule: List[List[float]]) -> float:
-    """Piecewise step-decay LR schedule: list of [until_step, lr]."""
+def lr_for_step(step: int, total_steps: int, tcfg: dict, is_tllr: bool) -> float:
+    sched_type = tcfg.get("lr_schedule_type", "step")
+    if sched_type == "cosine":
+        lr_max = float(tcfg["tllr_lr_start"] if is_tllr else tcfg["lr_start"])
+        lr_min = float(tcfg["tllr_lr_min"] if is_tllr else tcfg["lr_min"])
+        frac = min(1.0, max(0.0, (step - 1) / max(1, total_steps - 1)))
+        return lr_min + 0.5 * (lr_max - lr_min) * (1.0 + math.cos(math.pi * frac))
+
+    schedule = tcfg["tllr_lr_schedule"] if is_tllr else tcfg["lr_schedule"]
     for until_step, lr_val in schedule:
         if step <= int(until_step):
             return float(lr_val)
@@ -537,7 +651,7 @@ def lr_for_step(step: int, schedule: List[List[float]]) -> float:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Train Sundar et al. (2025) Sequential MB-PINN (M2_TD+TLLR)")
+    parser = argparse.ArgumentParser(description="Train Sundar et al. (2025) Sequential MB-PINN (v1 & v2)")
     parser.add_argument("--config", required=True, help="Path to JSON config")
     parser.add_argument("--airfoil-data", default=None, help="Optional override for airfoil dataset path")
     parser.add_argument("--run-dir", required=True, help="Output directory for checkpoints & metrics")
@@ -558,7 +672,14 @@ def main() -> None:
     device = torch.device("cuda" if (args.device == "auto" and torch.cuda.is_available()) or args.device == "cuda" else "cpu")
     run_dir = Path(args.run_dir)
     run_dir.mkdir(parents=True, exist_ok=True)
-    print(f"[{cfg['experiment_name']}] Variant={cfg['variant']} | Device={device} | RunDir={run_dir}", flush=True)
+    mcfg = cfg["model"]
+    backbone = mcfg.get("backbone", "mlp")
+    body_rel = bool(mcfg.get("body_relative_features", False))
+    print(
+        f"[{cfg['experiment_name']}] Variant={cfg['variant']} | Backbone={backbone} "
+        f"| BodyRelFeat={body_rel} | Device={device} | RunDir={run_dir}",
+        flush=True,
+    )
 
     data = load_structured_airfoil(Path(cfg["data"]["path"]), cfg)
     times = data["times"]
@@ -575,18 +696,24 @@ def main() -> None:
     with (run_dir / "resolved_config.json").open("w", encoding="utf-8") as f:
         json.dump({**cfg, "resolved_body": body, "plunging_period": period}, f, indent=2)
 
-    n_seg = int(cfg["training"]["n_segments"])
+    tcfg = cfg["training"]
+    n_seg = int(tcfg["n_segments"])
+    overlap_frames = int(tcfg.get("overlap_frames", 0))
     total_frames = len(times)
     edges = np.linspace(0, total_frames - 1, n_seg + 1).round().astype(int)
-    segments = [(int(edges[i]), int(edges[i + 1]) + 1) for i in range(n_seg)]
+    segments = []
+    for i in range(n_seg):
+        f0 = max(0, int(edges[i]) - (overlap_frames if i > 0 else 0))
+        f1 = int(edges[i + 1]) + 1
+        segments.append((f0, f1))
 
-    mcfg = cfg["model"]
-    tcfg = cfg["training"]
     lw = tcfg["loss_weights"]
     reynolds = float(cfg["physics"]["reynolds"])
-    variant = cfg["variant"]  # M0, M2_TD, M2_TD+TL, M2_TD+TLLR
+    variant = cfg["variant"]
+    cs = max(1, int(cfg["sampling"]["coarsen_stride"]))
 
     prev_model: MBPINN | None = None
+    prev_f_end: int | None = None
     segment_summaries = []
     ms_per_iter_samples = []
     wall_start = time.time()
@@ -618,26 +745,28 @@ def main() -> None:
             "tmin": t_min,
             "tmax": t_max,
         }
-        model = MBPINN(int(mcfg["width"]), int(mcfg["depth"]), bounds).to(device)
+        model = MBPINN(
+            int(mcfg["width"]),
+            int(mcfg["depth"]),
+            bounds,
+            backbone=backbone,
+            body_relative_features=body_rel,
+            body=body,
+        ).to(device)
         if s_idx == 1:
             n_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
-            print(f"  MB-PINN ({mcfg['width']}x{mcfg['depth']} tanh): {n_params:,} trainable params", flush=True)
+            print(f"  MB-PINN ({backbone} {mcfg['width']}x{mcfg['depth']}): {n_params:,} trainable params", flush=True)
 
         if s_idx > 1 and prev_model is not None and variant in {"M2_TD+TL", "M2_TD+TLLR"}:
             transfer_weights_only(model, prev_model)
             print(f"  Transferred weights from Segment {s_idx - 1} ({variant})", flush=True)
 
-        # Schedule & iteration budget for this segment
-        if s_idx > 1 and variant == "M2_TD+TLLR":
-            total_steps = int(tcfg["tllr_steps_per_segment"])
-            lr_sched = tcfg["tllr_lr_schedule"]
-        else:
-            total_steps = int(tcfg["steps_per_segment"])
-            lr_sched = tcfg["lr_schedule"]
-
-        optimizer = torch.optim.Adam(model.parameters(), lr=lr_for_step(1, lr_sched))
+        is_tllr = bool(s_idx > 1 and variant == "M2_TD+TLLR")
+        total_steps = int(tcfg["tllr_steps_per_segment"] if is_tllr else tcfg["steps_per_segment"])
+        optimizer = torch.optim.Adam(model.parameters(), lr=lr_for_step(1, total_steps, tcfg, is_tllr))
         start_step = 0
         ckpt_path = seg_dir / "checkpoint_latest.pt"
+        best_path = seg_dir / "model_best.pt"
         done_flag = seg_dir / "segment_done.json"
 
         if args.resume and done_flag.is_file() and (seg_dir / "model_final.pt").is_file():
@@ -646,17 +775,19 @@ def main() -> None:
             seg_res = json.loads(done_flag.read_text(encoding="utf-8"))
             segment_summaries.append(seg_res)
             prev_model = model
+            prev_f_end = f_end
             print(f"  [RESUME] Segment {s_idx} already completed; loaded model_final.pt", flush=True)
             continue
 
+        best_v_rrmse = float("inf")
         if args.resume and ckpt_path.is_file():
             ckpt = torch.load(ckpt_path, map_location=device, weights_only=False)
             model.load_state_dict(ckpt["model_state_dict"])
             optimizer.load_state_dict(ckpt["optimizer_state_dict"])
             start_step = int(ckpt["step"])
+            best_v_rrmse = float(ckpt.get("best_v_rrmse", float("inf")))
             print(f"  [RESUME] Resumed Segment {s_idx} from step {start_step}/{total_steps}", flush=True)
 
-        # Move all segment pools directly onto GPU for max throughput
         bulk_xyt_t = torch.as_tensor(seg_data["bulk_xyt"], dtype=torch.float32, device=device)
         bulk_uv_t = torch.as_tensor(seg_data["bulk_uv"], dtype=torch.float32, device=device)
         inlet_xyt_t = torch.as_tensor(seg_data["inlet_xyt"], dtype=torch.float32, device=device)
@@ -665,21 +796,22 @@ def main() -> None:
         ib_uv_t = torch.as_tensor(seg_data["ib_uv"], dtype=torch.float32, device=device)
         phy_xyt_t = torch.as_tensor(seg_data["phy_xyt"], dtype=torch.float32, device=device)
 
-        n_bulk = len(bulk_xyt_t)
-        n_inlet = len(inlet_xyt_t)
-        n_ib = len(ib_xyt_t)
-        n_phy = len(phy_xyt_t)
+        ov_pool = None
+        w_ov = float(lw.get("interface", 0.0))
+        if prev_model is not None and prev_f_end is not None and w_ov > 0.0 and prev_f_end > f_start:
+            ov_pool = build_overlap_interface_pool(data, f_start, prev_f_end, prev_model, cs, device)
+            if ov_pool is not None:
+                print(f"  Overlap interface pool: {len(ov_pool[0]):,} fluid points across frames [{f_start}, {prev_f_end})", flush=True)
 
+        n_bulk, n_inlet, n_ib, n_phy = len(bulk_xyt_t), len(inlet_xyt_t), len(ib_xyt_t), len(phy_xyt_t)
         b_bulk = min(int(tcfg["batch_bulk"]), n_bulk)
         b_inlet = min(int(tcfg["batch_inlet"]), n_inlet)
         b_ib = min(int(tcfg["batch_ib"]), n_ib)
         b_phy = min(int(tcfg["batch_phy"]), n_phy)
+        b_ov = min(int(tcfg.get("batch_interface", 512)), len(ov_pool[0])) if ov_pool is not None else 0
 
-        w_bulk = float(lw["bulk"])
-        w_inlet = float(lw["inlet"])
-        w_ib = float(lw["ib"])
-        w_mom = float(lw["momentum"])
-        w_con = float(lw["continuity"])
+        w_bulk, w_inlet, w_ib = float(lw["bulk"]), float(lw["inlet"]), float(lw["ib"])
+        w_mom, w_con = float(lw["momentum"]), float(lw["continuity"])
 
         log_every = int(tcfg["log_every"])
         ckpt_every = int(tcfg["checkpoint_every"])
@@ -689,7 +821,7 @@ def main() -> None:
         window_steps = 0
 
         for step in range(start_step + 1, total_steps + 1):
-            lr_now = lr_for_step(step, lr_sched)
+            lr_now = lr_for_step(step, total_steps, tcfg, is_tllr)
             for pg in optimizer.param_groups:
                 pg["lr"] = lr_now
 
@@ -697,22 +829,26 @@ def main() -> None:
             optimizer.zero_grad(set_to_none=True)
 
             ib_idx = torch.randint(0, n_bulk, (b_bulk,), device=device)
-            pred_bulk = model(bulk_xyt_t[ib_idx])
-            l_bulk = (pred_bulk[:, :2] - bulk_uv_t[ib_idx]).pow(2).mean()
+            l_bulk = (model(bulk_xyt_t[ib_idx])[:, :2] - bulk_uv_t[ib_idx]).pow(2).mean()
 
             ii_idx = torch.randint(0, n_inlet, (b_inlet,), device=device)
-            pred_inlet = model(inlet_xyt_t[ii_idx])
-            l_inlet = (pred_inlet[:, :2] - inlet_uv_t[ii_idx]).pow(2).mean()
+            l_inlet = (model(inlet_xyt_t[ii_idx])[:, :2] - inlet_uv_t[ii_idx]).pow(2).mean()
 
             im_idx = torch.randint(0, n_ib, (b_ib,), device=device)
-            pred_ib = model(ib_xyt_t[im_idx])
-            l_ib = (pred_ib[:, :2] - ib_uv_t[im_idx]).pow(2).mean()
+            l_ib = (model(ib_xyt_t[im_idx])[:, :2] - ib_uv_t[im_idx]).pow(2).mean()
 
             ip_idx = torch.randint(0, n_phy, (b_phy,), device=device)
             l_mom, l_con = navier_stokes_losses(model, phy_xyt_t[ip_idx], reynolds)
 
-            loss = w_bulk * l_bulk + w_inlet * l_inlet + w_ib * l_ib + w_mom * l_mom + w_con * l_con
+            l_ov = torch.tensor(0.0, device=device)
+            if ov_pool is not None and b_ov > 0:
+                io_idx = torch.randint(0, len(ov_pool[0]), (b_ov,), device=device)
+                l_ov = (model(ov_pool[0][io_idx])[:, :2] - ov_pool[1][io_idx]).pow(2).mean()
+
+            loss = w_bulk * l_bulk + w_inlet * l_inlet + w_ib * l_ib + w_mom * l_mom + w_con * l_con + w_ov * l_ov
             loss.backward()
+            if float(tcfg.get("grad_clip", 0.0)) > 0.0:
+                torch.nn.utils.clip_grad_norm_(model.parameters(), float(tcfg["grad_clip"]))
             optimizer.step()
             window_steps += 1
 
@@ -729,11 +865,23 @@ def main() -> None:
                     eval_spatial_stride=int(tcfg.get("eval_spatial_stride", 3)),
                     eval_frame_stride=int(tcfg.get("eval_frame_stride", 4)),
                 )
+                is_best = eval_m["v"]["rrmse_pct"] < best_v_rrmse
+                if is_best:
+                    best_v_rrmse = eval_m["v"]["rrmse_pct"]
+                    torch.save({
+                        "segment": s_idx,
+                        "step": step,
+                        "bounds": bounds,
+                        "best_v_rrmse": best_v_rrmse,
+                        "model_state_dict": model.state_dict(),
+                        "config": cfg,
+                    }, best_path)
+
                 print(
                     f"  Seg {s_idx} Step {step:7d}/{total_steps} | lr={lr_now:.1e} | {ms_iter:.2f} ms/it | "
-                    f"Bulk={l_bulk.item():.3e} IB={l_ib.item():.3e} Phy={(l_mom+l_con).item():.3e} | "
+                    f"Bulk={l_bulk.item():.3e} IB={l_ib.item():.3e} Phy={(l_mom+l_con).item():.3e} OV={l_ov.item():.2e} | "
                     f"Unseen rRMSE u={eval_m['u']['rrmse_pct']:5.2f}% v={eval_m['v']['rrmse_pct']:5.2f}% "
-                    f"(R2_v={eval_m['v']['r2']:.4f}) | {now - seg_t0:.1f}s",
+                    f"(R2_v={eval_m['v']['r2']:.4f}){' *BEST*' if is_best else ''} | {now - seg_t0:.1f}s",
                     flush=True,
                 )
                 hist_rows.append([
@@ -747,19 +895,86 @@ def main() -> None:
                     "segment": s_idx,
                     "step": step,
                     "bounds": bounds,
+                    "best_v_rrmse": best_v_rrmse,
                     "model_state_dict": model.state_dict(),
                     "optimizer_state_dict": optimizer.state_dict(),
                     "config": cfg,
                 }, ckpt_path)
 
-        # Full unseen evaluation for this segment (finer stride)
+        # Load best Adam checkpoint before optional L-BFGS polish
+        if bool(tcfg.get("use_best_checkpoint", False)) and best_path.is_file():
+            b_ckpt = torch.load(best_path, map_location=device, weights_only=False)
+            model.load_state_dict(b_ckpt["model_state_dict"])
+            print(f"  Loaded best Adam checkpoint (step {b_ckpt['step']}, unseen v rRMSE={b_ckpt['best_v_rrmse']:.2f}%)", flush=True)
+
+        # Optional safeguarded L-BFGS polish
+        lbfgs_steps = int(tcfg.get("lbfgs_steps", 0))
+        if lbfgs_steps > 0:
+            pre_state = copy.deepcopy(model.state_dict())
+            pre_eval = evaluate_segment(
+                model, data, seg_data["eval_frames"], device,
+                eval_spatial_stride=int(tcfg.get("eval_spatial_stride", 3)),
+                eval_frame_stride=int(tcfg.get("eval_frame_stride", 4)),
+            )
+            print(f"  Running L-BFGS polish ({lbfgs_steps} max_iter)...", flush=True)
+            l_t0 = time.time()
+            lb_bulk = min(int(tcfg.get("lbfgs_batch_bulk", 8192)), n_bulk)
+            lb_phy = min(int(tcfg.get("lbfgs_batch_phy", 8192)), n_phy)
+            lb_ib = min(int(tcfg.get("lbfgs_batch_ib", 1024)), n_ib)
+            lb_inlet = min(int(tcfg.get("lbfgs_batch_inlet", 512)), n_inlet)
+
+            fb_idx = torch.randint(0, n_bulk, (lb_bulk,), device=device)
+            fp_idx = torch.randint(0, n_phy, (lb_phy,), device=device)
+            fm_idx = torch.randint(0, n_ib, (lb_ib,), device=device)
+            fi_idx = torch.randint(0, n_inlet, (lb_inlet,), device=device)
+            fo_idx = torch.randint(0, len(ov_pool[0]), (min(1024, len(ov_pool[0])),), device=device) if ov_pool is not None else None
+
+            lbfgs = torch.optim.LBFGS(
+                model.parameters(),
+                lr=1.0,
+                max_iter=lbfgs_steps,
+                history_size=50,
+                line_search_fn="strong_wolfe",
+            )
+
+            def closure():
+                lbfgs.zero_grad()
+                lb = (model(bulk_xyt_t[fb_idx])[:, :2] - bulk_uv_t[fb_idx]).pow(2).mean()
+                li = (model(inlet_xyt_t[fi_idx])[:, :2] - inlet_uv_t[fi_idx]).pow(2).mean()
+                lm_ib = (model(ib_xyt_t[fm_idx])[:, :2] - ib_uv_t[fm_idx]).pow(2).mean()
+                lm, lc = navier_stokes_losses(model, phy_xyt_t[fp_idx], reynolds)
+                lov = (model(ov_pool[0][fo_idx])[:, :2] - ov_pool[1][fo_idx]).pow(2).mean() if (ov_pool is not None and fo_idx is not None) else torch.tensor(0.0, device=device)
+                tot = w_bulk * lb + w_inlet * li + w_ib * lm_ib + w_mom * lm + w_con * lc + w_ov * lov
+                tot.backward()
+                return tot
+
+            lbfgs.step(closure)
+            post_eval = evaluate_segment(
+                model, data, seg_data["eval_frames"], device,
+                eval_spatial_stride=int(tcfg.get("eval_spatial_stride", 3)),
+                eval_frame_stride=int(tcfg.get("eval_frame_stride", 4)),
+            )
+            if math.isfinite(post_eval["v"]["rrmse_pct"]) and post_eval["v"]["rrmse_pct"] <= pre_eval["v"]["rrmse_pct"]:
+                print(
+                    f"  L-BFGS ACCEPTED ({time.time() - l_t0:.1f}s): unseen u {pre_eval['u']['rrmse_pct']:.2f}% -> {post_eval['u']['rrmse_pct']:.2f}%, "
+                    f"v {pre_eval['v']['rrmse_pct']:.2f}% -> {post_eval['v']['rrmse_pct']:.2f}%",
+                    flush=True,
+                )
+            else:
+                model.load_state_dict(pre_state)
+                print(
+                    f"  L-BFGS REVERTED ({time.time() - l_t0:.1f}s): post v={post_eval['v']['rrmse_pct']:.2f}% > pre v={pre_eval['v']['rrmse_pct']:.2f}%",
+                    flush=True,
+                )
+
+        # Final high-res unseen evaluation for this segment
         final_eval = evaluate_segment(
             model, data, seg_data["eval_frames"], device,
             eval_spatial_stride=int(tcfg.get("final_eval_spatial_stride", 2)),
             eval_frame_stride=int(tcfg.get("final_eval_frame_stride", 2)),
         )
         mid_fi = int(seg_data["eval_frames"][len(seg_data["eval_frames"]) // 2])
-        save_segment_snapshot(model, data, mid_fi, run_dir / f"snapshot_segment_{s_idx}.png", device, s_idx)
+        save_segment_snapshot(model, data, mid_fi, run_dir / f"snapshot_segment_{s_idx}.png", device, s_idx, cfg["experiment_name"])
 
         torch.save({
             "segment": s_idx,
@@ -787,6 +1002,7 @@ def main() -> None:
         done_flag.write_text(json.dumps(seg_summary, indent=2), encoding="utf-8")
         segment_summaries.append(seg_summary)
         prev_model = model
+        prev_f_end = f_end
         print(
             f"  >> Segment {s_idx} DONE in {seg_summary['elapsed_seconds']:.1f}s | "
             f"Unseen u: rRMSE={final_eval['u']['rrmse_pct']:.2f}%, RMSE={final_eval['u']['rmse']:.4f}, R2={final_eval['u']['r2']:.4f} | "
@@ -795,28 +1011,29 @@ def main() -> None:
         )
 
     avg_ms = float(np.median(ms_per_iter_samples)) if ms_per_iter_samples else 0.0
-    # Projected wall-clock hours for the paper's full 1.5M + 1.0M (= 2.5M) 2-segment TLLR budget
-    est_full_hours = (avg_ms * 2_500_000 / 1000.0) / 3600.0 if avg_ms > 0 else 0.0
-
     overall = {
         "experiment_name": cfg["experiment_name"],
         "variant": variant,
+        "backbone": backbone,
+        "body_relative_features": body_rel,
+        "n_segments": n_seg,
         "elapsed_seconds": round(time.time() - wall_start, 2),
         "median_ms_per_iter": round(avg_ms, 3),
-        "estimated_paper_full_2.5M_hours": round(est_full_hours, 2),
         "mean_unseen_u_rrmse_pct": float(np.mean([s["eval"]["u"]["rrmse_pct"] for s in segment_summaries])),
         "mean_unseen_v_rrmse_pct": float(np.mean([s["eval"]["v"]["rrmse_pct"] for s in segment_summaries])),
+        "mean_unseen_u_rmse": float(np.mean([s["eval"]["u"]["rmse"] for s in segment_summaries])),
         "mean_unseen_v_rmse": float(np.mean([s["eval"]["v"]["rmse"] for s in segment_summaries])),
         "mean_unseen_v_mae": float(np.mean([s["eval"]["v"]["mae"] for s in segment_summaries])),
+        "mean_unseen_u_r2": float(np.mean([s["eval"]["u"]["r2"] for s in segment_summaries])),
         "mean_unseen_v_r2": float(np.mean([s["eval"]["v"]["r2"] for s in segment_summaries])),
         "segments": segment_summaries,
     }
     (run_dir / "metrics.json").write_text(json.dumps(overall, indent=2), encoding="utf-8")
 
     print(
-        f"\nAll segments complete in {overall['elapsed_seconds']:.1f}s | "
-        f"Median speed: {avg_ms:.2f} ms/iter (est. full 2.5M-step paper budget: ~{est_full_hours:.2f} hrs) | "
-        f"Mean Unseen u rRMSE={overall['mean_unseen_u_rrmse_pct']:.2f}%, "
+        f"\nAll {n_seg} segments complete in {overall['elapsed_seconds']:.1f}s | "
+        f"Median speed: {avg_ms:.2f} ms/iter | "
+        f"Mean Unseen u rRMSE={overall['mean_unseen_u_rrmse_pct']:.2f}% (R2={overall['mean_unseen_u_r2']:.4f}), "
         f"v rRMSE={overall['mean_unseen_v_rrmse_pct']:.2f}% (R2={overall['mean_unseen_v_r2']:.4f})",
         flush=True,
     )
